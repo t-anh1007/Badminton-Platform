@@ -57,3 +57,4 @@ ai-notes/*
 !ai-notes/eval/
 ai-notes/eval/samples-internet/score board/
 ai-notes/eval/samples-internet/roboflow-dedup/
+ai-notes/eval/samples-internet/rf-jerry/
