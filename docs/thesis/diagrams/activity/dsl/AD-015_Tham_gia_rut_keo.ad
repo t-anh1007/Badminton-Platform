@@ -1,0 +1,53 @@
+# AD-015 — UC15 Tham gia / rút khỏi kèo
+# Nguồn: docs/thesis/use-cases/thesis-short/UC15-tham-gia-keo.md
+lanes Người chơi | Hệ thống | AI (Gemini)
+start Người chơi
+act Người chơi: Mở trang Tìm kèo
+if Người chơi: Tự lọc kèo | Nhờ hệ thống gợi ý kèo
+  act Người chơi: Lọc kèo theo thời gian, khu vực, trình độ và phí
+  act Hệ thống: Hiển thị các kèo còn chỗ kèm phí tham gia và đội còn trống
+else
+  act Hệ thống: Chọn các kèo hợp với trình độ của người chơi, xếp theo mức phù hợp
+  act AI (Gemini): Viết lời giải thích cho từng kèo gợi ý
+  if Hệ thống: AI trả lời được | AI lỗi
+  else
+    act Hệ thống: Dùng lời giải thích soạn sẵn
+  endif
+endif
+loop CHON
+  act Người chơi: Mở một kèo và chọn đội
+  act Người chơi: Bấm "Tham gia và thanh toán"
+  if Hệ thống: Không trùng lịch | Trùng lịch với lượt đặt sân hoặc kèo khác
+  else
+    act Hệ thống: Hiện "Cảnh báo trùng lịch"
+    if Người chơi: Bấm "Vẫn tiếp tục" | Bấm "Quay lại"
+    else
+      back CHON
+    endif
+  endif
+  act Hệ thống: Kiểm tra kèo còn mở, chưa tới hạn chốt và người chơi đủ điều kiện
+  if Hệ thống: Kèo còn mở, người chơi đủ điều kiện | Kèo không còn mở
+  else
+    act Hệ thống: Báo "Kèo không còn mở nhận người chơi."
+    end Hệ thống: Không tham gia được kèo
+  endif
+  act Hệ thống: Kiểm tra đội đã chọn còn chỗ
+  if Hệ thống: Đội còn chỗ | Đội đủ người hoặc chỗ cuối đang có người thanh toán
+  else
+    act Hệ thống: Báo "Đội này đã đủ người. Hãy chọn đội còn chỗ." hoặc "Kèo đã hết chỗ hoặc đang có người thanh toán."
+    back CHON
+  endif
+  act Hệ thống: Giữ chỗ trong đội 10 phút
+  end Hệ thống: Chuyển sang thanh toán phí tham gia (UC11)
+endloop
+# Luồng riêng: người chơi đã tham gia muốn rút khỏi kèo
+start Người chơi
+act Người chơi: Bấm "Rút khỏi kèo", rồi "Xác nhận rút khỏi kèo"
+if Hệ thống: Trước hạn chốt kèo | Sau hạn chốt kèo
+else
+  act Hệ thống: Báo "Sau hạn chốt kèo không thể rút khỏi kèo. Nếu có vấn đề, hãy báo sự cố."
+  end Hệ thống: Không rút được khỏi kèo
+endif
+act Hệ thống: Mở lại chỗ, hoàn 100% phí đã đóng vào ví
+act Hệ thống: Báo "Đã rút khỏi kèo."
+stop Hệ thống: Rút khỏi kèo thành công

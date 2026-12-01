@@ -1,0 +1,56 @@
+@startuml uc-04a-keo-dau
+' Phân rã: phân hệ Kèo đấu (matchmaking-service: matches.ts; finance-service payments.ts cho ký quỹ).
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Khách" as Guest
+actor "Người chơi" as Player
+actor "AI (Gemini)" as AI <<system>>
+actor "Bộ hẹn giờ hệ thống" as Timer <<system>>
+
+Player --|> Guest
+
+rectangle "Phân hệ Kèo đấu" {
+  usecase "Xem danh sách và\nchi tiết kèo" as UC03
+
+  usecase "Tạo và quản lý kèo" as UC14
+  usecase "Mời đồng đội" as UC14_2
+  usecase "Điều chỉnh khoảng trình độ" as UC14_3
+  usecase "Hủy kèo" as UC14_4
+  usecase "Phản hồi lời mời đồng đội" as UC14_5
+
+  usecase "Tham gia kèo" as UC15
+  usecase "Gợi ý kèo bằng AI" as UC15A
+  usecase "Rút khỏi kèo" as UC15_1
+
+  usecase "Thanh toán\n(phân hệ Tài chính)" as UC11
+  usecase "Chốt kèo tại hạn chốt" as UC14_6
+
+  usecase "Đánh giá sau trận" as UC17
+}
+
+Guest -- UC03
+Player -- UC14
+Player -- UC14_5
+Player -- UC15
+Player -- UC17
+
+UC15A -- AI
+UC14_6 -- Timer
+
+UC14 ..> UC11 : <<include>>
+UC15 ..> UC11 : <<include>>
+UC14_2 ..> UC14 : <<extend>>
+UC14_3 ..> UC14 : <<extend>>
+UC14_4 ..> UC14 : <<extend>>
+UC15A ..> UC15 : <<extend>>
+UC15_1 ..> UC15 : <<extend>>
+
+note bottom of UC14_6
+  Đủ người và đủ tiền: trả sân, giữ phần còn lại chờ kết quả.
+  Thiếu: hủy kèo, hoàn ký quỹ vào ví cá nhân.
+end note
+
+@enduml

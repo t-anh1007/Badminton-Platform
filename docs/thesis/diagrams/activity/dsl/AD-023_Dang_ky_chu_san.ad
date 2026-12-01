@@ -1,0 +1,48 @@
+# AD-023 — UC23 Đăng ký làm chủ sân (kèm UC29 Duyệt hồ sơ chủ sân)
+# Nguồn: docs/thesis/use-cases/thesis-short/UC23-dang-ky-lam-chu-san.md
+lanes Người chơi | Admin | Hệ thống
+start Người chơi
+act Người chơi: Mở trang "Hợp tác chủ sân"
+loop NHAP
+  act Người chơi: Nhập tên tổ chức và thông tin liên hệ
+  act Người chơi: Bấm "Gửi hồ sơ"
+  if Hệ thống: Đã nhập đủ thông tin | Bỏ trống thông tin
+  else
+    act Hệ thống: Báo "Vui lòng nhập tên tổ chức và thông tin liên hệ."
+    back NHAP
+  endif
+  act Hệ thống: Kiểm tra tài khoản chưa có hồ sơ
+  if Hệ thống: Chưa có hồ sơ hoặc hồ sơ đã bị từ chối | Đã có hồ sơ chờ duyệt, đã duyệt hoặc tạm ngưng
+  else
+    act Hệ thống: Báo đã có hồ sơ, không tạo hồ sơ thứ hai
+    end Hệ thống: Không gửi được hồ sơ
+  endif
+  act Hệ thống: Tạo hồ sơ chờ duyệt kèm mã chủ sân
+  act Hệ thống: Thông báo cho Admin, báo "Hồ sơ đã được gửi để xét duyệt."
+  act Admin: Mở mục "Duyệt chủ sân", xem hồ sơ
+  loop QD
+    if Admin: Bấm "Duyệt" | Từ chối hồ sơ
+    else
+      act Admin: Nhập lý do, bấm "Từ chối"
+      if Hệ thống: Đã có lý do | Chưa nhập lý do
+      else
+        act Hệ thống: Báo "Nhập lý do từ chối."
+        back QD
+      endif
+      act Hệ thống: Lưu lý do, thông báo cho người nộp
+      act Người chơi: Thấy "Hồ sơ cần bổ sung" kèm lý do, bấm "Nộp lại hồ sơ"
+      back NHAP
+    endif
+  endloop
+  act Hệ thống: Chuyển hồ sơ sang đã duyệt
+  act Hệ thống: Cấp thêm vai trò Chủ sân và tạo ví kinh doanh
+  act Hệ thống: Thông báo cho người nộp hồ sơ
+  act Người chơi: Mở lại trang, bấm "Làm mới phiên để chuyển vai trò"
+  if Hệ thống: Vai trò mới đã có trong phiên | Vai trò mới chưa có trong phiên
+  else
+    act Hệ thống: Báo "Vai trò mới chưa sẵn sàng trong phiên này. Hãy đăng nhập lại rồi thử lại."
+    end Hệ thống: Người chơi đăng nhập lại
+  endif
+  act Hệ thống: Chuyển sang khu vực quản lý sân
+  stop Hệ thống: Trở thành chủ sân
+endloop

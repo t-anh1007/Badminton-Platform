@@ -1,0 +1,70 @@
+# AD-011 — UC11 Thanh toán
+# Nguồn: docs/thesis/use-cases/thesis-short/UC11-thanh-toan.md
+# Nhánh "Chuyển khoản VietQR" dài nên vẽ làm luồng thẳng; "Số dư ví" (luồng chính của đặc tả) nằm nhánh bên.
+lanes Người chơi | Hệ thống | HTTT SePay
+start Hệ thống
+act Hệ thống: Hiển thị số tiền cần trả, thời gian giữ chỗ còn lại và các phương thức thanh toán
+loop PT
+  if Người chơi: Chọn "Chuyển khoản VietQR" | Chọn "Số dư ví"
+    act Người chơi: Bấm "Tạo mã SePay"
+    act Hệ thống: Hiển thị mã QR, số tài khoản và nội dung chuyển khoản
+    act Người chơi: Chuyển khoản bằng ứng dụng ngân hàng
+    act HTTT SePay: Báo có tiền vào
+    act Hệ thống: Khớp giao dịch theo nội dung chuyển khoản
+    if Hệ thống: Khớp một khoản chờ thanh toán | Không khớp khoản nào
+    else
+      act Hệ thống: Đưa giao dịch vào hàng chờ đối soát của Admin, không cộng tiền cho ai
+      end Hệ thống: Chuyển sang đối soát (UC12)
+    endif
+    if Hệ thống: Tiền về trong thời gian giữ chỗ | Tiền về sau khi hết giữ chỗ hoặc sân đã ngừng nhận lịch
+    else
+      act Hệ thống: Không xác nhận lượt đặt sân, cộng toàn bộ số tiền vào ví người chơi
+      end Hệ thống: Thanh toán không thành công, tiền vào ví
+    endif
+    if Hệ thống: Chuyển đủ hoặc dư | Chuyển thiếu
+    else
+      act Hệ thống: Cộng số tiền đã nhận vào ví, khoản vẫn chờ thanh toán phần còn lại
+      back PT
+    endif
+    if Hệ thống: Chuyển đúng số tiền | Chuyển dư
+    else
+      act Hệ thống: Cộng phần dư vào ví
+    endif
+  else
+    act Người chơi: Bấm "Thanh toán số dư"
+    act Hệ thống: Kiểm tra khoản còn trong thời gian giữ chỗ
+    if Hệ thống: Còn trong thời gian giữ chỗ | Hết thời gian giữ chỗ
+    else
+      act Hệ thống: Báo "Hết thời gian giữ chỗ, hãy chọn lại khung giờ." và hủy khoản chờ thanh toán
+      end Hệ thống: Quay lại chọn khung giờ (UC09) hoặc chọn kèo khác (UC15)
+    endif
+    act Hệ thống: Kiểm tra số dư ví đủ để thanh toán
+    if Hệ thống: Số dư đủ | Số dư không đủ
+    else
+      act Hệ thống: Báo "Số dư không đủ."
+      act Người chơi: Bấm "Đổi phương thức"
+      back PT
+    endif
+    act Hệ thống: Trừ tiền trong ví
+  endif
+endloop
+if Hệ thống: Khoản là lượt đặt sân | Khoản thuộc kèo
+else
+  if Hệ thống: Phí tham gia kèo | Phần góp của chủ kèo
+    act Hệ thống: Xác nhận chỗ của người chơi trong kèo
+    if Hệ thống: Kèo còn chỗ | Kèo đủ người
+    else
+      act Hệ thống: Chuyển kèo sang "Đủ người"
+    endif
+    act Hệ thống: Báo cho các bên
+    end Hệ thống: Tham gia kèo thành công
+  else
+    act Hệ thống: Giữ sân tới hạn chốt kèo và mở kèo để tìm người chơi
+    act Hệ thống: Báo cho chủ kèo
+    end Hệ thống: Kèo được mở
+  endif
+endif
+act Hệ thống: Xác nhận lượt đặt sân
+act Hệ thống: Gửi thông báo cho người chơi và chủ sân
+act Hệ thống: Chuyển tới trang xác nhận đặt sân
+stop Hệ thống: Đặt sân thành công

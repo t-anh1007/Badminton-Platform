@@ -1,0 +1,84 @@
+# SD-016a — UC16a Khai kết quả trận bằng ảnh và tự chốt
+# Nguồn: docs/thesis/use-cases/thesis-short/UC16a-khai-ket-qua-bang-anh.md; code: apps/web/src/components/MatchResultFlow.tsx,
+# components/result/{reporter,respond}/*, services/matchmaking-service/src/routes (result-*), domain/resultLifecycle.ts;
+# services/finance-service/src/domain/matchResult.ts (handleMatchResultFinalized).
+# Thứ tự cột theo Basic Flow: Người khai | Đội kia | Hệ thống. Sự kiện qua RabbitMQ vẽ thành thông điệp gửi thẳng tới service nhận.
+title UC16a - Khai kết quả trận bằng ảnh và tự chốt
+actor P Người khai kết quả
+actor O Thành viên đội kia
+boundary UI MatchResultFlow
+control GW API Gateway
+control MM Matchmaking Service
+entity MDB Matchmaking DB
+entity R2 Cloudflare R2
+control AI AI (Gemini)
+control FIN Finance Service
+
+banner Basic Flow — Khai kết quả bằng ảnh, đội kia đồng ý, hệ thống chốt
+P -> UI : 1: Mở kèo, vào phần "Kết quả trận", chọn 1–5 ảnh bảng tỉ số
+loop [Mỗi ảnh]
+  UI -> GW : 1.1: POST /matches/:matchId/result-evidence/uploads
+  GW -> MM : 1.1.1: Forward (chuyển tiếp)
+  MM -> MDB : 1.1.1.1: Kiểm người trong kèo, thời hạn khai 12 giờ, hạn mức ảnh
+  MM --> GW : 201 { uploadUrl, objectKey }
+  deactivate GW MM MDB
+  UI -> R2 : 1.2: PUT ảnh gốc (kho riêng tư)
+  deactivate R2
+end
+UI -> GW : 1.3: POST /matches/:matchId/result-uploads { objectKeys }
+GW -> MM : 1.3.1: Forward (chuyển tiếp)
+MM -> R2 : 1.3.1.1: Đọc ảnh gốc, ghi lại giờ chụp & vân tay ảnh
+MM -> AI : 1.3.1.2: Đọc tỉ số từng set trên ảnh
+alt [AI không đọc được ảnh]
+  MM --> GW : 200 { draft: rỗng }
+  UI --> P : Báo chưa đọc được ảnh, mở bảng nhập tay theo số set (tối đa mức Vàng)
+else [AI đọc được]
+  AI --> MM : Tỉ số từng set, độ chắc
+  MM -> MM : 1.3.1.3: Kiểm tỉ số theo luật & thể thức; xếp mức Xanh / Vàng / Đỏ
+  MM --> GW : 200 { draft, evidence[], tier }
+  UI --> P : Hiển thị bản nháp tỉ số kèm ảnh và mức dự kiến
+end
+deactivate GW MM R2 AI
+P -> UI : 2: Kiểm tra bản nháp (sửa số AI đọc thì xếp mức Vàng), bấm "Gửi kết quả"
+UI -> GW : 2.1: POST /matches/:matchId/result-claims { sets[], evidence }
+GW -> MM : 2.1.1: Forward (chuyển tiếp)
+MM -> MM : 2.1.1.1: Kiểm luật tỉ số, tính lại mức tin cậy
+alt [Tỉ số sai luật]
+  MM --> GW : 400 { code: RESULT_SCORE_INVALID }
+  UI --> P : Báo "Tỉ số chưa hợp lệ theo luật …", sửa lại bản nháp
+else [Mức Đỏ (ảnh trùng hồ sơ khác hoặc chụp trước giờ chơi quá 30 phút)]
+  MM -> MDB : 2.1.1.2: Ghi bản khai, không tự chốt, mở 12 giờ phản hồi; sau đó chuyển quản trị viên (UC16b)
+  MM --> GW : 201 { resultCase }
+  UI --> P : Báo kết quả có ảnh lạ, không tự chốt
+else [Xanh hoặc Vàng]
+  MM -> MDB : 2.1.1.2: Ghi bản khai, xác định đội thắng; mở phản hồi Xanh 2 giờ / Vàng 6 giờ; outbox thông báo cả kèo
+  MM --> GW : 201 { resultCase }
+  UI --> P : Hiển thị kết quả đã gửi, chờ đội kia phản hồi
+end
+deactivate P UI GW MM MDB
+O -> UI : 3: Xem kết quả, ảnh và tỉ số AI đọc; bấm "Đồng ý kết quả"
+UI -> GW : 3.1: POST /matches/:matchId/result-responses/confirm { version }
+GW -> MM : 3.1.1: Forward (chuyển tiếp)
+MM -> MDB : 3.1.1.1: Khóa hồ sơ, kiểm phiên bản bản khai
+alt [Kèo đôi, người được chủ kèo trả phí giúp]
+  MM -> MDB : Chờ chủ kèo cùng đồng ý mới chốt
+end
+MM -> MDB : 3.1.1.2: Chốt kết quả (một lần); cập nhật rating & điểm xếp hạng; outbox MatchResultFinalized & thông báo
+MM --> GW : 200 { resultCase: finalized }
+UI --> O : Hiển thị kết quả cuối
+MM -> FIN : 3.2: MatchResultFinalized (qua RabbitMQ): chia khoản giữ chờ kết quả cho đội thắng (hòa thì chia đều)
+deactivate O UI GW MM MDB FIN
+
+banner A1 — Hết thời gian phản hồi mà đội kia không phản đối (tại bước 3)
+MM -> MM : 4: Bộ hẹn giờ: hết hạn phản hồi, chốt theo bản khai (trừ mức Đỏ)
+MM -> MDB : 4.1: Chốt kết quả; cập nhật rating & điểm xếp hạng; outbox MatchResultFinalized
+MM -> FIN : 4.2: MatchResultFinalized (qua RabbitMQ): chia khoản giữ chờ kết quả
+deactivate MM MDB FIN
+
+banner A2 — Đội kia phản đối hoặc báo sự cố (tại bước 3)
+O -> UI : 5: Bấm "Phản đối" hoặc "Báo sự cố"
+UI -> GW : 5.1: POST /matches/:matchId/result-responses/object
+GW -> MM : 5.1.1: Forward (chuyển tiếp)
+MM -> MDB : 5.1.1.1: Ghi phản đối, dừng tự chốt
+MM --> GW : 200 { resultCase }
+UI --> O : Chuyển sang giải quyết tranh chấp kết quả (UC16b)

@@ -1,0 +1,57 @@
+# AD-024 — UC24 Quản lý cơ sở và sân con
+# Nguồn: docs/thesis/use-cases/thesis-short/UC24-quan-ly-co-so-va-san-con.md
+lanes Chủ sân | Hệ thống
+start Chủ sân
+act Chủ sân: Mở mục quản lý cơ sở, bấm "Thêm cơ sở"
+loop NHAP
+  act Chủ sân: Nhập tên, chọn vị trí trên bản đồ, tỉnh/thành và tiện ích; có thể tải ảnh cơ sở
+  act Chủ sân: Bấm "+ Thêm sân", đặt tên và tải 1–5 ảnh cho mỗi sân
+  act Chủ sân: Thiết lập ngày mở cửa, giờ mở, giờ đóng, giá mỗi giờ và ngày bắt đầu áp dụng giá
+  act Chủ sân: Bấm "Tạo cơ sở"
+  act Hệ thống: Kiểm tra hồ sơ chủ sân đã duyệt và các thông tin bắt buộc
+  if Hệ thống: Đủ thông tin | Chưa có sân con hoặc thiếu thông tin
+  else
+    act Hệ thống: Báo "Thêm ít nhất một sân con trước khi lưu cơ sở." hoặc báo trường còn thiếu
+    back NHAP
+  endif
+endloop
+act Hệ thống: Tạo cơ sở
+act Hệ thống: Tạo từng sân con kèm giờ hoạt động, bảng giá và quy tắc đặt sân mặc định
+if Hệ thống: Cấu hình đủ các sân con | Lỗi khi cấu hình một sân con
+else
+  act Hệ thống: Báo cơ sở đã được tạo nhưng cấu hình sân con chưa hoàn tất
+  act Chủ sân: Mở cơ sở vừa tạo để bổ sung phần còn thiếu
+  end Chủ sân: Cơ sở chưa hoàn tất cấu hình
+endif
+act Hệ thống: Báo đã tạo cơ sở và cấu hình hoàn chỉnh các sân con
+act Hệ thống: Đưa cơ sở vào kết quả tìm kiếm của người chơi
+stop Hệ thống: Cơ sở sẵn sàng nhận đặt sân
+# Luồng riêng: chỉnh giờ hoạt động hoặc bảng giá
+start Chủ sân
+act Chủ sân: Mở cơ sở, sửa giờ hoạt động hoặc bảng giá, bấm lưu
+if Hệ thống: Không có lịch đã xác nhận nằm ngoài giờ mở | Có lịch đã xác nhận nằm ngoài giờ mở
+else
+  act Hệ thống: Không lưu, liệt kê các lịch bị vướng
+  end Hệ thống: Chưa lưu được thay đổi
+endif
+act Hệ thống: Lưu thay đổi; lượt đặt sân đã có giữ nguyên giá lúc đặt
+stop Hệ thống: Đã cập nhật giờ hoặc giá
+# Luồng riêng: ngừng hoạt động sân hoặc cơ sở
+start Chủ sân
+loop NGUNG
+  act Chủ sân: Chọn "Ngừng nhận lịch đặt mới", "Đóng cửa từ ngày đã chọn" hoặc "Ngừng hoạt động ngay do sự cố" (bắt buộc nêu lý do)
+  act Hệ thống: Hiển thị số lịch bị hủy và số tiền dự kiến hoàn cho khách
+  act Chủ sân: Xác nhận
+  if Hệ thống: Lịch đặt không đổi | Lịch đặt đã thay đổi
+  else
+    act Hệ thống: Báo "Lịch đặt đã thay đổi. Vui lòng xem lại ảnh hưởng trước khi xác nhận."
+    back NGUNG
+  endif
+endloop
+act Hệ thống: Hủy các lịch bị ảnh hưởng, hoàn 100% vào ví khách và gửi thông báo cho người chơi
+stop Hệ thống: Sân hoặc cơ sở đã ngừng hoạt động
+# Luồng riêng: kích hoạt lại sau khi ngừng hoạt động
+start Chủ sân
+act Chủ sân: Bấm kích hoạt lại khi các lịch bị ảnh hưởng đã được hủy xong
+act Hệ thống: Mở lại sân để nhận lịch đặt
+stop Hệ thống: Sân hoạt động trở lại

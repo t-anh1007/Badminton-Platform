@@ -1,0 +1,27 @@
+# AD-010 — UC10 Hủy lượt đặt sân và hoàn tiền
+# Nguồn: docs/thesis/use-cases/thesis-short/UC10-huy-booking-hoan-tien.md
+lanes Người chơi | Hệ thống
+start Người chơi
+act Người chơi: Mở danh sách lượt đặt sân
+act Người chơi: Bấm "Xem mức hoàn" ở lượt đặt sân cần hủy
+act Hệ thống: Tính mức hoàn theo chính sách hủy ghi lại lúc đặt (từ 24 giờ: 100%, 6 đến dưới 24 giờ: 50%, dưới 6 giờ: 0%)
+act Hệ thống: Hiển thị mức hoàn dự kiến
+if Người chơi: Bấm "Xác nhận hủy" | Bấm "Giữ lượt đặt sân"
+else
+  end Người chơi: Giữ nguyên lượt đặt sân
+endif
+act Hệ thống: Kiểm tra lượt đặt sân vẫn đã xác nhận và chưa tới giờ chơi
+if Hệ thống: Lượt đặt sân còn hủy được | Ca chơi đã bắt đầu hoặc sân đang tự hủy lịch này
+else
+  act Hệ thống: Báo "Ca đã bắt đầu nên không thể hủy hoặc điều chỉnh." hoặc "Lịch đặt này đang được sân xử lý hủy và hoàn tiền."
+  end Hệ thống: Không hủy được lượt đặt sân
+endif
+act Hệ thống: Hủy lượt đặt sân, mở lại khung giờ
+if Hệ thống: Mức hoàn 0% | Mức hoàn lớn hơn 0%
+else
+  act Hệ thống: Cộng tiền hoàn vào ví người chơi
+  act Hệ thống: Giảm doanh thu chờ của chủ sân và phí nền tảng theo số tiền hoàn
+endif
+act Hệ thống: Gửi thông báo cho chủ sân
+act Hệ thống: Báo hủy thành công kèm mức hoàn
+stop Hệ thống: Hủy lượt đặt sân thành công

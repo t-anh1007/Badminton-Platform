@@ -1,0 +1,90 @@
+# SD-011 — UC11 Thanh toán
+# Nguồn: docs/thesis/use-cases/thesis-short/UC11-thanh-toan.md; code: services/finance-service/src/routes/payments.ts,
+# domain/payment.ts, domain/sepayWebhook.ts, domain/matchFee.ts; services/venue-booking-service/src/lib/eventConsumer.ts
+# (handlePaymentCompleted); services/matchmaking-service/src/lib/matchLifecycleEventConsumer.ts (handleMatchFeePaymentCompleted).
+# Sự kiện qua RabbitMQ (outbox) vẽ thành thông điệp gửi thẳng tới service nhận, ghi rõ "qua RabbitMQ".
+title UC11 - Thanh toán
+actor P Người chơi
+boundary UI BookingPaymentPanel
+control GW API Gateway
+control FIN Finance Service
+entity FDB Finance DB
+control VB Venue Booking Service
+control MM Matchmaking Service
+actor SP HTTT SePay
+
+banner Basic Flow — Thanh toán lượt đặt sân bằng số dư ví
+UI --> P : Hiển thị số tiền cần trả, thời gian giữ chỗ còn lại & phương thức thanh toán
+P -> UI : 1: Chọn "Số dư ví", bấm "Thanh toán số dư"
+UI -> GW : 1.1: POST /bookings/:bookingId/pay/balance
+GW -> FIN : 1.1.1: Forward (chuyển tiếp)
+FIN -> VB : 1.1.1.1: GET /internal/bookings/:id/payment-status
+VB --> FIN : 200 { userId, gross, stillPayable }
+deactivate VB
+alt [Hết thời gian giữ chỗ]
+  FIN --> GW : 409 { code: HOLD_EXPIRED }
+  UI --> P : Báo "Hết thời gian giữ chỗ, hãy chọn lại khung giờ." (quay lại UC09)
+else [Còn trong thời gian giữ chỗ]
+  FIN -> FDB : 1.1.1.2: payBookingWithBalance() (khóa ví cá nhân, đọc số dư)
+  alt [Số dư không đủ]
+    FIN --> GW : 402 { code: INSUFFICIENT_BALANCE }
+    UI --> P : Báo "Số dư không đủ.", người chơi bấm "Đổi phương thức" (A1)
+  else [Số dư đủ]
+    FIN -> FDB : 1.1.1.3: Trừ tiền trong ví, ghi outbox PaymentCompleted
+    FIN --> GW : 200 "Đã thanh toán bằng số dư."
+    deactivate GW FDB
+    FIN -> VB : 1.1.2: PaymentCompleted { bookingId } (qua RabbitMQ)
+    VB -> VB : 1.1.2.1: handlePaymentCompleted() (xác nhận lượt đặt sân, ghi outbox BookingConfirmed & thông báo người chơi, chủ sân)
+    deactivate FIN VB
+    loop [Tới khi lượt đặt sân có trạng thái cuối]
+      UI -> GW : 1.2: GET /players/me/bookings/:id (waitForBookingTerminal)
+      GW -> VB : 1.2.1: Forward (chuyển tiếp)
+      VB --> GW : 200 { booking.terminalStatus }
+    end
+    UI --> P : Chuyển tới trang xác nhận đặt sân
+  end
+end
+deactivate P UI GW FIN FDB VB
+
+banner A1 — Chuyển khoản VietQR (tại bước 1)
+P -> UI : 2: Chọn "Chuyển khoản VietQR", bấm "Tạo mã SePay"
+UI -> GW : 2.1: POST /bookings/:bookingId/pay/sepay
+GW -> FIN : 2.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 2.1.1.1: createBookingSepayIntent() (tạo khoản chờ, mã nội dung KLTxxxxxxxx)
+FIN --> GW : 201 { matchCode, amount, payment }
+deactivate GW FIN FDB
+UI --> P : Hiển thị mã QR, số tài khoản & nội dung chuyển khoản
+P -> SP : 3: Chuyển khoản bằng ứng dụng ngân hàng
+SP -> GW : 3.1: POST /webhooks/sepay (SePay báo có tiền vào, chữ ký HMAC-SHA256)
+GW -> FIN : 3.1.1: Forward (chuyển tiếp)
+FIN -> FIN : 3.1.1.1: Kiểm tra chữ ký webhook
+FIN -> FDB : 3.1.1.2: handleIncomingTransfer() (khớp giao dịch theo nội dung chuyển khoản)
+alt [Nội dung không khớp khoản nào]
+  FIN -> FDB : Lưu giao dịch "chưa khớp" vào hàng chờ đối soát (UC12), không cộng tiền
+else [Tiền về sau khi hết giữ chỗ hoặc sân đã ngừng nhận lịch]
+  FIN -> FDB : Không xác nhận lượt đặt sân, cộng toàn bộ tiền vào ví người chơi
+else [Chuyển thiếu]
+  FIN -> FDB : Cộng số tiền đã nhận vào ví, khoản vẫn chờ thanh toán phần còn lại
+else [Chuyển đủ hoặc dư]
+  FIN -> FDB : Hoàn tất khoản (phần dư cộng vào ví), ghi outbox PaymentCompleted
+  FIN -> VB : 3.1.2: PaymentCompleted { bookingId } (qua RabbitMQ), xác nhận như bước 1.1.2
+end
+FIN --> GW : 200 { success: true }
+GW --> SP : 200 (đã nhận webhook)
+deactivate P UI GW FIN FDB VB SP
+
+banner A2 — Khoản thuộc kèo: phần góp của chủ kèo hoặc phí tham gia (tại bước 1)
+P -> UI : 4: Thanh toán khoản của kèo (bằng ví; VietQR khớp tiền như A1)
+UI -> GW : 4.1: POST /matches/:matchId/organizer-contribution/pay/balance hoặc /joins/:joinId/pay/balance
+GW -> FIN : 4.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 4.1.1.1: payMatchContributionWithBalance() (trừ ví, ghi outbox PaymentCompleted { refType: matchFee })
+FIN --> GW : 200 "Đã thanh toán …"
+deactivate GW FDB
+UI --> P : Báo thanh toán thành công
+FIN -> MM : 4.2: PaymentCompleted { refType: matchFee, role } (qua RabbitMQ)
+alt [Phần góp của chủ kèo]
+  MM -> VB : 4.2.1: activateMatchHold() (giữ sân tới hạn chốt kèo)
+  MM -> MM : 4.2.2: Mở kèo để tìm người chơi, báo cho chủ kèo
+else [Phí tham gia kèo]
+  MM -> MM : 4.2.1: Xác nhận chỗ của người chơi; kèo đủ người thì chuyển "Đủ người", báo các bên
+end

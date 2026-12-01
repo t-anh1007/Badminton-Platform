@@ -1,0 +1,168 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1900" height="734" viewBox="0 0 1900 734">
+<defs>
+<marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3D3D3D"/></marker>
+<marker id="arrs" viewBox="0 0 10 10" refX="1" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#3D3D3D"/></marker>
+</defs>
+<rect width="100%" height="100%" fill="#FFFFFF"/>
+<rect x="690" y="30" width="520" height="80" rx="14" fill="#2F7BD8" stroke="#1F5FAF" stroke-width="3"/><text x="950" y="80.5" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="30" font-weight="bold" fill="#FFFFFF">NỀN TẢNG COURTIN</text>
+<line x1="950" y1="110" x2="950" y2="150" stroke="#3D3D3D" stroke-width="3"/>
+<line x1="137" y1="150" x2="1761" y2="150" stroke="#3D3D3D" stroke-width="3"/>
+<line x1="137" y1="150" x2="137" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="30" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="137" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Tài khoản</text>
+<line x1="46" y1="264" x2="46" y2="531" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="46" y1="315" x2="58" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="58" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="151" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Đăng ký,</text>
+<text x="151" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">xác minh email</text>
+<line x1="46" y1="387" x2="58" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="58" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="151" y="393" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Đăng nhập</text>
+<line x1="46" y1="459" x2="58" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="58" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="151" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Hồ sơ cá nhân,</text>
+<text x="151" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">chuyển vai trò</text>
+<line x1="46" y1="531" x2="58" y2="531" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="58" y="502" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="151" y="537" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Xem thông báo</text>
+<line x1="369" y1="150" x2="369" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="262" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="369" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Tìm và</text>
+<text x="369" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">đặt sân</text>
+<line x1="278" y1="264" x2="278" y2="459" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="278" y1="315" x2="290" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="290" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="383" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Tìm sân,</text>
+<text x="383" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">xem lịch trống</text>
+<line x1="278" y1="387" x2="290" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="290" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="383" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Đặt sân,</text>
+<text x="383" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">giữ chỗ 10 phút</text>
+<line x1="278" y1="459" x2="290" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="290" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="383" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Hủy lượt đặt,</text>
+<text x="383" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">hoàn tiền</text>
+<line x1="601" y1="150" x2="601" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="494" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="601" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Thanh toán</text>
+<text x="601" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">và ví</text>
+<line x1="510" y1="264" x2="510" y2="459" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="510" y1="315" x2="522" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="522" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="615" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Thanh toán</text>
+<text x="615" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">ví, VietQR</text>
+<line x1="510" y1="387" x2="522" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="522" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="615" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Quản lý ví,</text>
+<text x="615" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">rút tiền</text>
+<line x1="510" y1="459" x2="522" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="522" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="615" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Tranh chấp</text>
+<text x="615" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">giao dịch</text>
+<line x1="833" y1="150" x2="833" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="726" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="833" y="235" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Kèo đấu</text>
+<line x1="742" y1="264" x2="742" y2="531" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="742" y1="315" x2="754" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="754" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="847" y="321" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Xem kèo đấu</text>
+<line x1="742" y1="387" x2="754" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="754" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="847" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Tạo và</text>
+<text x="847" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">quản lý kèo</text>
+<line x1="742" y1="459" x2="754" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="754" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="847" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Tham gia,</text>
+<text x="847" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">rút khỏi kèo</text>
+<line x1="742" y1="531" x2="754" y2="531" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="754" y="502" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="847" y="527" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Đánh giá</text>
+<text x="847" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">sau trận</text>
+<line x1="1065" y1="150" x2="1065" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="958" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="1065" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Kết quả và</text>
+<text x="1065" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">xếp hạng</text>
+<line x1="974" y1="264" x2="974" y2="531" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="974" y1="315" x2="986" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="986" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1079" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Khai kết quả</text>
+<text x="1079" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">bằng ảnh</text>
+<line x1="974" y1="387" x2="986" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="986" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1079" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Giải quyết tranh</text>
+<text x="1079" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">chấp kết quả</text>
+<line x1="974" y1="459" x2="986" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="986" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1079" y="465" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Player Passport</text>
+<line x1="974" y1="531" x2="986" y2="531" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="986" y="502" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1079" y="527" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Bảng xếp hạng,</text>
+<text x="1079" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">nhận thưởng</text>
+<line x1="1297" y1="150" x2="1297" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="1190" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="1297" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Cộng đồng</text>
+<text x="1297" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">và hỗ trợ</text>
+<line x1="1206" y1="264" x2="1206" y2="459" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="1206" y1="315" x2="1218" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1218" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1311" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Xem, đăng bài,</text>
+<text x="1311" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">bình luận</text>
+<line x1="1206" y1="387" x2="1218" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1218" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1311" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Gửi ticket</text>
+<text x="1311" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">hỗ trợ</text>
+<line x1="1206" y1="459" x2="1218" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1218" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1311" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Chat với</text>
+<text x="1311" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">trợ lý AI</text>
+<line x1="1529" y1="150" x2="1529" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="1422" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="1529" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Quản lý sân</text>
+<text x="1529" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">(Chủ sân)</text>
+<line x1="1438" y1="264" x2="1438" y2="531" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="1438" y1="315" x2="1450" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1450" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1543" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Đăng ký</text>
+<text x="1543" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">làm chủ sân</text>
+<line x1="1438" y1="387" x2="1450" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1450" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1543" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Quản lý cơ sở,</text>
+<text x="1543" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">sân con</text>
+<line x1="1438" y1="459" x2="1450" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1450" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1543" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Quản lý booking,</text>
+<text x="1543" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">lịch sân</text>
+<line x1="1438" y1="531" x2="1450" y2="531" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1450" y="502" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1543" y="527" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Doanh thu,</text>
+<text x="1543" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">rút tiền</text>
+<line x1="1761" y1="150" x2="1761" y2="190" stroke="#3D3D3D" stroke-width="3" marker-end="url(#arr)"/>
+<rect x="1654" y="190" width="214" height="74" rx="12" fill="#EAF1FB" stroke="#2F7BD8" stroke-width="3"/>
+<text x="1761" y="223" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">Quản trị</text>
+<text x="1761" y="248" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="bold" fill="#111">(Admin)</text>
+<line x1="1670" y1="264" x2="1670" y2="675" stroke="#3D3D3D" stroke-width="2.5"/>
+<line x1="1670" y1="315" x2="1682" y2="315" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="286" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="311" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Quản lý</text>
+<text x="1775" y="332" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">tài khoản</text>
+<line x1="1670" y1="387" x2="1682" y2="387" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="358" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="383" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Duyệt hồ sơ</text>
+<text x="1775" y="404" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">chủ sân</text>
+<line x1="1670" y1="459" x2="1682" y2="459" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="430" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="455" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Rút tiền,</text>
+<text x="1775" y="476" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">đối soát SePay</text>
+<line x1="1670" y1="531" x2="1682" y2="531" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="502" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="527" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Tranh chấp,</text>
+<text x="1775" y="548" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">phúc thẩm kết quả</text>
+<line x1="1670" y1="603" x2="1682" y2="603" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="574" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="599" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Kiểm duyệt</text>
+<text x="1775" y="620" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">nội dung, ticket</text>
+<line x1="1670" y1="675" x2="1682" y2="675" stroke="#3D3D3D" stroke-width="2.5" marker-end="url(#arr)"/>
+<rect x="1682" y="646" width="186" height="58" rx="10" fill="#FFFFFF" stroke="#2F7BD8" stroke-width="2.5"/>
+<text x="1775" y="671" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">Mùa giải, chương</text>
+<text x="1775" y="692" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="17" fill="#222">trình thưởng</text>
+</svg>

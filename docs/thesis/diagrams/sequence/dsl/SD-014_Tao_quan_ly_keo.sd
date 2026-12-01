@@ -1,0 +1,105 @@
+# SD-014 — UC14 Tạo và quản lý kèo
+# Nguồn: docs/thesis/use-cases/thesis-short/UC14-tao-va-quan-ly-keo.md; code: apps/web/src/components/MatchCreatePanel.tsx,
+# services/matchmaking-service/src/routes/matches.ts, domain/{matches,matchLifecycle,seasons}.ts.
+# Sự kiện qua RabbitMQ (outbox) vẽ thành thông điệp gửi thẳng tới service nhận, ghi rõ "qua RabbitMQ".
+title UC14 - Tạo và quản lý kèo
+actor P Chủ kèo
+boundary UI MatchCreatePanel
+control GW API Gateway
+control MM Matchmaking Service
+entity MDB Matchmaking DB
+control VB Venue Booking Service
+control FIN Finance Service
+actor DD Đồng đội được mời
+
+banner Basic Flow — Tạo kèo từ khung giờ đang giữ
+P -> UI : 1: Bấm "Tạo kèo mới"
+UI -> GW : 1.1: GET /players/me/match-sources
+GW -> VB : 1.1.1: Forward (chuyển tiếp)
+VB --> GW : 200 { sources[] } (khung giờ đang giữ & lượt đặt sân đã thanh toán)
+deactivate GW VB
+UI --> P : Hiển thị các khung giờ đang giữ và lượt đặt sân đã thanh toán
+P -> UI : 2: Chọn khung giờ đang giữ; chọn chế độ, đơn/đôi, tỷ lệ, thể thức, trình độ
+UI -> GW : 2.1: GET /matches/funding-preview?price&ratio&discipline&sourceType
+GW -> MM : 2.1.1: Forward (chuyển tiếp)
+MM -> MM : 2.1.1.1: calculateMatchFunding() (phần góp chủ kèo, phí mỗi chỗ, khoản giữ chờ kết quả)
+MM --> GW : 200 { funding }
+deactivate GW MM
+UI --> P : Hiển thị dòng tiền dự kiến
+P -> UI : 3: Bấm "Công bố kèo"
+UI -> GW : 3.1: POST /matches { holdId, mode, discipline, ratio, format, skillMin, skillMax }
+GW -> MM : 3.1.1: Forward (chuyển tiếp)
+alt [Kèo xếp hạng]
+  MM -> MDB : 3.1.1.1: assertRankedEligibility() (đã khai trình độ, không ở Mới chơi, đã chọn khu vực mùa giải)
+end
+alt [Chưa đủ điều kiện kèo xếp hạng]
+  MM --> GW : 409 { code: PASSPORT_REQUIRED | NEWCOMER_RANKED_BLOCKED | SEASON_REGION_REQUIRED }
+  UI --> P : Báo lý do, chỉnh lại cấu hình (bước 2)
+else [Giao lưu hoặc đủ điều kiện]
+  MM -> VB : 3.1.1.2: POST /bookings { holdId } (đổi khung giờ đang giữ thành lượt đặt sân)
+  MM -> VB : 3.1.1.3: GET /internal/bookings/:id/match-context
+  VB --> MM : 200 { startAt, thời lượng, giá, tỉnh/thành }
+  deactivate VB
+  alt [Còn dưới 24 giờ hoặc chọn BO5 cho sân từ 90 phút trở xuống]
+    MM --> GW : 422 { code: MATCH_LEAD_TOO_SHORT | MATCH_FORMAT_NOT_ALLOWED }
+    UI --> P : Báo "Chỉ tạo được kèo cho khung giờ còn ít nhất 24 giờ nữa." hoặc "… chỉ áp dụng thể thức BO3.", chọn lại (bước 2)
+  else [Hợp lệ]
+    MM -> MM : 3.1.1.4: computeMatchDeadline() (hạn chốt theo thời gian còn lại tới giờ chơi)
+    MM -> MDB : 3.1.1.5: Tạo kèo "Chờ đặt cọc", khóa cấu hình
+    MM --> GW : 201 { match, funding }
+    UI --> P : Chuyển sang thanh toán phần góp của chủ kèo (UC11)
+  end
+end
+deactivate P UI GW MM MDB VB
+
+banner A1 — Tạo kèo từ lượt đặt sân đã thanh toán (tại bước 2)
+P -> UI : 4: Chọn lượt đặt sân đã thanh toán, cấu hình, bấm "Công bố kèo"
+UI -> GW : 4.1: POST /matches { bookingId, … }
+GW -> MM : 4.1.1: Forward (chuyển tiếp)
+MM -> MM : 4.1.1.1: Kiểm tra như bước 3.1.1.1 – 3.1.1.4; tiền sân đã trả là phần góp của chủ kèo
+MM -> MDB : 4.1.1.2: Tạo kèo "Đang mở", khóa cấu hình
+MM --> GW : 201 { match: open }
+UI --> P : Kèo được mở để tìm người chơi
+deactivate P UI GW MM MDB
+
+banner A2 — Kèo đôi: mời đồng đội (sau bước 3)
+P -> UI : 5: Chọn người chơi, chọn "Đồng đội tự trả" hoặc "Tôi trả giúp", bấm "Gửi lời mời"
+UI -> GW : 5.1: POST /matches/:matchId/partner-invite { userId, payMode }
+GW -> MM : 5.1.1: Forward (chuyển tiếp)
+MM -> MDB : 5.1.1.1: invitePartner() (lưu lời mời, hạn = hạn chốt kèo)
+MM --> GW : 201 { invite }
+UI --> P : Báo đã gửi lời mời
+MM -> DD : 5.2: Gửi lời mời tới người được mời (thông báo qua RabbitMQ)
+alt [Bấm "Nhận lời" trước hạn chốt kèo]
+  DD -> GW : 6: POST /matches/:matchId/partner-invite/accept
+  GW -> MM : 6.1: Forward (chuyển tiếp)
+  MM -> MDB : 6.1.1: Đưa đồng đội vào đội của chủ kèo
+else [Bấm "Từ chối"]
+  DD -> GW : 6: POST /matches/:matchId/partner-invite/decline
+  GW -> MM : 6.1: Forward (chuyển tiếp)
+  MM -> MDB : 6.1.1: Đánh dấu lời mời bị từ chối
+end
+MM --> GW : 200 { invite }
+GW --> DD : Cập nhật trạng thái lời mời
+deactivate P UI GW MM MDB DD
+
+banner A3 — Chủ kèo hủy kèo (sau bước 3)
+P -> UI : 7: Bấm "Hủy kèo", rồi xác nhận
+UI -> GW : 7.1: POST /matches/:matchId/cancel
+GW -> MM : 7.1.1: Forward (chuyển tiếp)
+MM -> MDB : 7.1.1.1: cancelMatchByOrganizer() (kiểm hạn chốt kèo)
+alt [Sau hạn chốt kèo]
+  MM --> GW : 409 { code: MATCH_LOCKED_USE_INCIDENT }
+  UI --> P : Báo kèo đã qua hạn chốt nên không thể hủy, hướng dẫn báo sự cố (UC16b)
+else [Trước hạn chốt, kèo từ khung giờ đang giữ]
+  MM -> VB : 7.1.1.2: cancelThroughVenue() (hủy lượt đặt sân đang giữ, nhả khung giờ)
+  MM -> MDB : 7.1.1.3: Kèo sang "Đã hủy"; ghi outbox MatchCancelled
+  MM -> FIN : 7.2: MatchCancelled (qua RabbitMQ): hoàn 100% tiền người tham gia đã đóng vào ví
+  MM --> GW : 200 { match: cancelled }
+  UI --> P : Báo kèo đã hủy
+else [Trước hạn chốt, kèo từ lượt đặt sân đã thanh toán]
+  MM -> MDB : 7.1.1.2: closePaidBookingMatchLayer() (đóng kèo, giữ nguyên lượt đặt sân); outbox MatchCancelled
+  MM -> FIN : 7.2: MatchCancelled (qua RabbitMQ): hoàn 100% tiền người tham gia đã đóng vào ví
+  MM --> GW : 200 { match: cancelled }
+  UI --> P : Báo kèo đã hủy, lượt đặt sân được giữ nguyên
+end
