@@ -1,0 +1,438 @@
+[
+ {
+  "file": "m01.jpg",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    19
+   ],
+   [
+    13,
+    10
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "BAEK / LEE",
+   "right": "MATSU / SHIDA"
+  },
+  "error": ""
+ },
+ {
+  "file": "m02.jpg",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    24,
+    22
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "minConf": 0.95,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "ZHENG/HUANG",
+   "right": "JORDAN/OKTAV"
+  },
+  "error": ""
+ },
+ {
+  "file": "m03.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    19,
+    21
+   ],
+   [
+    10,
+    5
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "SHI Y.Q.",
+   "right": "VITIDSARN"
+  },
+  "error": ""
+ },
+ {
+  "file": "m04.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    19,
+    16
+   ]
+  ],
+  "minConf": 0.95,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "POPOV",
+   "right": "SHI Y.Q."
+  },
+  "error": ""
+ },
+ {
+  "file": "m05.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    19
+   ],
+   [
+    11,
+    16
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "SHI Y.Q.",
+   "right": "AXELSEN"
+  },
+  "error": ""
+ },
+ {
+  "file": "m06.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    13
+   ],
+   [
+    7,
+    10
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "AN S.Y.",
+   "right": "WANG Z.Y."
+  },
+  "error": ""
+ },
+ {
+  "file": "m07.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    18
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KIM / SEO",
+   "right": "LIANG / WANG"
+  },
+  "error": ""
+ },
+ {
+  "file": "m08.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    11,
+    17
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LOH K.Y.",
+   "right": "LEE Z.J."
+  },
+  "error": ""
+ },
+ {
+  "file": "m09.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    18
+   ],
+   [
+    9,
+    14
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "ZHENG / HUANG",
+   "right": "CHEN / TOH"
+  },
+  "error": ""
+ },
+ {
+  "file": "m10.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    12,
+    14
+   ]
+  ],
+  "minConf": 0.95,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "ZHENG / HUANG",
+   "right": "SEO / CHAE"
+  },
+  "error": ""
+ },
+ {
+  "file": "v01.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    17,
+    21
+   ],
+   [
+    6,
+    8
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "THÔNG THẠO/HƯNG THỊNH",
+   "right": "TẤN HƯNG/QUỐC KHẢI"
+  },
+  "error": ""
+ },
+ {
+  "file": "v02.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    7,
+    9
+   ],
+   [
+    15,
+    2
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "v03.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    12,
+    15
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Hoàng Hải/ Trung Tín (Venson)",
+   "right": "Mạnh An/ Thanh Phong (Tiên Sport)"
+  },
+  "error": ""
+ },
+ {
+  "file": "v04.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    7,
+    2
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "CHỊ 3 CẦU LÔNG/BÁCH THOR",
+   "right": "PHAN AN/KHÁNH LINH BADMINTON"
+  },
+  "error": ""
+ },
+ {
+  "file": "p01.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    18
+   ],
+   [
+    12,
+    12
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Hyuk Gyun / Seok Hyun",
+   "right": "Dinh Hoang / Dinh Manh"
+  },
+  "error": ""
+ },
+ {
+  "file": "p02.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    11,
+    14
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LÊ ĐỨC PHÁT (QUÂN ĐỘI)",
+   "right": "NGUYỄN HẢI ĐĂNG (TPHCM)"
+  },
+  "error": ""
+ },
+ {
+  "file": "p03.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    19,
+    21
+   ],
+   [
+    7,
+    3
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LU / LIN",
+   "right": "TRAN / PHAM"
+  },
+  "error": ""
+ },
+ {
+  "file": "p04.png",
+  "model": "gemini:gemini-3.5-flash-lite",
+  "attempts": [
+   "gemini:ok"
+  ],
+  "sets": [
+   [
+    21,
+    12
+   ]
+  ],
+  "minConf": 0.99,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "TRAN / PHAM",
+   "right": "RAVIKRISHNA / ANANTHAKUMAR"
+  },
+  "error": ""
+ }
+]

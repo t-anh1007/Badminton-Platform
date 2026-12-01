@@ -1,0 +1,19 @@
+id,file,match,source,license
+m01,m01.jpg,Baek/Lee vs Matsuyama/Shida (Hangzhou),Roboflow badminton-scoreboard-detection-g7r8x baek_matsuyama_frame_0109,CC BY 4.0
+m02,m02.jpg,Zheng/Huang vs Jordan/Oktavianti (French Open 2019),Roboflow badminton-scoreboard-detection-g7r8x zheng_huang_frame_0111,CC BY 4.0
+m03,m03.png,Shi Yu Qi vs Vitidsarn (World Ch. 2025 F),https://www.youtube.com/watch?v=KgH2FQwZXG0 t=2783,BWF TV (screenshot)
+m04,m04.png,Popov vs Shi Yu Qi (World Tour Finals 2025 F),https://www.youtube.com/watch?v=mMp8XfBXde4 t=1746,BWF TV (screenshot)
+m05,m05.png,Shi Yu Qi vs Axelsen (Denmark Open 2025 SF),https://www.youtube.com/watch?v=9WVwZSzixh0 t=2816,BWF TV (screenshot)
+m06,m06.png,An Se Young vs Wang Zhi Yi (World Tour Finals 2025 F),https://www.youtube.com/watch?v=-TTZPmvK918 t=3130,BWF TV (screenshot)
+m07,m07.png,Kim/Seo vs Liang/Wang (World Tour Finals 2025 F),https://www.youtube.com/watch?v=p6I4Pr_ZfF8 t=1709,BWF TV (screenshot)
+m08,m08.png,Loh Kean Yew vs Lee Zii Jia (All England 2024),https://www.youtube.com/watch?v=TdVdkhDyJM8 t=1150,BWF TV (screenshot)
+m09,m09.png,Zheng/Huang vs Chen/Toh (World Tour Finals 2024 F),https://www.youtube.com/watch?v=gZi-YhGUKtU t=2648,BWF TV (screenshot)
+m10,m10.png,Zheng/Huang vs Seo/Chae (Singapore Open 2024),https://www.youtube.com/watch?v=Oji3Q7Ypilw t=1270,BWF TV (screenshot)
+v01,v01.png,Thông Thạo/Hưng Thịnh vs Tấn Hưng/Quốc Khải (giao lưu Hải Yến lần 4),https://www.youtube.com/watch?v=2XF-ilqkc34 t=393,phong trào VN (screenshot)
+v02,v02.png,Hoàng Hải/Trung Tín vs Công Phước/Đức Lộc (CK đôi nam nâng cao Venson x Lava),https://www.youtube.com/watch?v=0FRGARN7_YA t=424,phong trào VN
+v03,v03.png,Hoàng Hải/Trung Tín vs Mạnh An/Thanh Phong (BK đôi nam nâng cao Venson x Lava),https://www.youtube.com/watch?v=H_aPYB0GVHY t=408,phong trào VN
+v04,v04.png,Chị 3 Cầu Lông/Bách Thor vs Phan An/Khánh Linh (CK Badminton Tiktokers VNB),https://www.youtube.com/watch?v=x3u9B0DEK0E t=254,phong trào VN
+p01,p01.png,Hyuk Gyun/Seok Hyun vs Đình Hoàng/Đình Mạnh (Felet Vietnam International Series),https://www.youtube.com/watch?v=oiT4B4ZeC_g t=1483,chuyên nghiệp VN
+p02,p02.png,Lê Đức Phát vs Nguyễn Hải Đăng (Giải VĐQG),https://www.youtube.com/watch?v=_36w4VmS1qU t=406,chuyên nghiệp VN
+p03,p03.png,Lu/Lin vs Trần Đình Mạnh/Phạm Thị Khánh (Vietnam International Challenge),https://www.youtube.com/watch?v=GgxaO3I-K-E t=1289,chuyên nghiệp VN
+p04,p04.png,Trần/Phạm vs Ravikrishna/Ananthakumar (Vietnam International Challenge 2026),https://www.youtube.com/watch?v=q3KO9qw2n_U t=843,chuyên nghiệp VN
