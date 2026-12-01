@@ -1,0 +1,1694 @@
+[
+  {
+    "id": "T2-01",
+    "group": "clear",
+    "type": "G_vs_Yt",
+    "format": "bo3",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh có giờ chụp ↔ Vàng không có giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-02",
+    "group": "clear",
+    "type": "G_vs_Yt",
+    "format": "bo3",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh có giờ chụp ↔ Vàng không có giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-03",
+    "group": "clear",
+    "type": "G_vs_Yt",
+    "format": "bo5",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh có giờ chụp ↔ Vàng không có giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-04",
+    "group": "clear",
+    "type": "G_vs_Yt",
+    "format": "bo5",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh có giờ chụp ↔ Vàng không có giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 16
+          },
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-05",
+    "group": "clear",
+    "type": "G_vs_Yd",
+    "format": "bo3",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh ↔ Vàng gần trùng ảnh hồ sơ khác",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-06",
+    "group": "clear",
+    "type": "G_vs_Yd",
+    "format": "bo3",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh ↔ Vàng gần trùng ảnh hồ sơ khác",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-07",
+    "group": "clear",
+    "type": "G_vs_Yd",
+    "format": "bo5",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh ↔ Vàng gần trùng ảnh hồ sơ khác",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-08",
+    "group": "clear",
+    "type": "G_vs_Yd",
+    "format": "bo5",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh ↔ Vàng gần trùng ảnh hồ sơ khác",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 16
+          },
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-09",
+    "group": "clear",
+    "type": "G_vs_Ys",
+    "format": "bo3",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh ↔ Vàng chụp màn hình, không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-10",
+    "group": "clear",
+    "type": "G_vs_Ys",
+    "format": "bo3",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh ↔ Vàng chụp màn hình, không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-11",
+    "group": "clear",
+    "type": "G_vs_Ys",
+    "format": "bo5",
+    "expected": "TEAM_A_WIN",
+    "note": "Xanh ↔ Vàng chụp màn hình, không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-12",
+    "group": "clear",
+    "type": "G_vs_Ys",
+    "format": "bo5",
+    "expected": "TEAM_B_WIN",
+    "note": "Xanh ↔ Vàng chụp màn hình, không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 21,
+            "b": 16
+          },
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-13",
+    "group": "clear",
+    "type": "GG_vs_Yt",
+    "format": "bo3",
+    "expected": "TEAM_A_WIN",
+    "note": "Hai ảnh Xanh cùng bên ↔ một ảnh Vàng không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-14",
+    "group": "clear",
+    "type": "GG_vs_Yt",
+    "format": "bo3",
+    "expected": "TEAM_B_WIN",
+    "note": "Hai ảnh Xanh cùng bên ↔ một ảnh Vàng không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-15",
+    "group": "clear",
+    "type": "GG_vs_Yt",
+    "format": "bo5",
+    "expected": "TEAM_A_WIN",
+    "note": "Hai ảnh Xanh cùng bên ↔ một ảnh Vàng không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-16",
+    "group": "clear",
+    "type": "GG_vs_Yt",
+    "format": "bo5",
+    "expected": "TEAM_B_WIN",
+    "note": "Hai ảnh Xanh cùng bên ↔ một ảnh Vàng không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 16
+          },
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-17",
+    "group": "ambiguous",
+    "type": "G_vs_G",
+    "format": "bo3",
+    "expected": "ESCALATE",
+    "note": "Hai ảnh Xanh có giờ chụp, mâu thuẫn",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-18",
+    "group": "ambiguous",
+    "type": "G_vs_G",
+    "format": "bo5",
+    "expected": "ESCALATE",
+    "note": "Hai ảnh Xanh có giờ chụp, mâu thuẫn",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 13
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 14,
+            "b": 21
+          },
+          {
+            "a": 18,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 23
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-19",
+    "group": "ambiguous",
+    "type": "GG_vs_GG",
+    "format": "bo5",
+    "expected": "ESCALATE",
+    "note": "Mỗi bên hai ảnh Xanh, mâu thuẫn",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:24:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:49:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:17:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 16,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 17
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E4",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 14
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 23,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-20",
+    "group": "ambiguous",
+    "type": "G_vs_GYt",
+    "format": "bo3",
+    "expected": "ESCALATE",
+    "note": "Xanh ↔ Xanh + Vàng; hai ảnh Xanh mâu thuẫn",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "green",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 12
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-21",
+    "group": "ambiguous",
+    "type": "Yt_vs_Yt",
+    "format": "bo5",
+    "expected": "ESCALATE",
+    "note": "Hai bên chỉ có Vàng không giờ chụp (giống ca mẫu sample-03)",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 18,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 21,
+            "b": 16
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 18,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 21,
+            "b": 16
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E3",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 13,
+            "b": 21
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:42:00.000Z"
+      },
+      {
+        "evidenceId": "E4",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 13,
+            "b": 21
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 18,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:49:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-22",
+    "group": "ambiguous",
+    "type": "Yd_vs_Yd",
+    "format": "bo3",
+    "expected": "ESCALATE",
+    "note": "Hai bên đều Vàng gần trùng",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 15
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:10:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 20,
+            "b": 22
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-23",
+    "group": "ambiguous",
+    "type": "Ys_vs_Yt",
+    "format": "bo3",
+    "expected": "ESCALATE",
+    "note": "Chụp màn hình ↔ không giờ chụp",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 12,
+            "b": 21
+          },
+          {
+            "a": 19,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 22,
+            "b": 20
+          },
+          {
+            "a": 21,
+            "b": 16
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  },
+  {
+    "id": "T2-24",
+    "group": "ambiguous",
+    "type": "Yd_vs_Ys",
+    "format": "bo5",
+    "expected": "ESCALATE",
+    "note": "Gần trùng ↔ chụp màn hình",
+    "evidence": [
+      {
+        "evidenceId": "E1",
+        "team": "B",
+        "supports": "TEAM_B_WIN",
+        "level": "yellow",
+        "capturedAt": null,
+        "nearDuplicate": false,
+        "screenshot": true,
+        "sets": [
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          },
+          {
+            "a": 19,
+            "b": 21
+          },
+          {
+            "a": 16,
+            "b": 21
+          }
+        ],
+        "submittedAt": "2026-11-08T12:35:00.000Z"
+      },
+      {
+        "evidenceId": "E2",
+        "team": "A",
+        "supports": "TEAM_A_WIN",
+        "level": "yellow",
+        "capturedAt": "2026-11-08T12:03:00.000Z",
+        "nearDuplicate": true,
+        "screenshot": false,
+        "sets": [
+          {
+            "a": 21,
+            "b": 16
+          },
+          {
+            "a": 15,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 19
+          },
+          {
+            "a": 17,
+            "b": 21
+          },
+          {
+            "a": 21,
+            "b": 18
+          }
+        ],
+        "submittedAt": "2026-11-08T12:28:00.000Z"
+      }
+    ]
+  }
+]

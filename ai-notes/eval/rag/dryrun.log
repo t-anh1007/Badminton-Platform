@@ -1,0 +1,18 @@
+D:\KhoaLuanTN\ai-notes\eval\rag\run.ts:34
+if (!LINK) throw new Error('Thiếu AI_RULING_CHAIN hoặc khóa API của mắt xích được chọn');
+                 ^
+
+
+Error: Thiếu AI_RULING_CHAIN hoặc khóa API của mắt xích được chọn
+    at log (D:\KhoaLuanTN\ai-notes\eval\rag\run.ts:34:18)
+    at Object.<anonymous> (D:\KhoaLuanTN\ai-notes\eval\rag\run.ts:103:42)
+    at Module._compile (node:internal/modules/cjs/loader:1688:14)
+    at Object.transformer (D:\KhoaLuanTN\node_modules\tsx\dist\register-CRHZwkwo.cjs:9:3339)
+    at Module.load (node:internal/modules/cjs/loader:1423:32)
+    at Function._load (node:internal/modules/cjs/loader:1246:12)
+    at TracingChannel.traceSync (node:diagnostics_channel:322:14)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:235:24)
+    at cjsLoader (node:internal/modules/esm/translators:268:5)
+    at ModuleWrap.<anonymous> (node:internal/modules/esm/translators:202:7)
+
+Node.js v22.18.0
