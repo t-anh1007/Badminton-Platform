@@ -1,0 +1,1025 @@
+{
+ "images": {
+  "real01.png": {
+   "sets": [
+    [
+     10,
+     12
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real02.png": {
+   "sets": [
+    [
+     0,
+     1
+    ],
+    [
+     17,
+     11
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "yellow",
+   "reasons": [
+    "LOW_CELL_CONFIDENCE"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real03.png": {
+   "sets": [
+    [
+     17,
+     20
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real04.png": {
+   "sets": [
+    [
+     18,
+     20
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real05.png": {
+   "sets": [
+    [
+     10,
+     10
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real06.png": {
+   "sets": [
+    [
+     21,
+     10
+    ],
+    [
+     19,
+     12
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real07.png": {
+   "sets": [
+    [
+     5,
+     10
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real08.png": {
+   "sets": [
+    [
+     19,
+     21
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real09.png": {
+   "sets": [
+    [
+     19,
+     17
+    ],
+    [
+     21,
+     19
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_B",
+   "level": "yellow",
+   "reasons": [
+    "NEAR_DUPLICATE",
+    "LOW_CELL_CONFIDENCE"
+   ],
+   "exact": false,
+   "near": true
+  },
+  "real10.jpg": {
+   "sets": [
+    [
+     0,
+     2
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real11.jpg": {
+   "sets": [
+    [
+     6,
+     3
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real12.jpg": {
+   "sets": [
+    [
+     9,
+     17
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real13.jpg": {
+   "sets": [
+    [
+     20,
+     14
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real14.jpg": {
+   "sets": [
+    [
+     21,
+     15
+    ],
+    [
+     17,
+     6
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real15.jpg": {
+   "sets": [
+    [
+     21,
+     15
+    ],
+    [
+     20,
+     9
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real16.jpg": {
+   "sets": [
+    [
+     12,
+     21
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     18,
+     20
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real17.jpg": {
+   "sets": [
+    [
+     8,
+     16
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real19.jpg": {
+   "sets": [
+    [
+     10,
+     0
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real20.png": {
+   "sets": [
+    [
+     5,
+     5
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real21.png": {
+   "sets": [
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     20
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real22.png": {
+   "sets": [
+    [
+     7,
+     4
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real23.png": {
+   "sets": [
+    [
+     21,
+     18
+    ],
+    [
+     9,
+     9
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real24.png": {
+   "sets": [
+    [
+     21,
+     18
+    ],
+    [
+     16,
+     21
+    ],
+    [
+     20,
+     15
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real25.png": {
+   "sets": [
+    [
+     2,
+     10
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real26.png": {
+   "sets": [
+    [
+     15,
+     21
+    ],
+    [
+     10,
+     20
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real28.png": {
+   "sets": [
+    [
+     22,
+     20
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "conf": 0.9,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real29.png": {
+   "sets": [
+    [
+     18,
+     18
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "real30.jpg": {
+   "sets": [
+    [
+     10,
+     17
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real31.jpg": {
+   "sets": [
+    [
+     12,
+     21
+    ],
+    [
+     11,
+     20
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "real32.png": {
+   "sets": [
+    [
+     7,
+     10
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "realR1.png": {
+   "sets": [
+    [
+     12,
+     20
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "realR2.jpg": {
+   "sets": [
+    [
+     12,
+     21
+    ],
+    [
+     21,
+     19
+    ],
+    [
+     9,
+     11
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_0.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     8,
+     8
+    ]
+   ],
+   "conf": 0.9,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_5.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     8,
+     11
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "yellow",
+   "reasons": [
+    "MULTIPLE_BOARDS"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_11.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     7,
+     6
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_16.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     6,
+     6
+    ]
+   ],
+   "conf": 0.9,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_22.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     3,
+     4
+    ]
+   ],
+   "conf": 0.9,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_27.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     7,
+     8
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_33.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     4,
+     5
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_38.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     0,
+     0
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_55.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ],
+    [
+     3,
+     3
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame_58.jpg": {
+   "sets": [
+    [
+     22,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     20,
+     4
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame_67.jpg": {
+   "sets": [
+    [
+     22,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     12,
+     21
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame2_190.jpg": {
+   "sets": [
+    [
+     21,
+     16
+    ],
+    [
+     10,
+     4
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame2_105.jpg": {
+   "sets": [
+    [
+     21,
+     16
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame2_71.jpg": {
+   "sets": [
+    [
+     21,
+     16
+    ],
+    [
+     14,
+     4
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame2_42.jpg": {
+   "sets": [
+    [
+     21,
+     16
+    ],
+    [
+     15,
+     6
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame2_30.jpg": {
+   "sets": [
+    [
+     21,
+     16
+    ],
+    [
+     19,
+     10
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame1_195.jpg": {
+   "sets": [
+    [
+     7,
+     17
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame1_160.jpg": {
+   "sets": [
+    [
+     4,
+     5
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame1_42.jpg": {
+   "sets": [
+    [
+     1,
+     9
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame1_36.jpg": {
+   "sets": [
+    [
+     0,
+     4
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame1_17.jpg": {
+   "sets": [
+    [
+     0,
+     0
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame1_1.jpg": {
+   "sets": [
+    [
+     6,
+     16
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame_255.jpg": {
+   "sets": [],
+   "conf": null,
+   "mapped": "left_is_A",
+   "level": "yellow",
+   "reasons": [
+    "AI_UNAVAILABLE"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "frame_134.jpg": {
+   "sets": [
+    [
+     22,
+     20
+    ],
+    [
+     15,
+     19
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame_116.jpg": {
+   "sets": [
+    [
+     22,
+     20
+    ],
+    [
+     15,
+     21
+    ],
+    [
+     4,
+     0
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "frame_28.jpg": {
+   "sets": [],
+   "conf": null,
+   "mapped": "left_is_A",
+   "level": "yellow",
+   "reasons": [
+    "AI_UNAVAILABLE"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "Aadya_100.jpg": {
+   "sets": [
+    [
+     14,
+     21
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  }
+ },
+ "planted": {
+  "resave-same-bytes": {
+   "exact": 59,
+   "near": 0,
+   "missed": 0
+  },
+  "jpeg-q80": {
+   "exact": 0,
+   "near": 55,
+   "missed": 4
+  },
+  "resize-75%": {
+   "exact": 0,
+   "near": 59,
+   "missed": 0
+  },
+  "crop-3%": {
+   "exact": 0,
+   "near": 32,
+   "missed": 27
+  }
+ }
+}

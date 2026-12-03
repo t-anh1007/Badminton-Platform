@@ -1,0 +1,1408 @@
+[
+ {
+  "file": "real01.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    10,
+    12
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "IND - PRANNOY (13)",
+   "right": "VIE"
+  },
+  "error": ""
+ },
+ {
+  "file": "real02.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    0,
+    1
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "IND",
+   "right": "VIE"
+  },
+  "error": ""
+ },
+ {
+  "file": "real03.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    17,
+    20
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "ITA\nFabio Caponio",
+   "right": "LE Duc Phat"
+  },
+  "error": ""
+ },
+ {
+  "file": "real04.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    18,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Fabio Caponio",
+   "right": "LE Duc Phat"
+  },
+  "error": ""
+ },
+ {
+  "file": "real05.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    10,
+    10
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real06.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    19
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LE Duc Phat",
+   "right": "Viren NETASINGH"
+  },
+  "error": ""
+ },
+ {
+  "file": "real07.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    5,
+    10
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Ger\nKai Shhaefer",
+   "right": "Le Duc Phat\nVie"
+  },
+  "error": ""
+ },
+ {
+  "file": "real08.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    13,
+    12
+   ],
+   [
+    19,
+    21
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Ger",
+   "right": "Vie"
+  },
+  "error": ""
+ },
+ {
+  "file": "real09.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    17,
+    19
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Ger",
+   "right": "Vie"
+  },
+  "error": ""
+ },
+ {
+  "file": "real10.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    0,
+    2
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real11.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    6,
+    10
+   ],
+   [
+    3,
+    0
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real12.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    17,
+    0
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real13.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    20,
+    14
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "[1] NGUYỄN THỦY LINH",
+   "right": "[4] VŨ THỊ TRANG"
+  },
+  "error": ""
+ },
+ {
+  "file": "real14.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    15
+   ],
+   [
+    17,
+    6
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "[1] NGUYỄN THỦY LINH",
+   "right": "[4] VŨ THỊ TRANG"
+  },
+  "error": ""
+ },
+ {
+  "file": "real15.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    15
+   ],
+   [
+    20,
+    9
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "[1] NGUYỄN THỦY LINH",
+   "right": "[4] VŨ THỊ TRANG"
+  },
+  "error": ""
+ },
+ {
+  "file": "real16.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    12,
+    21
+   ],
+   [
+    21,
+    19
+   ],
+   [
+    18,
+    20
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "WANG YU SI",
+   "right": "NGUYEN THUY LINH"
+  },
+  "error": ""
+ },
+ {
+  "file": "real17.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    8,
+    16
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real19.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    10,
+    10
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": null,
+   "right": null
+  },
+  "error": ""
+ },
+ {
+  "file": "real20.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    5,
+    5
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "NGUYEN",
+   "right": "OKUHARA"
+  },
+  "error": ""
+ },
+ {
+  "file": "real21.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    15,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "NGUYEN",
+   "right": "OKUHARA"
+  },
+  "error": ""
+ },
+ {
+  "file": "real22.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    7,
+    4
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "WU Y.T.",
+   "right": "BLICHFELDT"
+  },
+  "error": ""
+ },
+ {
+  "file": "real23.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    9,
+    9
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "Vũ T.T",
+   "right": "Blichfeldt"
+  },
+  "error": ""
+ },
+ {
+  "file": "real24.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    18
+   ],
+   [
+    16,
+    21
+   ],
+   [
+    20,
+    15
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VUIT.T",
+   "right": "BLICHFELDT"
+  },
+  "error": ""
+ },
+ {
+  "file": "real25.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    2,
+    10
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VU T.T.",
+   "right": "TAI T.Y."
+  },
+  "error": ""
+ },
+ {
+  "file": "real26.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    15,
+    10
+   ],
+   [
+    21,
+    20
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VU T.T.",
+   "right": "TAI T.Y."
+  },
+  "error": ""
+ },
+ {
+  "file": "real28.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    22,
+    20
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "BEIWEN ZHANG (9)",
+   "right": "THUY LINH NGUYEN"
+  },
+  "error": ""
+ },
+ {
+  "file": "real29.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    18,
+    18
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "USA",
+   "right": "VIE"
+  },
+  "error": ""
+ },
+ {
+  "file": "real30.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    10,
+    17
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "BILQIS PRASISTA",
+   "right": "THUY LINH NGUYEN"
+  },
+  "error": ""
+ },
+ {
+  "file": "real31.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    20
+   ],
+   [
+    12,
+    11
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "BILQIS PRASISTA",
+   "right": "THUY LINH NGUYEN"
+  },
+  "error": ""
+ },
+ {
+  "file": "real32.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    0,
+    7
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VU T. ANH THU",
+   "right": "A. KURIHARA"
+  },
+  "error": ""
+ },
+ {
+  "file": "realR1.png",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    12,
+    20
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VU T. ANH THU",
+   "right": "A. KURIHARA"
+  },
+  "error": ""
+ },
+ {
+  "file": "realR2.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    12,
+    21
+   ],
+   [
+    21,
+    19
+   ],
+   [
+    9,
+    11
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "WANG YU SI",
+   "right": "NGUYEN THUY LINH"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_0.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    8
+   ],
+   [
+    21,
+    8
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_5.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    8
+   ],
+   [
+    21,
+    11
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_11.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    21
+   ],
+   [
+    7,
+    6
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_16.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    6
+   ],
+   [
+    14,
+    6
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_22.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_27.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    8
+   ],
+   [
+    14,
+    7
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_33.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    4
+   ],
+   [
+    21,
+    5
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_38.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_55.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_58.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    22,
+    20
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    20,
+    4
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_67.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    22,
+    20
+   ],
+   [
+    15,
+    21
+   ],
+   [
+    12,
+    1
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame2_190.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    16
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "YIN CHAK CHAN",
+   "right": "KARTIKEY GULSHAN KUMAR"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame2_105.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    16
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "YIN CHAK CHAN",
+   "right": "KARTIKEY GULSHAN KUMAR"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame2_71.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    16
+   ],
+   [
+    14,
+    4
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "YIN CHAK CHAN",
+   "right": "KARTIKEY GULSHAN KUMAR"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame2_42.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    15
+   ],
+   [
+    16,
+    6
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "YIN CHAK CHAN",
+   "right": "KARTIKEY GULSHAN KUMAR"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame2_30.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    21,
+    16
+   ],
+   [
+    19,
+    10
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "YIN CHAK CHAN",
+   "right": "KARTIKEY GULSHAN KUMAR"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_195.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    7,
+    17
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_160.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    6,
+    5
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_42.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    6,
+    9
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_36.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    6,
+    1
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_17.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    0,
+    0
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame1_1.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    6,
+    16
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "KOR",
+   "right": "CHN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_255.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    0,
+    1
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_134.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    22,
+    15
+   ],
+   [
+    20,
+    19
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_116.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    22,
+    20
+   ],
+   [
+    15,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "frame_28.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    2,
+    1
+   ]
+  ],
+  "minConf": 0,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "LEE",
+   "right": "LIN"
+  },
+  "error": ""
+ },
+ {
+  "file": "Aadya_100.jpg",
+  "model": "cloudflare:@cf/meta/llama-4-scout-17b-16e-instruct",
+  "attempts": [
+   "cloudflare:ok"
+  ],
+  "sets": [
+   [
+    14,
+    21
+   ]
+  ],
+  "minConf": 1,
+  "isScreenshot": true,
+  "boards": 1,
+  "unreadable": false,
+  "columns": {
+   "left": "VARIYATH Aadya",
+   "right": "CHUA Hui Zhen Grace"
+  },
+  "error": ""
+ }
+]
