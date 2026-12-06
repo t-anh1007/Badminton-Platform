@@ -74,43 +74,47 @@ Tác vụ tầng 2 chạy nền nên có thể bị gọi chồng. Hồ sơ vì 
 
 Độ chính xác của hai bước có AI được đo trong đề tài nghiên cứu khoa học của cùng nhóm tác giả. Mục này tóm tắt các số liệu chính; cách thiết kế thí nghiệm và phân tích đầy đủ được trình bày trong hai bài báo của đề tài đó. Mọi phép đo đều chạy đúng mã nguồn của hệ thống, gồm hàm đọc ảnh, chuỗi dự phòng, hàm xếp mức và hàm truy hồi, chứ không dùng một bản dựng lại riêng cho thí nghiệm.
 
-**Đọc ảnh bảng tỉ số.** Bộ dữ liệu gồm 59 ảnh bảng tỉ số thật (32 ảnh lấy từ các trang tin và mạng xã hội, 27 ảnh cắt từ video trận đấu công khai) với tổng cộng 100 set, mỗi ảnh có tỉ số đúng do người nhập tay. Các ảnh được đọc ngày 09/11/2026 qua chuỗi dự phòng thật: Gemini 3.5 Flash-Lite đọc 40 ảnh cho tới khi hết hạn mức miễn phí, Llama 4 Scout trên Cloudflare Workers AI đọc 19 ảnh còn lại. Một ảnh được tính là đúng chỉ khi mọi set, mọi ô đều khớp.
+**Đọc ảnh bảng tỉ số.** Bộ dữ liệu gồm 130 ảnh bảng tỉ số thật từ 39 trận, chia làm ba tập. Tập A là tập chính, gồm 59 ảnh từ 21 trận: 32 ảnh lấy từ trang tin và mạng xã hội về các trận có người chơi Việt Nam, 27 ảnh cắt từ bốn video trận đấu công khai. Tập B gồm 53 khung hình khác cắt từ chính bốn video đó, trước đó chưa được gán nhãn hay phân tích, để kiểm tra kết quả trên dữ liệu chưa thấy. Tập C gồm 18 ảnh của 18 trận độc lập (giải quốc tế, giải phong trào và giải chuyên nghiệp tại Việt Nam), mỗi trận một ảnh, là phép kiểm tra chặt nhất vì không trận nào xuất hiện ở tập khác. Ngày 01/12/2026, Gemini 3.5 Flash-Lite và Llama 4 Scout trên Cloudflare Workers AI mỗi mô hình đọc riêng toàn bộ 130 ảnh, không có dự phòng, qua đúng hàm đọc ảnh của hệ thống. Vì Gemini đứng đầu chuỗi và trả lời đủ mọi ảnh, kết quả của chuỗi production trùng với kết quả của Gemini. Một ảnh được tính là đúng chỉ khi mọi set, mọi ô đều khớp. Vì các ảnh cùng một trận giống nhau, mọi khoảng tin cậy đều được ước lượng bằng cách lấy mẫu lại theo trận chứ không theo ảnh.
 
-Table: Độ chính xác đọc ảnh trên 59 ảnh thật
-Widths: 30,24,46
-| Mức đánh giá | Số đúng | Tỉ lệ (khoảng tin cậy 95%) |
+Đáp án của tập A do Tuấn Anh nhập tay trên một trang chấm có hiện kết quả đọc trước đó của AI, nên không phải chấm mù. Để kiểm tra, Trần Chí Tiến chấm mù 39 ảnh (mỗi trận một ảnh, trang chấm chỉ hiện ảnh) và cả 53 khung của tập B. Sau khi áp cùng quy ước ghi nhãn, hai người khớp 19/21 ảnh tập A và 53/53 khung tập B; hai ảnh lệch là một bảng điểm bị tay che một phần, và cả hai mô hình đều đọc sai hai ảnh này dù dùng đáp án nào. Xét trên việc mỗi lần đọc được tính là đúng hay sai, hệ số Cohen's κ giữa hai người bằng 1,00, tức đổi người chấm không làm thay đổi kết luận nào.
+
+Table: Độ chính xác đọc ảnh trên 59 ảnh của tập A
+Widths: 30,35,35
+| Mức đánh giá | Gemini 3.5 Flash-Lite | Llama 4 Scout |
 |---|---|---|
-| Cả ảnh | 38 / 59 | 64,4% (51,7–75,4%) |
-| Từng set | 75 / 100 | 75,0% (65,7–82,5%) |
-| Từng ô điểm | 163 / 200 | 81,5% (75,5–86,3%) |
-| Bên dẫn trước | 46 / 59 | 78,0% (65,9–86,6%) |
+| Cả ảnh | 46 / 59 (78,0%) | 27 / 59 (45,8%) |
+| Từng set | 82 / 98 (83,7%) | 54 / 98 (55,1%) |
+| Từng ô điểm | 173 / 196 (88,3%) | 126 / 196 (64,3%) |
 
-Cứ ba ảnh thì vẫn có một ảnh sai ít nhất một chỗ, nên kết quả đọc ảnh một mình không đủ để chốt trận. Mô hình dự phòng là điểm yếu: Gemini đọc đúng 30/40 ảnh (75,0%), còn Llama 4 Scout chỉ đúng 8/19 ảnh (42,1%), khác biệt có ý nghĩa thống kê (kiểm định Fisher, p = 0,020). Nghĩa là độ chính xác giảm rõ mỗi khi hạn mức của Gemini hết.
+Khoảng tin cậy 95% của độ chính xác cả ảnh là 66,1–88,0% với Gemini và 32,4–61,1% với Llama. Trên cùng các ảnh, Gemini đúng mà Llama sai ở 22 ảnh, chiều ngược lại chỉ 3 ảnh (kiểm định McNemar, p = 0,0002). Khoảng cách này giữ nguyên trên dữ liệu chưa thấy: ở tập B Gemini đúng 50/53 khung, Llama 38/53 (p = 0,0018). Ở tập C hai mô hình đúng 14 và 12 trên 18 ảnh, chênh lệch quá nhỏ để có ý nghĩa thống kê (p = 0,69). Ngay cả mô hình tốt hơn vẫn đọc sai khoảng một ảnh trong năm, nên kết quả đọc ảnh một mình không đủ để chốt trận, và độ chính xác giảm rõ mỗi khi hệ thống phải rơi xuống mô hình dự phòng.
 
-Phát hiện quan trọng hơn là điểm tự tin của mô hình không cho biết ảnh nào đọc đúng. Mô hình báo độ chắc chắn từ 0,90 trở lên cho 57/59 ảnh, nhưng AUROC chỉ đạt 0,43 (khoảng tin cậy 95%: 0,26–0,60), tức không tốt hơn đoán ngẫu nhiên. Ở các ảnh mô hình báo chắc chắn tuyệt đối 1,00, chỉ 8/19 ảnh thực sự đúng. Bảng 5.4 so sánh chính sách xếp mức của hệ thống với cách đơn giản là đặt ngưỡng trên điểm tự tin.
+Phát hiện quan trọng hơn là điểm tự tin của mô hình không cho biết ảnh nào đọc đúng. Gemini chỉ báo ba giá trị 0,90, 0,95 và 0,99; ở mức 0,99 có 19/24 ảnh đúng, không cao hơn mức 0,95 (23/29). Llama báo 1,00 cho cả 52 lần đọc có trả lời nhưng chỉ 25 lần đúng. AUROC của cả hai mô hình chỉ đạt 0,54 (với Gemini, khoảng tin cậy 95%: 0,34–0,71), gần với đoán ngẫu nhiên. Bảng 5.4 so sánh chính sách xếp mức của hệ thống với cách đơn giản là đặt ngưỡng trên điểm tự tin, cùng trên tập A và cùng kết quả đọc của Gemini.
 
-Table: Số ảnh được cho đi tiếp tự động theo từng chính sách
+Table: Số ảnh được cho đi tiếp tự động theo từng chính sách (tập A, Gemini)
 Widths: 40,20,20,20
 | Chính sách | Tự động | Trong đó sai | Độ chính xác dương |
 |---|---|---|---|
-| Độ chắc chắn ≥ 0,80 | 57 | 19 | 66,7% |
-| Độ chắc chắn ≥ 0,95 | 55 | 19 | 65,5% |
-| Độ chắc chắn ≥ 0,99 | 35 | 12 | 65,7% |
-| Chính sách xếp mức (mức Xanh) | 36 | 7 | 80,6% |
+| Độ chắc chắn ≥ 0,80 | 57 | 11 | 80,7% |
+| Độ chắc chắn ≥ 0,95 | 53 | 11 | 79,2% |
+| Độ chắc chắn ≥ 0,99 | 24 | 5 | 79,2% |
+| Chính sách xếp mức (mức Xanh) | 40 | 6 | 85,0% |
 
-Nâng ngưỡng tự tin chỉ loại bớt ảnh đúng và ảnh sai với tỉ lệ gần như nhau, nên độ chính xác dương luôn quanh mức hai phần ba. Chính sách xếp mức cho đi tiếp 36 ảnh, chỉ 7 ảnh sai, và trả 14/21 ảnh đọc sai về cho người khai kiểm tra lại. Tính chung, 52/59 ảnh (88,1%) không rơi vào trường hợp đọc sai mà vẫn được tự chốt. Phần lớn ảnh mức Vàng bị chặn bởi một tín hiệu nằm ngoài mô hình: tên trên cột tỉ số không khớp với tên các thành viên đã đăng ký. Cái giá phải trả là 9/38 ảnh đọc đúng cũng phải kiểm tra lại.
+Nâng ngưỡng tự tin chỉ loại bớt ảnh đúng và ảnh sai với tỉ lệ gần như nhau, nên độ chính xác dương luôn ở khoảng 79–81%. Chính sách xếp mức cho đi tiếp 40 ảnh, chỉ 6 ảnh sai, so với 53 ảnh và 11 ảnh sai ở ngưỡng 0,95. Chính sách xếp mức và ngưỡng 0,9 cho từng ô đã nằm cố định trong mã nguồn từ ngày 21/10/2026, trước khi đọc bất kỳ ảnh nào của phép đo, nên không tham số nào được chỉnh theo dữ liệu. Ngược lại, kể cả khi cho ngưỡng tự tin lợi thế bằng cách chọn ngưỡng tốt nhất trên các trận còn lại rồi áp lên trận bị giữ ra, cách này vẫn cho đi tiếp 48 ảnh với 11 ảnh sai. Phần lớn ảnh mức Vàng bị chặn bởi một tín hiệu nằm ngoài mô hình: 14 ảnh có tên trên cột tỉ số không khớp với tên các thành viên đã đăng ký; số còn lại gồm 2 ảnh AI không đọc được, 2 ảnh có ô dưới 0,9, 1 ảnh gần trùng với ảnh của trận khác và 1 ảnh có hai bảng tỉ số. Cái giá phải trả là 12/46 ảnh đọc đúng cũng phải kiểm tra lại. Với Llama, khoảng cách còn lớn hơn: 27 ảnh sai trong 52 ảnh tự động ở ngưỡng 0,95, so với 13 trong 32 ảnh của chính sách xếp mức.
 
-Table: Các loại lỗi trong 21 ảnh đọc sai
-Widths: 46,24,30
-| Loại lỗi | Số ảnh | Vẫn đạt mức Xanh |
+Table: Số ảnh đọc sai vẫn được tự động cho đi tiếp trên ba tập (Gemini)
+Widths: 40,30,30
+| Tập | Độ chắc chắn ≥ 0,95 | Chính sách xếp mức |
 |---|---|---|
-| Đọc sai chữ số | 9 | 1 |
-| Thiếu set | 6 | 6 |
-| Đọc cột thành hàng | 3 | 0 |
-| Không có câu trả lời | 2 | 0 |
-| Thêm một set 0–0 | 1 | 0 |
+| A. Tập chính (59 ảnh) | 11 / 53 | 6 / 40 |
+| B. Khung giữ riêng (53 khung) | 3 / 50 | 1 / 39 |
+| C. Trận độc lập (18 ảnh) | 4 / 18 | 2 / 9 |
+| Tổng (130 ảnh) | 18 / 121 | 9 / 88 |
 
-Sáu trong bảy ảnh sai lọt qua mức Xanh là lỗi thiếu set: ảnh có cả set trước hoặc set đang đánh dở, và mô hình chỉ trả về các set đã xong. Tỉ số còn lại vẫn hợp luật nên không quy tắc nào bắt được. Đây là lý do cửa sổ phản đối của đội kia luôn được giữ trong quy trình: một bản khai mức Xanh chưa phải kết quả cuối cho tới khi hết hạn phản hồi, và đội bị thiệt bởi kết quả sai có đủ động cơ để phản đối.
+Mỗi ô ghi số ảnh đọc sai trên số ảnh được tự động cho đi tiếp. Chính sách xếp mức để lọt ít ảnh sai hơn trên cả ba tập; tính chung 130 ảnh, số ảnh sai được tự chốt giảm từ 18 xuống 9 (khoảng tin cậy 95% theo trận của hiệu số: 3–16). Với Llama, con số tương ứng giảm từ 44 xuống 21. Tuy vậy, độ chính xác dương không phải lúc nào cũng cao hơn: ở tập C hai cách cùng đạt 77,8%, chính sách xếp mức chỉ để lọt ít lỗi hơn vì cho đi tiếp ít ảnh hơn. Đóng góp của chính sách xếp mức vì vậy là giảm số kết quả sai trên đường tự động, chứ không phải luôn chính xác hơn.
+
+Bảy trong chín ảnh sai lọt qua mức Xanh là lỗi thiếu set: ảnh có cả set đang đánh dở, và mô hình chỉ trả về các set đã xong. Hai ảnh còn lại là một ảnh đọc cột thành hàng và một ảnh sai chữ số. Mọi tỉ số trả về đều hợp luật nên không quy tắc nào bắt được. Đây là lý do cửa sổ phản đối của đội kia luôn được giữ trong quy trình: một bản khai mức Xanh chưa phải kết quả cuối cho tới khi hết hạn phản hồi, và đội bị thiệt bởi kết quả sai có đủ động cơ để phản đối. Năm trong chín lỗi làm đổi bên thắng hoặc bên đang dẫn. Mô phỏng cho thấy nếu đội bị thiệt luôn phản đối, chỉ còn 4/88 bản khai mức Xanh (4,5%) sai, cả bốn đều là thiếu set đang đánh dở và không làm đổi bên thắng; nếu chỉ phản đối một nửa số lần, trung bình còn 6,5 ảnh sai so với 13 ở ngưỡng 0,95; nếu không ai phản đối, hai con số là 9 và 18.
+
+Hệ thống cũng được kiểm tra với các tín hiệu chống gian lận đang bật. Khi gửi lại 59 ảnh của tập A như hồ sơ mới, mã băm SHA-256 và dHash bắt được 59/59 ảnh gửi nguyên file, 59/59 ảnh thu nhỏ 75%, 55/59 ảnh nén lại JPEG và 32/59 ảnh bị cắt mép 3%; cắt xén là điểm yếu của dHash. Khi gắn giờ chụp EXIF vào cả 130 ảnh, mã nguồn trả đúng mức tin cậy mong đợi ở cả năm kịch bản thời gian, kể cả mức Đỏ cho ảnh chụp 2 giờ trước trận. Vì ảnh lấy từ Internet vốn không có giờ chụp, tín hiệu này mới chỉ được kiểm tra về mặt chức năng.
 
 **Phán quyết tầng 2 có RAG.** Phép đo dùng 24 ca tranh chấp tổng hợp, gồm 16 ca rõ ràng (8 ca đội A đúng, 8 ca đội B đúng) và 8 ca mơ hồ mà đáp án đúng là không công bố bên thắng. Bộ ca và đáp án được khóa bằng mã băm trước khi chạy. Mô hình phán quyết là mắt xích đầu của chuỗi production (Groq, mô hình gpt-oss-120b), với kho tri thức 63 đoạn và đúng hàm truy hồi của hệ thống. Ba điều kiện được so sánh: có RAG như production, không có RAG, và chỉ truy hồi đoạn luật mà bỏ ca mẫu.
 
@@ -128,9 +132,9 @@ Widths: 34,22,22,22
 
 Có RAG, hệ thống công bố đúng 13/16 ca rõ ràng (81,3%), so với 3/16 (18,8%) khi không có RAG; khác biệt có ý nghĩa ở cả hai lượt (kiểm định McNemar, p = 0,006). Không cấu hình nào công bố sai bên thắng. Khi bỏ ca mẫu và chỉ giữ đoạn luật, kết quả còn kém hơn không có RAG: 7/24 ca rõ ràng bị công bố là "không có kết quả" với độ tin cậy cao. Nguyên nhân là các đoạn luật chỉ nói bằng chứng mức Xanh và Vàng đều hợp lệ, chứ không nói bằng chứng nào nặng ký hơn; ý "ảnh mức Xanh có giờ chụp thắng ảnh mức Vàng không có giờ chụp" chỉ có trong một ca mẫu. Như vậy lợi ích của RAG đến từ tiền lệ được truy hồi, và bộ quy tắc nghiệp vụ còn thiếu một quy tắc cân bằng chứng ở tầng 2.
 
-**Những điều rút ra.** Hai phép đo cùng chỉ ra một điều: điểm tự tin do mô hình tự báo không nên là cổng duy nhất để cho một kết quả đi tiếp. Ở bước đọc ảnh, AUROC 0,43 cho thấy điểm này gần như vô nghĩa; ở tầng 2, có ca mô hình báo độ tin cậy 0,85, đủ ngưỡng công bố, trong khi chính phần ghi chú của nó đề nghị chuyển Admin. Các tín hiệu nằm ngoài mô hình, như khớp tên thành viên, luật tỉ số, giờ chụp hay ảnh trùng, mới là thứ tạo nên khác biệt. Kết quả này ủng hộ nguyên tắc thiết kế đã nêu ở mục 5.1.1.
+**Những điều rút ra.** Hai phép đo cùng chỉ ra một điều: điểm tự tin do mô hình tự báo không nên là cổng duy nhất để cho một kết quả đi tiếp. Ở bước đọc ảnh, AUROC 0,54 cho thấy điểm này gần như vô nghĩa; ở tầng 2, có ca mô hình báo độ tin cậy 0,85, đủ ngưỡng công bố, trong khi chính phần ghi chú của nó đề nghị chuyển Admin. Các tín hiệu nằm ngoài mô hình, như khớp tên thành viên, luật tỉ số, giờ chụp hay ảnh trùng, mới là thứ tạo nên khác biệt. Kết quả này ủng hộ nguyên tắc thiết kế đã nêu ở mục 5.1.1.
 
-Các số liệu trên có giới hạn rõ ràng. Bộ ảnh và đáp án do một người chọn và chấm; mô hình đọc từng ảnh không được chọn ngẫu nhiên mà phụ thuộc vào hạn mức miễn phí; ảnh lấy từ Internet không có giờ chụp nên các kiểm tra về giờ chụp và ảnh trùng phải tắt khi đo. Ở tầng 2, bộ ca là tổng hợp, chỉ chạy một mô hình và tối đa hai lượt do giới hạn hạn mức. Đánh giá trên ảnh chụp thật từ các trận đấu diễn ra trên nền tảng, có đủ thông tin giờ chụp, là việc cần làm tiếp theo.
+Các số liệu trên có giới hạn rõ ràng. Ảnh lấy từ Internet chứ không phải từ các trận trên nền tảng, nên kiểm tra giờ chụp mới chỉ được thử bằng cách gắn giờ vào ảnh, và ảnh chụp ở các trận phong trào thật có thể khó đọc hơn. Tập B dùng chung trận với tập A, tập C chỉ có 18 trận. Đội của mỗi trận được dựng lại từ tên in trên ảnh, và cửa sổ phản đối mới chỉ được mô phỏng với giả định đội bị thiệt sẽ phản đối. Ở tầng 2, bộ ca là tổng hợp, chỉ chạy một mô hình và tối đa hai lượt do giới hạn hạn mức. Đánh giá trên ảnh chụp thật từ các trận đấu diễn ra trên nền tảng, có đủ thông tin giờ chụp, là việc cần làm tiếp theo.
 
 ## Gợi ý kèo và trợ lý chăm sóc khách hàng
 

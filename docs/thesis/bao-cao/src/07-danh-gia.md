@@ -245,7 +245,7 @@ Widths: 30,50,20
 | Thiết kế theo kiến trúc microservices | 5 service nghiệp vụ và API Gateway, mỗi service một schema, 82 model dữ liệu, giao tiếp qua REST và sự kiện với outbox | Đạt; đo đạc chỉ ra điểm nghẽn ở gateway và danh sách kèo |
 | Phân hệ tài chính | Sổ cái kế toán kép, thanh toán VietQR và ví, hoàn tiền theo chính sách, rút tiền, đối soát SePay, tranh chấp giao dịch | Đạt, còn một số hạn chế ở Bảng 7.14 |
 | Phân hệ kèo đấu | Kèo giao lưu và xếp hạng, ký quỹ, Player Passport với Glicko-2, mùa giải theo Elo, chương trình thưởng, ghép kèo nhanh | Đạt |
-| Tích hợp AI có kiểm soát | AI đọc ảnh bảng tỉ số với chuỗi dự phòng, tranh chấp hai tầng có RAG, gợi ý kèo, trợ lý chăm sóc khách hàng; đã đo trên 59 ảnh thật và 24 ca tranh chấp | Đạt; trợ lý còn hẹp |
+| Tích hợp AI có kiểm soát | AI đọc ảnh bảng tỉ số với chuỗi dự phòng, tranh chấp hai tầng có RAG, gợi ý kèo, trợ lý chăm sóc khách hàng; đã đo trên 130 ảnh thật từ 39 trận và 24 ca tranh chấp | Đạt; trợ lý còn hẹp |
 | Kiểm thử và triển khai | 993 ca kiểm thử tự động đều đạt; 49 ca kiểm thử hệ thống, 44 đạt; hệ thống chạy trên Railway và Vercel | Đạt; còn 5 lỗi giao diện, E2E chưa chạy lại |
 
 ### So sánh với các nền tảng hiện có
@@ -283,7 +283,7 @@ Widths: 22,56,22
 ### Hạn chế về phương pháp đánh giá
 
 - **Khảo sát:** mẫu gồm 50 người, trong đó 37 người đang chơi cầu lông trả lời phần câu hỏi về thói quen và chức năng. Mẫu được chọn theo hình thức thuận tiện qua các kênh của nhóm, một nửa là sinh viên, 72% sống tại Thành phố Hồ Chí Minh và chưa có chủ sân tham gia. Kết quả vì vậy chỉ phản ánh xu hướng của nhóm người chơi trẻ, chưa đại diện cho toàn bộ thị trường.
-- **Độ chính xác AI:** đo trên 59 ảnh lấy từ Internet và 24 ca tranh chấp tổng hợp, do một người chọn và chấm; chưa đo trên ảnh chụp thật từ các trận đấu trên nền tảng.
+- **Độ chính xác AI:** đo trên 130 ảnh lấy từ Internet (đáp án được người thứ hai chấm mù để đối chiếu) và 24 ca tranh chấp tổng hợp do một người chọn và chấm; chưa đo trên ảnh chụp thật từ các trận đấu trên nền tảng.
 - **Kiểm thử:** kiểm thử hệ thống chạy trên máy cục bộ với webhook SePay giả lập; bộ kịch bản E2E có sẵn nhưng chưa chạy lại ở phiên bản cuối.
 - **Hiệu năng:** số đo được thực hiện trên một máy tính xách tay, chưa có số liệu tải thực tế trên môi trường vận hành.
 - **Người dùng thật:** hệ thống chưa được vận hành thử với chủ sân và người chơi thật, nên chưa có đánh giá về mức độ hài lòng sau khi sử dụng.

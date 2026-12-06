@@ -222,7 +222,7 @@ Sản phẩm được phát triển theo ba giai đoạn tăng dần. Giai đo�
 - Luồng đặt sân, thanh toán VietQR và ví, hoàn tiền, tranh chấp giao dịch, rút tiền và đối soát SePay chạy trọn vẹn.
 - Luồng kèo đấu có ký quỹ, khai kết quả bằng ảnh có AI đọc tỉ số, tranh chấp hai tầng có AI hỗ trợ phán quyết tạm.
 - Bộ kiểm thử tự động gồm 164 tệp và 993 ca kiểm thử, tất cả đều đạt; đợt kiểm thử hệ thống theo màn hình gồm 49 ca, 44 ca đạt, 5 ca phát hiện lỗi giao diện, không có lỗi nào làm sai tiền.
-- Số liệu đo độ chính xác của AI: chính sách xếp mức tin cậy giảm số ảnh đọc sai được tự chốt từ 19 xuống 7 trên 59 ảnh thật; phán quyết có RAG công bố đúng 13/16 ca rõ ràng so với 3/16 khi không có RAG.
+- Số liệu đo độ chính xác của AI: chính sách xếp mức tin cậy giảm số ảnh đọc sai được tự chốt từ 18 xuống 9 trên 130 ảnh thật từ 39 trận; phán quyết có RAG công bố đúng 13/16 ca rõ ràng so với 3/16 khi không có RAG.
 
 ### Bố cục khóa luận
 
