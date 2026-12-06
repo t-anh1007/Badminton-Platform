@@ -24,7 +24,7 @@ export async function fetchPaymentStatus(bookingId: string): Promise<PaymentStat
   // explicit process override at request time for controlled service tests.
   // Runtime deployments still set the same `VENUE_BOOKING_SERVICE_URL` once.
   const baseUrl = process.env.VENUE_BOOKING_SERVICE_URL ?? env.venueBookingServiceUrl;
-  const res = await fetch(`${baseUrl}/internal/bookings/${bookingId}/payment-status`);
+  const res = await fetch(`${baseUrl}/internal/bookings/${bookingId}/payment-status`, { headers: internalServiceHeaders() });
   if (res.status === 404) {
     throw new AppError('BOOKING_NOT_FOUND', 'Không tìm thấy lượt đặt sân.', 404);
   }
