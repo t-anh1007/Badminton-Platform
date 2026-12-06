@@ -235,12 +235,12 @@ export function MatchCreatePanel({ onCancel, onCreated }: { onCancel: () => void
           )}
           {source?.holdExpiresAt && (
             <p className="mt-3 rounded-xl border-l-4 border-brand-yellow bg-warning-bg p-3 text-sm text-ink-700">
-              Slot được giữ đến {formatDateTimeVi(source.holdExpiresAt)}. Hãy công bố kèo và đóng phần góp trước giờ này, nếu không slot sẽ tự nhả.
+              Chỗ sân được giữ đến {formatDateTimeVi(source.holdExpiresAt)}. Hãy công bố kèo và đóng phần góp trước giờ này, nếu không chỗ sân sẽ tự nhả.
             </p>
           )}
           {paid && (
             <p className="mt-3 rounded-xl border-l-4 border-brand-yellow bg-warning-bg p-3 text-sm text-ink-700">
-              Booking thường vẫn giữ nguyên. Khi công bố, booking này trở thành nguồn của kèo; hệ thống không thu hay ghi nhận tiền sân lần hai.
+              Lượt đặt sân thường vẫn giữ nguyên. Khi công bố, lượt đặt sân này trở thành nguồn của kèo; hệ thống không thu hay ghi nhận tiền sân lần hai.
             </p>
           )}
         </SurfaceCard>

@@ -248,7 +248,7 @@ export function ManageCalendarPage({ onSelect }: { onSelect?: (bookingId: string
                 <div key={court.courtId} className="min-w-0 flex-1 border-r border-line last:border-r-0">
                   <div className="sticky top-0 z-10 flex h-14 flex-col items-center justify-center gap-0.5 border-b border-line bg-surface px-2">
                     <span className="truncate text-sm font-bold text-ink-800">{court.courtName}</span>
-                    <span className="text-[11px] text-ink-400">{court.closedAllDay ? 'Đóng cả ngày' : `${count} booking`}</span>
+                    <span className="text-[11px] text-ink-400">{court.closedAllDay ? 'Đóng cả ngày' : `${count} lượt đặt`}</span>
                   </div>
                   <div className={`relative ${court.closedAllDay ? 'bg-ink-900/5' : ''}`} style={{ height: bodyHeight }}>{gridLines}{court.closedAllDay && <div className="absolute inset-x-0 top-1/3 text-center text-xs font-semibold text-ink-500">Sân đóng cửa</div>}{!court.closedAllDay && (court.closedRanges ?? []).map((r) => { const a = Math.max(r.startMinute, startMin); const b = Math.min(r.endMinute, endMin); return b > a ? <div key={r.startMinute} className="pointer-events-none absolute inset-x-0 flex items-start justify-center bg-ink-900/10 pt-1 text-[11px] font-semibold text-ink-500" style={{ top: yOf(a), height: (b - a) * PX_PER_MIN }}>Đã khóa {clockLabel(r.startMinute)}–{clockLabel(r.endMinute)}</div> : null })}{renderBlocks(courtEntries, false)}</div>
                 </div>
@@ -269,7 +269,7 @@ export function ManageCalendarPage({ onSelect }: { onSelect?: (bookingId: string
                 <div key={d.iso} className="min-w-0 flex-1 border-r border-line last:border-r-0">
                   <div className={`sticky top-0 z-10 flex h-14 flex-col items-center justify-center gap-0.5 border-b border-line px-2 ${isToday ? 'bg-brand-yellow/20' : 'bg-surface'}`}>
                     <span className="text-sm font-bold text-ink-800">{fmtDayLabel(d.iso).split(',')[0]}</span>
-                    <span className="text-[11px] text-ink-400">{fmtDate(d.iso).slice(0, 5)} · {count} booking</span>
+                    <span className="text-[11px] text-ink-400">{fmtDate(d.iso).slice(0, 5)} · {count} lượt đặt</span>
                     {closedCount > 0 && <span className="text-[10px] font-semibold text-danger">{closedCount === d.courts.length ? 'Đóng cả ngày' : `${closedCount} sân đóng`}</span>}
                   </div>
                   <div className={`relative ${isToday ? 'bg-brand-yellow/5' : ''}`} style={{ height: bodyHeight }}>{gridLines}{renderBlocks(dayBookings, true)}</div>

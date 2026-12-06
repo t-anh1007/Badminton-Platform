@@ -16,7 +16,7 @@ const describe = (label: string, point: RevenueSeriesPoint) =>
 /** Hộp số tiền hiện khi rê chuột/focus vào khối, tự ẩn khi rời ra (CSS group-hover). */
 function Tip({ label, point, className }: { label: string; point: RevenueSeriesPoint; className: string }) {
   return <span role="tooltip" className={`pointer-events-none absolute z-20 hidden w-56 rounded-xl bg-ink-900 p-3 text-left text-xs text-surface shadow-[var(--shadow-raised)] group-hover:block group-focus-visible:block ${className}`}>
-    <span className="block font-bold">{label} · {point.count} booking</span>
+    <span className="block font-bold">{label} · {point.count} lượt đặt</span>
     <span className="mt-1 flex justify-between"><span>Khách trả</span><span className="text-figures font-semibold">{formatMoneyVnd(point.gross)}</span></span>
     {SEGMENTS.map((segment) => <span key={segment.field} className="mt-0.5 flex items-center justify-between gap-2"><span className="flex items-center gap-1.5"><span className={`h-2 w-2 rounded-sm ${segment.color}`} />{segment.label}</span><span className="text-figures">{formatMoneyVnd(point[segment.field])}</span></span>)}
   </span>;

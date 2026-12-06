@@ -60,7 +60,7 @@ it('uses dd/MM/yyyy and wires contiguous selections into the visible summary', a
   await waitFor(() => {
     expect(first).toHaveAttribute('aria-pressed', 'true')
     expect(second).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByText(/2 slot/)).toBeInTheDocument()
+    expect(screen.getByText('2 khung giờ · 1 giờ')).toBeInTheDocument()
     expect(screen.getByText(/1 giờ/)).toBeInTheDocument()
   })
   expect(selectSlot).toHaveBeenLastCalledWith('c1', expect.objectContaining({ durationMinutes: 60 }))

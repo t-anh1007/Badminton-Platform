@@ -85,7 +85,7 @@ it('summarizes errors and blocks an inverted skill range', async () => {
 
 it('tells the organizer until when the held slot is kept', async () => {
   await openCreate()
-  expect(await screen.findByText(/Slot được giữ đến .*nếu không slot sẽ tự nhả/)).toBeInTheDocument()
+  expect(await screen.findByText(/Chỗ sân được giữ đến .*nếu không chỗ sân sẽ tự nhả/)).toBeInTheDocument()
 })
 
 it('blocks a ranked match until the organizer declares the level for that discipline', async () => {

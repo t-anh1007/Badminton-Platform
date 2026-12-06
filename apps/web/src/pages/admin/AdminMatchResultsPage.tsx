@@ -188,7 +188,7 @@ function AdminCase({ caseId, onDecided }: { caseId: string; onDecided: () => voi
                     </div>
                   ))}
                   <div className="flex justify-between py-2"><dt>Điểm kinh nghiệm</dt><dd className="font-semibold">{preview.ratingEffect === 'apply_ranked_result' ? 'Cập nhật theo kết quả' : 'Không thay đổi'}</dd></div>
-                  <div className="flex justify-between py-2"><dt>Doanh thu booking</dt><dd className="font-semibold">Không thay đổi</dd></div>
+                  <div className="flex justify-between py-2"><dt>Doanh thu đặt sân</dt><dd className="font-semibold">Không thay đổi</dd></div>
                 </dl>
               )}
               {photo && openAppeal && (

@@ -26,7 +26,7 @@ export function ProviderBookingTable({ rows, onSelect }: Props) {
         <table className="w-full min-w-[880px] border-separate border-spacing-0 text-left text-sm">
           <thead>
             <tr className="text-xs uppercase tracking-wide text-ink-500">
-              <th className="border-b border-line px-4 py-3 font-semibold">Booking</th>
+              <th className="border-b border-line px-4 py-3 font-semibold">Lượt đặt</th>
               <th className="border-b border-line px-4 py-3 font-semibold">Khách hàng</th>
               <th className="border-b border-line px-4 py-3 font-semibold">Thời gian</th>
               <th className="border-b border-line px-4 py-3 font-semibold">Giá trị</th>
