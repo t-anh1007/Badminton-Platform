@@ -19,16 +19,12 @@ async function getOwnedCourtOrThrow(userId: string, courtId: string) {
   return court;
 }
 
-/** VEN-06 — Lưu biểu giá cho một sân, hiệu lực từ `effectiveFrom` (AC-VEN-06-1..3).
- * Kiểm: không chồng lấn trong cùng thứ; phủ hết giờ hoạt động của thứ đó. */
-export async function savePricingRules(
-  userId: string,
-  courtId: string,
+/** Kiểm một biểu giá (dùng chung cho lưu biểu giá và trình tạo cơ sở nguyên tử). */
+export function assertPricingWindows(
   rules: PricingWindowInput[],
+  operatingHours: Array<{ weekday: number; openMinute: number; closeMinute: number }>,
   effectiveFrom: Date,
 ) {
-  const court = await getOwnedCourtOrThrow(userId, courtId);
-
   // PL-A1: giá 0/âm làm kèo không chốt được (settlement cần phần đóng > 0).
   if (rules.some((r) => typeof r.price === 'number' ? !Number.isSafeInteger(r.price) || r.price <= 0 : r.price <= 0n)) {
     throw new AppError('INVALID_PRICE', 'Giá sân phải là số nguyên dương (đơn vị đồng).', 400);
@@ -67,7 +63,7 @@ export async function savePricingRules(
       }
     }
 
-    const oh = court.operatingHours.find((h) => h.weekday === weekday);
+    const oh = operatingHours.find((h) => h.weekday === weekday);
     if (oh) {
       let cursor = oh.openMinute;
       for (const w of sorted) {
@@ -91,6 +87,19 @@ export async function savePricingRules(
       }
     }
   }
+}
+
+/** VEN-06 — Lưu biểu giá cho một sân, hiệu lực từ `effectiveFrom` (AC-VEN-06-1..3).
+ * Kiểm: không chồng lấn trong cùng thứ; phủ hết giờ hoạt động của thứ đó. */
+export async function savePricingRules(
+  userId: string,
+  courtId: string,
+  rules: PricingWindowInput[],
+  effectiveFrom: Date,
+) {
+  const court = await getOwnedCourtOrThrow(userId, courtId);
+
+  assertPricingWindows(rules, court.operatingHours, effectiveFrom);
 
   const currentMax = await prisma.pricingRule.aggregate({
     where: { courtId },

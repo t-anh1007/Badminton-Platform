@@ -3,9 +3,10 @@ import { z } from 'zod';
 import { vietnamProvinceCodeSchema } from '@khoaluantn/shared';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
 import { h } from './handler.js';
-import { createVenue, updateVenue } from '../domain/venue.js';
+import { createVenue, createVenueSetup, updateVenue } from '../domain/venue.js';
 import { activateCourt, activateVenueCourts, addCourt, deactivateCourt, deactivateVenueCourts, getCourtBookingHistory, updateCourt } from '../domain/court.js';
 import { getVenueDetail } from '../domain/venueDetail.js';
+import { getVenueDemand } from '../domain/demand.js';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
 
 // Venue images are stored as [{ objectKey }] (or legacy strings). Turn them into
@@ -28,6 +29,14 @@ async function toImageUrls(images: unknown, storage: ObjectStorageClient): Promi
 
 export function createVenueRouter(resolveStorage: () => ObjectStorageClient) {
   const venueRouter = Router();
+
+  // F-05 — bản đồ nhiệt nhu cầu, công khai, chỉ đọc, cache 1 giờ.
+  venueRouter.get(
+    '/:id/demand',
+    h(async (req, res) => {
+      res.status(200).json(await getVenueDemand(z.string().uuid().parse(req.params.id)));
+    }),
+  );
 
   // BOK-03 — công khai, không cần đăng nhập.
   venueRouter.get(
@@ -59,6 +68,30 @@ venueRouter.post(
     const input = venueSchema.extend({ provinceCode: vietnamProvinceCodeSchema }).parse(req.body);
     const userId = (req as AuthenticatedRequest).user!.id;
     const venue = await createVenue(userId, input);
+    res.status(201).json(venue);
+  }),
+);
+
+const minuteSchema = z.number().int().min(0).max(24 * 60);
+const courtSetupSchema = z.object({
+  name: z.string().trim().min(1).max(60),
+  images: z.array(z.object({ objectKey: z.string().trim().min(1) }).strict()).min(1).max(5),
+  hours: z.array(z.object({ weekday: z.number().int().min(0).max(6), openMinute: minuteSchema, closeMinute: minuteSchema })).min(1).max(7),
+  pricing: z.object({
+    effectiveFrom: z.coerce.date(),
+    rules: z.array(z.object({ weekday: z.number().int().min(0).max(6), startMinute: minuteSchema, endMinute: minuteSchema, price: z.number().int().positive() })).min(1).max(7 * 48),
+  }),
+  bookingRule: z.object({ stepMinutes: z.number().int().positive(), minDurationMinutes: z.number().int().positive(), maxDurationMinutes: z.number().int().positive() }),
+});
+
+// Trình tạo cơ sở: tạo trọn cơ sở + sân con + giờ + giá + quy tắc trong một transaction.
+venueRouter.post(
+  '/setup',
+  requireAuth,
+  h(async (req, res) => {
+    const input = venueSchema.extend({ provinceCode: vietnamProvinceCodeSchema, courts: z.array(courtSetupSchema).min(1).max(30) }).parse(req.body);
+    const userId = (req as AuthenticatedRequest).user!.id;
+    const venue = await createVenueSetup(userId, input);
     res.status(201).json(venue);
   }),
 );
