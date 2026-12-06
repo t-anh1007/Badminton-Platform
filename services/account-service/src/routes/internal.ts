@@ -28,5 +28,13 @@ internalRouter.post('/players/public-display-names', json(), h(async (req, res) 
   res.status(200).json({ profiles: await getPublicDisplayNames(userIds, resolveStorage) });
 }));
 
+// Hồ sơ công khai cho cả một trang danh sách kèo trong một lần gọi (bỏ N+1 từ matchmaking).
+internalRouter.post('/players/public-match-profiles', json(), h(async (req, res) => {
+  const { userIds } = batchSchema.parse(req.body);
+  const unique = [...new Set(userIds)];
+  const profiles = await Promise.all(unique.map((userId) => getPublicMatchProfile(userId, resolveStorage).catch(() => null)));
+  res.status(200).json({ profiles: profiles.filter((profile) => profile !== null) });
+}));
+
 return internalRouter;
 }

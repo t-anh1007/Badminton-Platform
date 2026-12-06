@@ -325,6 +325,10 @@ export async function findPublicMatches(
     })
     .sort((left, right) => left.startAt.localeCompare(right.startAt));
   if (!accountClient) return rows;
+  if (accountClient.getPublicMatchProfiles) {
+    const profiles = new Map((await accountClient.getPublicMatchProfiles(rows.map((row) => row.organizerUserId))).map((profile) => [profile.userId, profile]));
+    return rows.map((row) => ({ ...row, organizer: profiles.get(row.organizerUserId) ?? null }));
+  }
   return Promise.all(rows.map(async (row) => ({ ...row, organizer: await accountClient.getPublicMatchProfile(row.organizerUserId) })));
 }
 
