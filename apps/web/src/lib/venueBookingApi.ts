@@ -179,6 +179,11 @@ export const getAdminProviders = () => api<ProviderRow[]>('/providers?status=pen
 export const getMyProvider = () => api<ProviderSelf | null>('/providers/me');
 export const registerProvider = (body: { orgName: string; contact: Record<string, string> }) => api<ProviderSelf>('/providers', { method: 'POST', body: JSON.stringify(body) });
 export const getMyManagedVenues = () => api<ManagedVenue[]>('/providers/me/venues');
+export interface DemandCell { weekday: number; hour: number; bookedHours: number; level: 'hot' | 'warm' | 'cold'; price: number | null }
+export interface DemandHeatmap { status: 'ok' | 'insufficient_data'; bookingCount: number; minBookings: number; cells: DemandCell[]; goldenHours: DemandCell[]; slowSlots: DemandCell[]; playerTip: string | null }
+/** F-05 — bản đồ nhiệt nhu cầu (công khai) và báo cáo khung giờ ế (chủ sân). */
+export const getVenueDemand = (venueId: string) => api<DemandHeatmap>(`/venues/${venueId}/demand`);
+export const getManagedVenueDemand = (venueId: string) => api<DemandHeatmap>(`/providers/me/venues/${venueId}/demand`);
 export const getMyManagedVenue = (id: string) => api<ManagedVenue>(`/providers/me/venues/${id}`);
 export const getOperationalShutdown = (scope: OperationalShutdownScope, id: string) =>
   api<OperationalShutdownStatus | null>(`/operational-shutdowns/${scope}/${id}`);
@@ -196,6 +201,9 @@ export const createManagedVenue = (body: { name: string; lat: number; lng: numbe
 export const updateManagedVenue = (id: string, body: Partial<{ name: string; lat: number; lng: number; address: string; provinceCode: string; amenities: unknown; images: unknown }>) => api<ManagedVenue>(`/venues/${id}`, { method: 'PATCH', body: JSON.stringify(body) });
 export const deactivateManagedVenue = (id: string) => api<{ message: string; count: number }>(`/venues/${id}/deactivate`, { method: 'POST' });
 export const activateManagedVenue = (id: string) => api<{ message: string; count: number }>(`/venues/${id}/activate`, { method: 'POST' });
+export interface CourtSetupPayload { name: string; images: Array<{ objectKey: string }>; hours: Array<{ weekday: number; openMinute: number; closeMinute: number }>; pricing: { effectiveFrom: string; rules: Array<{ weekday: number; startMinute: number; endMinute: number; price: number }> }; bookingRule: { stepMinutes: number; minDurationMinutes: number; maxDurationMinutes: number } }
+/** Tạo trọn cơ sở + sân con + giờ + giá + quy tắc trong một transaction (lỗi thì không lưu gì). */
+export const createManagedVenueSetup = (body: { name: string; lat: number; lng: number; address: string; provinceCode: string; amenities?: unknown; images?: unknown; courts: CourtSetupPayload[] }) => api<ManagedVenue>('/venues/setup', { method: 'POST', body: JSON.stringify(body) });
 export const addManagedCourt = (venueId: string, name: string, images: Array<{ objectKey: string }>) => api<ManagedCourt>(`/venues/${venueId}/courts`, { method: 'POST', body: JSON.stringify({ name, images }) });
 export const updateManagedCourt = (courtId: string, body: Partial<{ name: string; images: Array<{ objectKey: string }> }>) => api<ManagedCourt>(`/venues/courts/${courtId}`, { method: 'PATCH', body: JSON.stringify(body) });
 export const deactivateManagedCourt = (id: string) => api<{ message: string }>(`/venues/courts/${id}/deactivate`, { method: 'POST' });

@@ -5,22 +5,19 @@ import { Link } from 'react-router-dom';
 import { Badge, Button, EmptyState, SelectInput, TextInput } from '../../components/ui';
 import { Icon } from '../../components/Icon';
 import {
-  createManagedVenue,
-  addManagedCourt,
-  saveBookingRule,
-  replaceOperatingHours,
-  savePricing,
+  createManagedVenueSetup,
   getMyManagedVenues,
   authorizeVenueImage,
   uploadVenueImage,
   type ManagedVenue,
 } from '../../lib/venueBookingApi';
 import { ImageUploadPicker, type UploadImageState } from '../../components/CommunityComposer';
+import { buildPricingRules, NO_PEAK, type PeakFields } from '../../lib/courtPricing';
 import { LocationPicker, type PickedLocation } from '../../components/map/LocationPicker';
 import { useLiveDataRefresh } from '../../realtime/dataInvalidation.js';
 
 interface VenueForm { name: string; address: string; provinceCode: string; amenities: string }
-interface CourtSetup { weekdays: number[]; openTime: string; closeTime: string; hourlyPrice: string; effectiveFrom: string }
+interface CourtSetup extends PeakFields { weekdays: number[]; openTime: string; closeTime: string; hourlyPrice: string; effectiveFrom: string }
 interface CourtDraft { id: string; name: string; images: UploadImageState[]; setup: CourtSetup }
 const emptyForm: VenueForm = { name: '', address: '', provinceCode: '', amenities: '' };
 const SUGGESTED_AMENITIES = ['Wi-Fi', 'Bãi giữ xe', 'Nước uống', 'Phòng thay đồ', 'Nhà vệ sinh'] as const;
@@ -39,8 +36,19 @@ function formatVndInput(value: string): string {
   return value ? `${VND_FORMATTER.format(Number(value))} VNĐ` : '';
 }
 
+/** Khung giờ cao điểm (tùy chọn): để trống giá cao điểm nếu cả ngày một giá. */
+function PeakInputs({ value, onChange, label }: { value: PeakFields; onChange: (patch: Partial<PeakFields>) => void; label: string }) {
+  return (
+    <div className="grid gap-3 sm:grid-cols-3">
+      <label className="grid gap-1.5 text-sm font-medium">Cao điểm từ<TextInput aria-label={`Cao điểm từ ${label}`} type="time" step={1800} value={value.peakStart} onChange={(event) => onChange({ peakStart: event.target.value })} /></label>
+      <label className="grid gap-1.5 text-sm font-medium">Cao điểm đến<TextInput aria-label={`Cao điểm đến ${label}`} type="time" step={1800} value={value.peakEnd} onChange={(event) => onChange({ peakEnd: event.target.value })} /></label>
+      <label className="grid gap-1.5 text-sm font-medium">Giá cao điểm mỗi giờ<TextInput aria-label={`Giá cao điểm ${label}`} inputMode="numeric" placeholder="Để trống nếu cả ngày một giá" value={formatVndInput(value.peakPrice)} onChange={(event) => onChange({ peakPrice: event.target.value.replace(/\D/g, '') })} /></label>
+    </div>
+  );
+}
+
 function createCourtSetup(): CourtSetup {
-  return { weekdays: [...ALL_WEEKDAYS], openTime: '08:00', closeTime: '22:00', hourlyPrice: '100000', effectiveFrom: new Date().toISOString().slice(0, 10) };
+  return { weekdays: [...ALL_WEEKDAYS], openTime: '08:00', closeTime: '22:00', hourlyPrice: '100000', effectiveFrom: new Date().toISOString().slice(0, 10), ...NO_PEAK };
 }
 
 const FIELD_LABELS: Record<keyof VenueForm, string> = {
@@ -67,6 +75,7 @@ export function ManageVenuesPage() {
   const [closeTime, setCloseTime] = useState('22:00');
   const [hourlyPrice, setHourlyPrice] = useState('100000');
   const [effectiveFrom, setEffectiveFrom] = useState(() => new Date().toISOString().slice(0, 10));
+  const [peak, setPeak] = useState<PeakFields>(NO_PEAK);
   const [location, setLocation] = useState<PickedLocation | null>(null);
   const [images, setImages] = useState<UploadImageState[]>([]);
 
@@ -89,7 +98,7 @@ export function ManageVenuesPage() {
   const resetForm = () => {
     setForm(emptyForm); setSelectedAmenities([]); setCourtDraft(''); setCourts([]); setSetupMode('shared');
     setWeekdays(ALL_WEEKDAYS); setOpenTime('08:00'); setCloseTime('22:00');
-    setHourlyPrice('100000'); setEffectiveFrom(new Date().toISOString().slice(0, 10));
+    setHourlyPrice('100000'); setEffectiveFrom(new Date().toISOString().slice(0, 10)); setPeak(NO_PEAK);
     setLocation(null); setImages([]); setFieldErrors({});
   };
 
@@ -108,7 +117,7 @@ export function ManageVenuesPage() {
 
   const switchSetupMode = (mode: 'shared' | 'individual') => {
     if (mode === 'individual') {
-      const shared = { weekdays: [...weekdays], openTime, closeTime, hourlyPrice, effectiveFrom };
+      const shared = { weekdays: [...weekdays], openTime, closeTime, hourlyPrice, effectiveFrom, ...peak };
       setCourts((current) => current.map((court) => ({ ...court, setup: { ...shared, weekdays: [...shared.weekdays] } })));
     }
     setSetupMode(mode);
@@ -140,20 +149,19 @@ export function ManageVenuesPage() {
     if (courtWithoutImages) { setError(`${courtWithoutImages.name} cần ít nhất 1 ảnh trước khi lưu.`); return; }
     if (weekdays.length === 0) { setError('Chọn ít nhất một ngày hoạt động trong tuần.'); return; }
     const resolvedCourts = courts.map((court) => {
-      const setup = setupMode === 'shared' ? { weekdays, openTime, closeTime, hourlyPrice, effectiveFrom } : court.setup;
+      const setup = setupMode === 'shared' ? { weekdays, openTime, closeTime, hourlyPrice, effectiveFrom, ...peak } : court.setup;
       const openMinute = toMinutes(setup.openTime); const closeMinute = toMinutes(setup.closeTime);
       const operatingDuration = closeMinute - openMinute;
-      const price = Number(setup.hourlyPrice);
-      return { court, setup, openMinute, closeMinute, operatingDuration, price };
+      const rules = buildPricingRules(setup.weekdays, setup.openTime, setup.closeTime, setup.hourlyPrice, setup);
+      return { court, setup, openMinute, closeMinute, operatingDuration, rules };
     });
     const today = new Date().toISOString().slice(0, 10);
-    const invalidCourt = resolvedCourts.find(({ setup, openMinute, closeMinute, operatingDuration, price }) => setup.weekdays.length === 0 || openMinute >= closeMinute || operatingDuration < MIN_BOOKING_DURATION_MINUTES || !Number.isSafeInteger(price) || price <= 0 || !/^\d{4}-\d{2}-\d{2}$/.test(setup.effectiveFrom) || setup.effectiveFrom < today);
+    const invalidCourt = resolvedCourts.find(({ setup, openMinute, closeMinute, operatingDuration, rules }) => setup.weekdays.length === 0 || openMinute >= closeMinute || operatingDuration < MIN_BOOKING_DURATION_MINUTES || !rules || !/^\d{4}-\d{2}-\d{2}$/.test(setup.effectiveFrom) || setup.effectiveFrom < today);
     if (invalidCourt) { setError(`Kiểm tra lại lịch hoạt động và giá của ${invalidCourt.court.name}.`); return; }
     if (uploadingCount > 0) { setError(`Còn ${uploadingCount} ảnh đang tải lên, vui lòng đợi hoặc gỡ trước khi lưu.`); return; }
     setBusy(true); setError(''); setNotice('');
-    let createdVenueId: string | null = null;
     try {
-      const venue = await createManagedVenue({
+      await createManagedVenueSetup({
         name: form.name.trim(),
         address: form.address.trim(),
         provinceCode: form.provinceCode,
@@ -164,28 +172,19 @@ export function ManageVenuesPage() {
           ...form.amenities.split(',').map((item) => item.trim()).filter(Boolean),
         ])],
         images: images.filter((image) => image.status === 'uploaded').map((image) => ({ objectKey: image.objectKey })),
+        courts: resolvedCourts.map(({ court: draft, setup, openMinute, closeMinute, operatingDuration, rules }) => ({
+          name: draft.name,
+          images: draft.images.filter((image) => image.status === 'uploaded').map((image) => ({ objectKey: image.objectKey! })),
+          hours: setup.weekdays.map((weekday) => ({ weekday, openMinute, closeMinute })),
+          pricing: { effectiveFrom: `${setup.effectiveFrom}T00:00:00.000Z`, rules: rules! },
+          bookingRule: { stepMinutes: BOOKING_STEP_MINUTES, minDurationMinutes: MIN_BOOKING_DURATION_MINUTES, maxDurationMinutes: Math.floor(operatingDuration / BOOKING_STEP_MINUTES) * BOOKING_STEP_MINUTES },
+        })),
       });
-      createdVenueId = venue.id;
-      for (const item of resolvedCourts) {
-        const { court: draft, setup, openMinute, closeMinute, operatingDuration, price } = item;
-        const court = await addManagedCourt(venue.id, draft.name, draft.images.filter((image) => image.status === 'uploaded').map((image) => ({ objectKey: image.objectKey! })));
-        await replaceOperatingHours(court.id, setup.weekdays.map((weekday) => ({ weekday, openMinute, closeMinute })));
-        await savePricing(court.id, {
-          effectiveFrom: `${setup.effectiveFrom}T00:00:00.000Z`,
-          rules: setup.weekdays.map((weekday) => ({ weekday, startMinute: openMinute, endMinute: closeMinute, price })),
-        });
-        await saveBookingRule(court.id, { stepMinutes: BOOKING_STEP_MINUTES, minDurationMinutes: MIN_BOOKING_DURATION_MINUTES, maxDurationMinutes: Math.floor(operatingDuration / BOOKING_STEP_MINUTES) * BOOKING_STEP_MINUTES });
-      }
       setOpen(false); resetForm(); await load();
       setNotice(`Đã tạo cơ sở và cấu hình hoàn chỉnh ${courts.length} sân con.`);
     } catch (cause) {
-      if (createdVenueId) {
-        setOpen(false); resetForm(); await load();
-        const reason = cause instanceof Error ? cause.message : 'Lỗi không xác định.';
-        setError(`Cơ sở đã được tạo nhưng cấu hình sân con chưa hoàn tất: ${reason} Mở cơ sở vừa tạo để kiểm tra phần đã lưu.`);
-      } else {
-        setError(cause instanceof Error ? cause.message : 'Không thể lưu cơ sở.');
-      }
+      // Tạo trong một transaction: lỗi thì chưa có gì được lưu, giữ nguyên biểu mẫu để sửa rồi lưu lại.
+      setError(cause instanceof Error ? cause.message : 'Không thể lưu cơ sở.');
     } finally { setBusy(false); }
   };
 
@@ -301,6 +300,7 @@ export function ManageVenuesPage() {
                 <label className="grid gap-1.5 text-sm font-medium">Giá mỗi giờ<TextInput aria-label="Giá mỗi giờ chung" inputMode="numeric" value={formatVndInput(hourlyPrice)} onChange={(event) => setHourlyPrice(event.target.value.replace(/\D/g, ''))} /></label>
                 <label className="grid gap-1.5 text-sm font-medium">Hiệu lực từ<TextInput aria-label="Ngày hiệu lực chung" type="date" value={effectiveFrom} onChange={(event) => setEffectiveFrom(event.target.value)} /></label>
               </div>
+              <PeakInputs value={peak} onChange={(patch) => setPeak((current) => ({ ...current, ...patch }))} label="chung" />
               <p className="text-xs text-ink-500">Mỗi khung giờ 30 phút. Đặt ít nhất 60 phút, trong giờ sân hoạt động.</p>
             </div>
           )}
@@ -320,6 +320,7 @@ export function ManageVenuesPage() {
                     <label className="grid gap-1.5 text-sm font-medium">Giá mỗi giờ<TextInput aria-label={`Giá mỗi giờ ${court.name}`} inputMode="numeric" value={formatVndInput(court.setup.hourlyPrice)} onChange={(event) => updateCourtSetup(court.id, { hourlyPrice: event.target.value.replace(/\D/g, '') })} /></label>
                     <label className="grid gap-1.5 text-sm font-medium">Hiệu lực từ<TextInput aria-label={`Ngày hiệu lực ${court.name}`} type="date" value={court.setup.effectiveFrom} onChange={(event) => updateCourtSetup(court.id, { effectiveFrom: event.target.value })} /></label>
                   </div>
+                  <PeakInputs value={court.setup} onChange={(patch) => updateCourtSetup(court.id, patch)} label={court.name} />
                 </>}
               </article>
             ))}

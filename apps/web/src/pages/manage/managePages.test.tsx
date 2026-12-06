@@ -6,9 +6,9 @@ import { ManageVenueDetailPage } from './ManageVenueDetailPage.js'
 import { ManageVenuesPage } from './ManageVenuesPage.js'
 
 vi.mock('../../lib/venueBookingApi.js', () => ({
-  getMyManagedVenues: vi.fn(), createManagedVenue: vi.fn(), getMyManagedVenue: vi.fn(), updateManagedVenue: vi.fn(), deactivateManagedVenue: vi.fn(), activateManagedVenue: vi.fn(),
+  getMyManagedVenues: vi.fn(), createManagedVenue: vi.fn(), createManagedVenueSetup: vi.fn(), getMyManagedVenue: vi.fn(), updateManagedVenue: vi.fn(), deactivateManagedVenue: vi.fn(), activateManagedVenue: vi.fn(),
   addManagedCourt: vi.fn(), deactivateManagedCourt: vi.fn(), activateManagedCourt: vi.fn(), updateManagedCourt: vi.fn(), replaceOperatingHours: vi.fn(), saveOperatingHours: vi.fn(), addClosure: vi.fn(), removeClosure: vi.fn(),
-  savePricing: vi.fn(), saveBookingRule: vi.fn(),
+  savePricing: vi.fn(), saveBookingRule: vi.fn(), getManagedVenueDemand: vi.fn().mockResolvedValue({ status: 'insufficient_data', bookingCount: 0, minBookings: 50, cells: [], goldenHours: [], slowSlots: [], playerTip: null }),
   getOperationalShutdown: vi.fn().mockResolvedValue(null), reactivateOperationalShutdown: vi.fn(),
   authorizeVenueImage: vi.fn(), uploadVenueImage: vi.fn(),
 }))
@@ -38,7 +38,7 @@ beforeEach(() => {
 
 it('exposes the empty CTA, maps every create field and prevents duplicate submit', async () => {
   let resolve!: (value: typeof venue) => void
-  vi.mocked(venueApi.createManagedVenue).mockReturnValue(new Promise<typeof venue>((done) => { resolve = done }) as never)
+  vi.mocked(venueApi.createManagedVenueSetup).mockReturnValue(new Promise<typeof venue>((done) => { resolve = done }) as never)
   render(<MemoryRouter><ManageVenuesPage /></MemoryRouter>)
   fireEvent.click(await screen.findByRole('button', { name: 'Thêm cơ sở' }))
   fireEvent.change(screen.getByLabelText('Tên cơ sở'), { target: { value: 'Sân A' } }); fireEvent.change(screen.getByLabelText('Địa chỉ'), { target: { value: '1 A' } }); fireEvent.change(screen.getByLabelText('Tỉnh/thành'), { target: { value: 'ho-chi-minh' } }); fireEvent.click(screen.getByRole('button', { name: 'đặt vị trí' })); fireEvent.change(screen.getByLabelText('Tiện ích'), { target: { value: 'wifi, bãi xe' } })
@@ -48,13 +48,18 @@ it('exposes the empty CTA, maps every create field and prevents duplicate submit
   expect(screen.getByLabelText('Giá mỗi giờ chung')).toHaveValue('100.000 VNĐ')
   expect(screen.queryByLabelText('Bước thời gian chung')).not.toBeInTheDocument()
   const save = screen.getByRole('button', { name: 'Tạo cơ sở' }); fireEvent.click(save); fireEvent.click(save)
-  expect(venueApi.createManagedVenue).toHaveBeenCalledTimes(1)
-  expect(venueApi.createManagedVenue).toHaveBeenCalledWith({ name: 'Sân A', address: '1 A', provinceCode: 'ho-chi-minh', lat: 10.7, lng: 106.6, amenities: ['wifi', 'bãi xe'], images: [] })
+  // Một lần gọi duy nhất: cơ sở + sân + giờ + giá + quy tắc được tạo trong cùng transaction.
+  expect(venueApi.createManagedVenueSetup).toHaveBeenCalledTimes(1)
+  expect(venueApi.createManagedVenueSetup).toHaveBeenCalledWith(expect.objectContaining({ name: 'Sân A', address: '1 A', provinceCode: 'ho-chi-minh', lat: 10.7, lng: 106.6, amenities: ['wifi', 'bãi xe'], images: [] }))
+  const [{ courts }] = vi.mocked(venueApi.createManagedVenueSetup).mock.calls[0]!
+  expect(courts).toEqual([expect.objectContaining({
+    name: 'Sân 1', images: [{ objectKey: 'venue/images/court.webp' }],
+    hours: [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, openMinute: 480, closeMinute: 1320 })),
+    bookingRule: { stepMinutes: 30, minDurationMinutes: 60, maxDurationMinutes: 840 },
+  })])
+  expect(courts[0]!.pricing.rules).toHaveLength(7)
   expect(save).toBeDisabled(); resolve(venue); await waitFor(() => expect(screen.queryByRole('button', { name: 'Tạo cơ sở' })).not.toBeInTheDocument())
-  expect(venueApi.addManagedCourt).toHaveBeenCalledWith('v1', 'Sân 1', [{ objectKey: 'venue/images/court.webp' }])
-  expect(venueApi.replaceOperatingHours).toHaveBeenCalledWith('c1', [0, 1, 2, 3, 4, 5, 6].map((weekday) => ({ weekday, openMinute: 480, closeMinute: 1320 })))
-  expect(venueApi.savePricing).toHaveBeenCalled()
-  expect(venueApi.saveBookingRule).toHaveBeenCalledWith('c1', { stepMinutes: 30, minDurationMinutes: 60, maxDurationMinutes: 840 })
+  expect(venueApi.addManagedCourt).not.toHaveBeenCalled()
 })
 
 it('shows a summary until Sửa, then confirms a change list before saving', async () => {

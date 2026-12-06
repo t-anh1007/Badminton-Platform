@@ -8,7 +8,7 @@ const authorize = vi.fn();
 const upload = vi.fn();
 vi.mock('../../lib/venueBookingApi.js', () => ({
   getMyManagedVenues: vi.fn().mockResolvedValue([]),
-  createManagedVenue: (...args: unknown[]) => createVenue(...args),
+  createManagedVenueSetup: (...args: unknown[]) => createVenue(...args),
   addManagedCourt: (...args: unknown[]) => addCourt(...args),
   replaceOperatingHours: vi.fn().mockResolvedValue({}),
   savePricing: vi.fn().mockResolvedValue({}),

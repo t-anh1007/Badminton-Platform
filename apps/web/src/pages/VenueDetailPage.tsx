@@ -1,10 +1,11 @@
 import { BusinessCode } from '../components/BusinessCode.js';
-import { useEffect, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { Button, Modal, SurfaceCard } from '../components/ui';
 import { Icon } from '../components/Icon';
 import { RouteState } from '../components/RouteState.js';
-import { getVenueDetail, type VenueDetail } from '../lib/venueBookingApi';
+import { getVenueDetail, getVenueDemand, type VenueDetail } from '../lib/venueBookingApi';
+import { DemandHeatmap } from '../components/DemandHeatmap';
 import { LocationMap } from '../components/map/LocationMap';
 import { useLiveDataRefresh } from '../realtime/dataInvalidation.js';
 
@@ -26,6 +27,7 @@ function BookVenueButton({ venueId, className = '' }: { venueId: string; classNa
 
 export function VenueDetailPage() {
   const { id: venueId } = useParams<{ id: string }>();
+  const loadDemand = useCallback(() => getVenueDemand(venueId ?? ''), [venueId]);
   const [venue, setVenue] = useState<VenueDetail | null>(null);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState<string | null>(null);
@@ -117,6 +119,7 @@ export function VenueDetailPage() {
                 </ul>
               ) : <p className="mt-3 text-sm text-ink-500">Sân đang cập nhật lịch.</p>}
             </SurfaceCard>
+            {hasCourts && <SurfaceCard className="!p-6"><h2 className="text-h3">Giờ đông và giờ vắng</h2><div className="mt-4"><DemandHeatmap load={loadDemand} audience="player" /></div></SurfaceCard>}
             {amenities.length > 0 && <SurfaceCard className="!p-6"><h2 className="text-h3">Tiện ích</h2><ul className="mt-4 grid gap-3 sm:grid-cols-3">{amenities.map((amenity) => <li key={amenity} className="flex items-center gap-2.5 rounded-xl bg-canvas px-4 py-3 text-sm font-semibold text-ink-700"><Icon name="check" className="h-4 w-4 text-success" />{amenity}</li>)}</ul></SurfaceCard>}
             <SurfaceCard className="!p-6">
               <div className="flex items-center justify-between gap-3"><h2 className="text-h3">Vị trí</h2>{mapUrl && <a href={mapUrl} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-2 rounded-full border border-line px-4 text-xs font-bold uppercase tracking-[0.035em] text-brand-navy hover:border-brand-navy"><Icon name="navigation" className="h-4 w-4" />Chỉ đường</a>}</div>
