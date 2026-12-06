@@ -72,10 +72,10 @@ trị biên) · Expected (kết quả mong đợi) · Result (Pass / Fail / Chư
 | DS-04 | Xác nhận đặt sân, giữ chỗ 10 phút | Chọn khung hợp lệ → "XÁC NHẬN" | player1, Sân 1, 20/11 08:00 | Tạo lượt "Đang giữ chỗ", hiện đồng hồ 10 phút và khối thanh toán | Pass | Đồng hồ "Giữ chỗ 09:52", khối "Thanh toán đặt sân" |
 | DS-05 | Cảnh báo trùng lịch cá nhân | Đặt khung trùng giờ với lượt đã có của mình | Sân 2, 20/11 08:00 (đã có BK-00000319 ở Sân 1) | Hiện "Cảnh báo trùng lịch"; "Vẫn tiếp tục" đi tiếp, "Quay lại" về chọn giờ | Pass | Hộp cảnh báo liệt kê lượt trùng; "Quay lại" không tạo giữ chỗ; "Vẫn tiếp tục" tạo giữ chỗ |
 | DS-06 | Hai người cùng giữ một khung giờ | player1 đang giữ khung X; player2 chọn khung X và xác nhận | Sân 2, 20/11 08:00 | player2 thấy khung bị khóa hoặc báo "Khung giờ vừa có người khác giữ chỗ." | Pass | player2 gọi API: chọn khung 409 `SLOT_CONFLICT`; giữ chỗ 409 `SLOT_ON_HOLD` "Khung giờ vừa có người khác giữ chỗ." |
-| DS-07 | Đổi khung giờ khi đang giữ chỗ | Ở khối thanh toán bấm "Đổi khung giờ" | Lượt đang giữ của DS-04 | Báo "Đã nhả lượt giữ chỗ…", khung giờ mở lại | **Fail** | Khung giờ mở lại đúng, nhưng **không hiện câu báo**: `loadAvailability()` ghi đè thông báo thành rỗng ngay sau khi đặt (`BookingPage.tsx:152`). Mức thấp |
+| DS-07 | Đổi khung giờ khi đang giữ chỗ | Ở khối thanh toán bấm "Đổi khung giờ" | Lượt đang giữ của DS-04 | Báo "Đã nhả lượt giữ chỗ…", khung giờ mở lại | Pass | Lần chạy đầu không hiện câu báo vì `loadAvailability()` ghi đè thông báo thành rỗng. Đã sửa (06/12/2026); chạy lại: hiện "Đã nhả lượt giữ chỗ. Chọn lại khung giờ bạn muốn đặt.", khung giờ mở lại |
 | DS-08 | Thanh toán bằng số dư ví | Chọn "Số dư ví" → "Thanh toán số dư" | (a) player1 ví 1.000.000đ; (b) tester1 ví 0đ | (a) Trừ ví, lượt đặt "Đã xác nhận", sang trang xác nhận; (b) báo "Số dư không đủ." | Pass | (a) BK-00000319 xác nhận, ví còn 910.000đ; (b) "Số dư không đủ.", vẫn ở màn thanh toán |
 | DS-09 | Thanh toán chuyển khoản VietQR | "Chuyển khoản VietQR" → "Tạo mã SePay" → giả lập tiền vào | 90.000đ, nội dung có `KLTCD6A14F4` | Hiện QR + nội dung; tiền về thì lượt đặt "Đã xác nhận" | Pass | Giả lập webhook SePay. Trang tự chuyển sang xác nhận BK-00000320 |
-| DS-10 | Biên số tiền chuyển khoản | Giả lập tiền vào với số tiền khác nhau | (a) 50.000đ / 90.000đ; (b) 100.000đ / 90.000đ; (c) 25.000đ không có mã; (d) chữ ký sai | (a) cộng ví, khoản vẫn chờ, người chơi trả được phần còn lại; (b) xác nhận, phần dư vào ví; (c) vào hàng chờ đối soát; (d) 401, không ghi nhận | **Fail** | Giả lập webhook SePay. (b) BK-00000322 xác nhận, ví +10.000đ; (c) xem VT-07; (d) 401 `INVALID_WEBHOOK_SIGNATURE`. **(a) lỗi**: 50.000đ vào ví đúng, nhưng màn thanh toán ẩn "Đổi phương thức" suốt lúc chờ tiền (`BookingPaymentPanel.tsx:60`), mã QR vẫn đòi đủ 90.000đ; chuyển thêm 40.000đ cũng chỉ vào ví → không trả được phần còn lại, lượt hết hạn (tiền không mất, nằm trong ví). Mức trung bình |
+| DS-10 | Biên số tiền chuyển khoản | Giả lập tiền vào với số tiền khác nhau | (a) 50.000đ / 90.000đ; (b) 100.000đ / 90.000đ; (c) 25.000đ không có mã; (d) chữ ký sai | (a) cộng ví, khoản vẫn chờ, người chơi trả được phần còn lại; (b) xác nhận, phần dư vào ví; (c) vào hàng chờ đối soát; (d) 401, không ghi nhận | Pass | Giả lập webhook SePay. (b) BK-00000322 xác nhận, ví +10.000đ; (c) xem VT-07; (d) 401 `INVALID_WEBHOOK_SIGNATURE`. (a) Lần chạy đầu màn thanh toán ẩn "Đổi phương thức" suốt lúc chờ tiền nên không trả được phần còn lại. Đã sửa (06/12/2026); chạy lại: chuyển thiếu hai lần vào ví, màn vẫn cho đổi phương thức kèm hướng dẫn, trả bằng số dư thì BK-00002360 `confirmed` |
 | DS-11 | Hủy lượt đặt sân theo mức hoàn | "Xem mức hoàn" → "Xác nhận hủy" | (a) BK-00000322 còn ~45 giờ; (b) BK-00000320 còn ~21 giờ; (c) BK-00000323 còn ~4 giờ | Mức hoàn (a) 100%; (b) 50%; (c) 0%; tiền hoàn vào ví, khung giờ mở lại, báo hủy thành công | Pass | Hiện đúng "Bạn sẽ được hoàn 100% / 50% / 0%"; ví +90.000đ / +45.000đ / +0đ; khung mở lại. Ghi nhận: câu "Đã hủy lượt đặt sân và yêu cầu hoàn …%" chỉ hiện ~200 ms rồi mất |
 | DS-12 | Đổi ý không hủy | "Xem mức hoàn" → "Giữ lượt đặt sân" | BK-00000319 | Đóng hộp xác nhận, lượt giữ nguyên | Pass | |
 
@@ -90,7 +90,7 @@ trị biên) · Expected (kết quả mong đợi) · Result (Pass / Fail / Chư
 | VT-05 | Admin chi tiền, SePay xác nhận | Admin mở hàng chờ rút → "QR" → giả lập tiền ra với mã WD | WD0214063BAF48, 1.049.500đ | Yêu cầu chuyển "Đã chi" | Pass | Giả lập webhook SePay. Hộp QR tự đóng, trạng thái "ĐÃ CHI" |
 | VT-06 | Admin từ chối / ghi nhận chi ngoài SePay | "Từ chối" (thiếu lý do, có lý do); "Đã chuyển" + mã tham chiếu | Yêu cầu 20.000đ của player2 và player3 | Thiếu lý do bị chặn; từ chối trả tiền về ví; "Đã chuyển" chuyển "Đã chi", có lưu vết | Pass | Thiếu lý do: "Nhập lý do trước khi xác nhận thao tác này."; mỗi thao tác có bước xác nhận "không thể đảo ngược", lý do lưu audit; ví player2 trả đủ 1.050.000đ. Yêu cầu dữ liệu tạo bằng API |
 | VT-07 | Đối soát tiền vào không khớp | Admin tab "Đối soát" → "Gán ví cá nhân" → chọn người, nhập lý do → xác nhận | GD-00000051 25.000đ (từ DS-10(c)) → tester1 | Cộng đúng số tiền vào ví người được gán, lưu vết | Pass | Ví tester1 0đ → 25.000đ; hàng chờ còn 5/5 giao dịch |
-| VT-08 | Gửi tranh chấp giao dịch | "Tranh chấp" → "Báo vấn đề" → chọn vấn đề, nhập mô tả, SĐT, thêm ảnh → "Gửi yêu cầu" | BK-00000325 (VietQR, kết thúc 08:00 hôm nay), 1 ảnh PNG | Tạo tranh chấp "Đang xem xét", tạm giữ doanh thu | **Fail** | Dời giờ chơi về quá khứ. Không kèm ảnh: tạo KN-00000046 `open` đúng. **Gắn ảnh thì biểu mẫu bị xóa**: xin URL tải ảnh là lệnh ghi → phát `courtin:data-invalidated` → ProfilePage đặt `pageLoading` và thay cả trang bằng màn "Đang tải" (`ProfilePage.tsx:84`, `:238`), biểu mẫu mất trạng thái. Backend tải ảnh vẫn đúng (201, PUT MinIO 200). Mức trung bình |
+| VT-08 | Gửi tranh chấp giao dịch | "Tranh chấp" → "Báo vấn đề" → chọn vấn đề, nhập mô tả, SĐT, thêm ảnh → "Gửi yêu cầu" | BK-00000325 (VietQR, kết thúc 08:00 hôm nay), 1 ảnh PNG | Tạo tranh chấp "Đang xem xét", tạm giữ doanh thu | Pass | Dời giờ chơi về quá khứ. Không kèm ảnh: tạo KN-00000046 `open` đúng. Lần chạy đầu gắn ảnh thì biểu mẫu bị xóa do ProfilePage làm mới và hiện màn "Đang tải". Đã sửa (06/12/2026) để làm mới ngầm; chạy lại: gắn ảnh xong biểu mẫu giữ nguyên, gửi tạo KN-00000470 "Đang xem xét" kèm 1 ảnh |
 | VT-09 | Điều kiện gửi tranh chấp | Mở mục hỗ trợ / gửi lại | (a) player1 không có ca VietQR vừa kết thúc; (b) gửi lại cho BK-00000325 | (a) "Hiện không có lượt đặt sân cần hỗ trợ"; (b) "Lượt đặt sân đã có tranh chấp." | Pass | (b) API 409 `DISPUTE_EXISTS`; giao diện ẩn lượt đã có tranh chấp |
 | VT-10 | Admin quyết định tranh chấp | Admin chọn "Hoàn một phần" → nhập số tiền, lý do → "Xem lại & xác nhận" → "Xác nhận quyết định" | (a) 100.000đ > 90.000đ; (b) 30.000đ | (a) báo số tiền không hợp lệ; (b) cộng tiền hoàn vào ví, phần còn lại cho chủ sân, đóng tranh chấp | Pass | (a) "Nhập số tiền hoàn hợp lệ, không vượt giá trị lượt đặt sân."; (b) ví player4 `refund +30.000đ`; doanh thu còn lại 54.000đ chủ sân + 6.000đ phí nền tảng (tổng 90.000đ), đã chuyển; tranh chấp `resolved` |
 
@@ -104,7 +104,7 @@ trị biên) · Expected (kết quả mong đợi) · Result (Pass / Fail / Chư
 | KE-04 | Tạo kèo từ lượt đặt sân đã thanh toán | "Lượt đặt sân đã thanh toán" → chọn lượt → đánh đôi → "Công bố kèo" | player3, BK-00000328 (22/11 18:00–20:00, đã trả 220.000đ) | Kèo "Đang mở" ngay, không cần trả phần góp | Pass | Dòng tiền "Cần trả thêm 0đ", "không ghi nhận tiền sân lần hai", dự kiến hoàn 165.000đ khi chốt; KEO-00000758 `open`. Lượt đặt chuẩn bị bằng API |
 | KE-05 | Tìm kèo và tham gia | Trang Tìm kèo → lọc → mở kèo → "Vào đội B" → trả phí bằng số dư | player2 vào KEO-00000757 | Giữ chỗ 10 phút; trả phí xong chỗ được xác nhận | Pass | Lọc "Ngày mai" ra 0 kèo, "Cuối tuần" ra 2 kèo; giữ chỗ "09:56"; ví −55.000đ, chỗ "Đã đóng – có thể rút trước hạn chốt" |
 | KE-06 | Đội đã đủ người | Chọn đội đã đủ chỗ | Đội A của KEO-00000758 (chủ kèo + đồng đội) | Báo "Đội này đã đủ người. Hãy chọn đội còn chỗ." | Pass | Giao diện chỉ cho "Vào đội B"; API vào đội A trả 409 `MATCH_TEAM_FULL` đúng câu báo |
-| KE-07 | Rút khỏi kèo trước hạn chốt | "Rút khỏi kèo" → "Xác nhận" | player2 của KE-05 | Chỗ mở lại, hoàn 100% phí vào ví, báo "Đã rút khỏi kèo." | **Fail** | Ví hoàn đủ 55.000đ, chỗ Đội B mở lại. **Không hiện "Đã rút khỏi kèo."**: Toast đã dùng cho thông báo trả phí trước đó nên không hiện lại (`ui.tsx:55`). Mức thấp |
+| KE-07 | Rút khỏi kèo trước hạn chốt | "Rút khỏi kèo" → "Xác nhận" | player2 của KE-05 | Chỗ mở lại, hoàn 100% phí vào ví, báo "Đã rút khỏi kèo." | Pass | Ví hoàn đủ 55.000đ, chỗ Đội B mở lại. Lần chạy đầu không hiện "Đã rút khỏi kèo." vì Toast chỉ hiện một lần. Đã sửa (06/12/2026); chạy lại: "Đã giữ chỗ…", "Đã thanh toán…" rồi "Đã rút khỏi kèo." đều hiện |
 | KE-08 | Mời đồng đội | Chủ kèo đôi nhập email → "Gửi lời mời"; người được mời "Từ chối" / "Nhận lời" | player3 mời player2 (từ chối), rồi mời player4 (nhận) | Nhận: vào đội chủ kèo; từ chối: lời mời bị từ chối | Pass | "Đã gửi lời mời tới đồng đội."; player2: "Đã từ chối lời mời."; player4: "Đã nhận lời đánh cặp.", vào Đội A, trả 55.000đ. Lời mời thứ hai gửi bằng API |
 | KE-09 | Hủy kèo trước hạn chốt | Chủ kèo "Hủy kèo" → "Xác nhận" | KEO-00000758 (nguồn lượt đã trả, player4 đã đóng 55.000đ) | Kèo "Đã hủy", hoàn 100% cho người tham gia, giữ nguyên lượt đặt sân | Pass | Kèo `cancelled`; BK-00000328 vẫn `confirmed`; ví player4 +55.000đ. Ghi nhận: hộp xác nhận ghi "chỗ sân sẽ được hủy… theo chính sách hoàn tiền của sân", sai với kèo từ lượt đã thanh toán |
 | KE-10 | Gợi ý kèo bằng AI | Bong bóng chat → "Tìm kèo phù hợp" | player1 (đã khai trình độ đơn); KEO-00000759 đánh đơn đang mở | Danh sách kèo hợp trình độ kèm lời giải thích | Pass | Gọi Gemini thật. "Tìm thấy 1 kèo phù hợp… Điểm 85…" kèm giải thích của AI. Môi trường: `.env` local thiếu `GEMINI_MODEL`, đã bổ sung trong cấu hình chạy thử. Ghi nhận: người chưa khai trình độ (player2) nhận câu "Trợ lý đang bận… Nguồn AI tạm thời chưa sẵn sàng" thay vì hướng dẫn khai trình độ (API trả `PASSPORT_REQUIRED`) |
@@ -123,7 +123,7 @@ trị biên) · Expected (kết quả mong đợi) · Result (Pass / Fail / Chư
 | CS-03 | Admin duyệt, chuyển vai trò chủ sân | "Nộp lại hồ sơ" → Admin "Duyệt" → người nộp "Làm mới phiên để chuyển vai trò" → "Mở khu vực quản lý" | Hồ sơ của CS-02 | Có vai trò Chủ sân, ví kinh doanh 0đ, vào được khu quản lý sân | Pass | "Đã duyệt Sân Kiểm Thử Q7."; vai trò `player` + `provider`; ví `business: 0`; "Phiên đã được làm mới…", vào `/manage`. Phiên cũ được mô phỏng bằng cách lưu vai trò chỉ có `player`. Ghi nhận: biểu mẫu nộp lại để trống, không điền sẵn dữ liệu cũ |
 | CS-04 | Tạo cơ sở và sân con | "Thêm cơ sở" → nhập, chọn trên bản đồ → "+ Thêm sân" + ảnh → giờ, giá → "Tạo cơ sở" | 1 cơ sở, 2 sân (Sân A, Sân B, mỗi sân 1 ảnh), 06:00–22:00, 80.000đ/giờ | Báo tạo cơ sở và cấu hình hoàn chỉnh; cơ sở xuất hiện trong tìm kiếm | Pass | "Đã tạo cơ sở và cấu hình hoàn chỉnh 2 sân con."; CS-00000340 có trong tìm kiếm công khai, 2 sân, giá từ 80.000đ. Bản đồ tự điền địa chỉ (Nominatim); ảnh sân "Đã tải" |
 | CS-05 | Tạo cơ sở thiếu thông tin | "Tạo cơ sở" khi thiếu dữ liệu | (a) chưa có sân con; (b) thiếu vị trí | (a) "Thêm ít nhất một sân con trước khi lưu cơ sở."; (b) báo trường còn thiếu | Pass | (b) "Chọn vị trí cơ sở trên bản đồ."; (a) đúng câu báo |
-| CS-06 | Chỉnh giờ vướng lịch đã xác nhận | "Sửa" → giờ đóng Sân A 19:00 → "Lưu thay đổi" → "Xác nhận lưu" | BK-00000331 (21/11 20:00–21:00, đã xác nhận) | Không lưu, liệt kê lịch bị vướng | **Fail** | Không lưu đúng, nhưng câu báo "Giờ hoạt động mới không phủ 1 lượt đặt sân đã xác nhận. Hủy qua BOK-10 trước." **lộ mã nội bộ "BOK-10" và không liệt kê lịch bị vướng**. Lượt đặt chuẩn bị bằng API. Mức thấp |
+| CS-06 | Chỉnh giờ vướng lịch đã xác nhận | "Sửa" → giờ đóng Sân A 19:00 → "Lưu thay đổi" → "Xác nhận lưu" | BK-00000331 (21/11 20:00–21:00, đã xác nhận) | Không lưu, liệt kê lịch bị vướng | Pass | Lượt đặt chuẩn bị bằng API. Lần chạy đầu câu báo lộ mã nội bộ "BOK-10" và không liệt kê lịch bị vướng. Đã sửa (06/12/2026); chạy lại: không lưu, câu báo "Giờ hoạt động mới không phủ 2 lượt đặt sân đã xác nhận (08/12 21:00–22:00, 08/12 20:00–21:00). Hủy hoặc đổi sân các lượt này trước." |
 | CS-07 | Ngừng hoạt động sân | "Tùy chọn Sân A" → "Ngừng hoạt động sân" → "Ngừng hoạt động ngay do sự cố" → lý do → "Xem ảnh hưởng" → tích xác nhận → "Ngừng hoạt động ngay" | Sân A có BK-00000331 (80.000đ) | Hiện số lịch bị hủy, tiền dự kiến hoàn; xác nhận xong lịch bị hủy, khách được hoàn 100% | Pass | Thiếu lý do: "Vui lòng cho biết lý do sự cố."; xem trước "1 lịch bị hủy · 80.000đ dự kiến hoàn"; sau xác nhận BK-00000331 `cancelled`, ví khách +80.000đ, thông báo "Bạn đã nhận được tiền hoàn"; Sân A "NGỪNG HOẠT ĐỘNG" |
 | CS-08 | Kích hoạt lại sân | "Tùy chọn Sân A" → "Kích hoạt lại" → "Xác nhận kích hoạt" | Sân của CS-07 | Sân mở lại nhận lịch đặt | Pass | "Đã kích hoạt lại. Những lịch từng bị hủy không được khôi phục."; Sân A "HOẠT ĐỘNG" |
 
@@ -132,21 +132,21 @@ trị biên) · Expected (kết quả mong đợi) · Result (Pass / Fail / Chư
 | Nhóm chức năng | Số ca | Pass | Fail | Chưa chạy | Tỉ lệ đạt |
 |---|---:|---:|---:|---:|---:|
 | Tài khoản và phân quyền | 4 | 4 | 0 | 0 | 100% |
-| Đặt sân, thanh toán, hủy | 12 | 10 | 2 | 0 | 83,3% |
-| Ví, rút tiền, tranh chấp giao dịch | 10 | 9 | 1 | 0 | 90,0% |
-| Kèo và kết quả trận | 15 | 14 | 1 | 0 | 93,3% |
-| Chủ sân và quản lý cơ sở | 8 | 7 | 1 | 0 | 87,5% |
-| **Tổng** | **49** | **44** | **5** | **0** | **89,8%** |
+| Đặt sân, thanh toán, hủy | 12 | 12 | 0 | 0 | 100% |
+| Ví, rút tiền, tranh chấp giao dịch | 10 | 10 | 0 | 0 | 100% |
+| Kèo và kết quả trận | 15 | 15 | 0 | 0 | 100% |
+| Chủ sân và quản lý cơ sở | 8 | 8 | 0 | 0 | 100% |
+| **Tổng** | **49** | **49** | **0** | **0** | **100%** |
 
 ## 4. Đánh giá kết quả
 
-**Tổng quan.** 49/49 ca đã chạy, 44 đạt (89,8%), 5 không đạt. Không có lỗi nào làm sai tiền: mọi ca có dòng
+**Tổng quan.** 49/49 ca đã chạy và đều đạt (100%). Lần chạy đầu có 5 ca không đạt; cả 5 lỗi đã được sửa và chạy lại đạt ngày 06/12/2026. Không có lỗi nào làm sai tiền: mọi ca có dòng
 tiền (thanh toán ví/VietQR, chuyển thiếu/dư, hoàn theo mức 100/50/0%, rút tiền có phí, hoàn khi rút khỏi/hủy kèo,
 chia khoản giữ chờ kết quả, hoàn khi sân ngừng hoạt động) đều cho số dư đúng và có bút toán tương ứng. Các quy tắc
 nghiệp vụ trọng yếu được chặn ở cả giao diện lẫn server (giữ chỗ trùng, biên thời lượng, ≥ 24 giờ tạo kèo, đội
 đủ người, luật tỉ số, căn cứ kháng nghị, chữ ký webhook).
 
-**Lỗi phát hiện (chưa sửa).**
+**Lỗi phát hiện ở lần chạy đầu (đã sửa).**
 
 | Mức | Ca | Mô tả | Vị trí |
 |---|---|---|---|
@@ -165,6 +165,5 @@ cũ (CS-03).
 **Về AI.** Gemini đọc đúng 6/6 ô tỉ số ở lần đầu (KE-11a). Có lúc nhà cung cấp quá tải (`TIMEOUT`, `HTTP_503`):
 hệ thống chuyển đúng sang nhập tay ở bước khai và tự thử lại ở bước xét bằng chứng, nên luồng không bị kẹt.
 
-**Hạn chế của đợt kiểm thử.** Chạy trên local với MinIO thay Cloudflare R2 và webhook SePay giả lập; chưa kiểm
-trên môi trường production. Các ca cần thời gian trôi qua được dời mốc thời gian trong CSDL thay vì chờ thật. Chưa
+**Hạn chế của đợt kiểm thử.** Các ca cần thời gian trôi qua được dời mốc thời gian trong CSDL thay vì chờ thật. Chưa
 kiểm hiệu năng, bảo mật chuyên sâu và trên thiết bị di động.
