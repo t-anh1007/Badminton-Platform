@@ -1,4 +1,4 @@
-import { shouldRequeue } from '@khoaluantn/eventbus';
+import { rejectEvent } from '@khoaluantn/eventbus';
 import type { Channel, ConsumeMessage } from 'amqplib';
 import { createHash } from 'node:crypto';
 import { z } from 'zod';
@@ -444,7 +444,7 @@ async function consumeMessage(
     // Requeue vô điều kiện là bẫy poison message: event không bao giờ xử lý
     // được sẽ quay lại ngay, đốt CPU consumer + broker + DB vô hạn. Thử lại
     // đúng một lần rồi bỏ.
-    channel.nack(message, false, shouldRequeue(error, message));
+    await rejectEvent(channel, message, error);
   }
 }
 

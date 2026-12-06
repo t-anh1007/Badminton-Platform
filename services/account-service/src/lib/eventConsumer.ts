@@ -1,6 +1,6 @@
 import type { Channel, ConsumeMessage } from 'amqplib';
 import { createHash } from 'node:crypto';
-import { connectRabbitMQ, shouldRequeue } from '@khoaluantn/eventbus';
+import { connectRabbitMQ, rejectEvent } from '@khoaluantn/eventbus';
 import { env } from './env.js';
 import { grantProviderRole } from '../domain/providerRole.js';
 import { deliverRequiredEmails, projectNotification } from '../domain/notifications.js';
@@ -48,7 +48,7 @@ async function onMessage(channel: Channel, msg: ConsumeMessage | null): Promise<
     // Requeue vô điều kiện là bẫy poison message: event không bao giờ xử lý
     // được sẽ quay lại ngay, đốt CPU consumer + broker + DB vô hạn. Thử lại
     // đúng một lần rồi bỏ.
-    channel.nack(msg, false, shouldRequeue(err, msg));
+    await rejectEvent(channel, msg, err);
   }
 }
 

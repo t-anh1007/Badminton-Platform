@@ -159,6 +159,33 @@ export function shouldRequeue(
   return message?.fields?.redelivered !== true;
 }
 
+/** Hàng chung giữ mọi event bị bỏ, để soi lại/phát lại thủ công thay vì mất. */
+export const DEAD_LETTER_QUEUE = 'events.dead-letter';
+
+/** nack theo `shouldRequeue`; event bị bỏ hẳn được chép vào DEAD_LETTER_QUEUE
+ * trước (kèm lỗi + routing key gốc). Dùng hàng riêng thay vì đổi tham số
+ * `x-dead-letter-exchange` của queue cũ: assertQueue với tham số khác sẽ lỗi
+ * PRECONDITION_FAILED trên broker đang chạy. Chép hỏng vẫn nack, không treo message. */
+export async function rejectEvent(
+  channel: Pick<Channel, 'nack' | 'assertQueue' | 'sendToQueue'>,
+  message: { readonly content: Buffer; readonly fields: { readonly redelivered?: boolean; readonly routingKey?: string } },
+  error: unknown,
+): Promise<void> {
+  const requeue = shouldRequeue(error, message);
+  if (!requeue) {
+    try {
+      await channel.assertQueue(DEAD_LETTER_QUEUE, { durable: true });
+      channel.sendToQueue(DEAD_LETTER_QUEUE, message.content, {
+        persistent: true,
+        headers: { 'x-routing-key': message.fields.routingKey ?? '', 'x-error': String(error).slice(0, 1000) },
+      });
+    } catch (deadLetterError) {
+      console.error('[eventbus] không chép được event vào dead-letter', deadLetterError);
+    }
+  }
+  channel.nack(message as Parameters<Channel['nack']>[0], false, requeue);
+}
+
 
 // --- Buông kết nối khi rảnh (để Railway serverless ngủ được) ---------------
 // Railway dừng service sau 10 phút KHÔNG có hoạt động outbound, và service đã
