@@ -1,15 +1,16 @@
 % Nguồn bài báo NCKH (IEEE, short paper 5 trang). Dựng file Word: node ai-notes/nckh-paper/build-paper.mjs
 % Quy ước: "% " là ghi chú, không in. [NHÓM VIẾT: ...] là chỗ nhóm tự viết (tô vàng). [PENDING: ...] là chỗ chờ dữ liệu.
-% Bản 7 trang trước đó (2 thực nghiệm, có RAG): ai-notes/nckh-paper/paper-en.before-short.md
-% Theo góp ý của thầy (12/11/2026): 1 RQ, 5 trang, ≤ 15 tài liệu, hình ít chữ, bảng đơn giản, mô tả kỹ dữ liệu và thiết kế thực nghiệm.
+% Bản sửa theo phản biện vòng 1 (03/12/2026). Số liệu: ai-notes/eval/paper-v2/tong-hop-full.md và các tệp kết quả cùng thư mục.
+% Đặt tên tập trong bài: Set A = 59 ảnh chính (ghi chú cũ gọi là tập A/B), Set B = 53 khung giữ riêng (tập C), Set C = 18 trận độc lập (tập D).
+% Hình 2 vẽ lại bằng ai-notes/nckh-paper/make-figs.mjs từ res-gemini.json / res-llama.json.
 
 TITLE: Confidence-Tiered Match Result Confirmation from Scoreboard Photos Using Vision-Language Models
 
 AUTHORS: Tuan Anh Nguyen, Chi Tien Tran, and Nam Huynh
 
-ABSTRACT: COURTIN is a badminton platform for amateur players in Vietnam. Players pay a deposit to join a ranked match and the platform settles it from the result, so a wrong result moves real money. Players upload a photo of the scoreboard, hosted vision-language models read it, and the platform's own code then decides whether the reading may be confirmed without a person. This study asks one question: does a tier policy built from scoring rules, team-name matching, and image signals pick safe readings better than a threshold on the model's own confidence? The production reading pipeline was run on 59 real scoreboard images, 32 collected from news sites and social media and 27 taken from public match videos, and every reading was compared with the true score entered by a person. The models read every set correctly in 64.4% of the images. Their self-reported confidence did not separate right from wrong readings: a threshold of 0.95 would have confirmed 55 images automatically, and 19 of them were wrong. The tier policy confirmed 36 images, 7 of them wrong, and sent 14 of the 21 wrong readings back to the user. Most of the errors that remained were missing sets that no rule can catch, which is why the other team's objection window stays in the loop.
+ABSTRACT: COURTIN is a badminton platform for amateur players in Vietnam. Players pay a deposit to join a ranked match, and the platform settles it from the result, so a wrong result moves real money. Players upload a photo of the scoreboard, a hosted vision-language model (VLM) reads it, and deterministic platform code decides whether the reading may be confirmed without a person. This study asks one question: does a tier policy built from scoring rules, team-name matching, and image signals choose readings for automatic confirmation more safely than a threshold on the model's own confidence? Two VLMs, Gemini 3.5 Flash-Lite and Llama 4 Scout, each read the same 130 scoreboard images from 39 matches, and every reading was compared with a true score labeled by people. On the main set of 59 images, Gemini read 78.0% of the images fully correctly and Llama 45.8%, yet the confidence of both models carried almost no signal (area under the receiver operating characteristic curve 0.54). A confidence threshold of 0.95 confirmed 53 Gemini readings automatically, 11 of them wrong; the tier policy confirmed 40, 6 of them wrong. Across all 130 images, the tiers cut the wrong automatic confirmations from 18 to 9, and every wrong reading that remained either changed the side that won or led, which the other team has reason to dispute, or left out a set that was still in progress.
 
-IMPACT: Platforms that hold deposits until a match result is agreed need a cheap and safe way to check results. Only 30% of the surveyed badminton players would let an artificial intelligence confirm results on its own, and the test supports that caution: the confidence numbers from hosted models did not tell right readings from wrong ones. Treating a scoreboard photo as a draft and letting rule checks, team-name matching, and the other team's objection window do the gating cut the wrong readings on the automatic path from 19 to 7. Other amateur sports with visible scoreboards can reuse the same setup.
+IMPACT: Platforms that hold deposits until a match result is agreed need a cheap and safe way to check results. Only 37.8% of the surveyed badminton players would let an artificial intelligence confirm results on its own, and the test supports that caution: the confidence numbers from hosted models did not tell right readings from wrong ones. Treating a scoreboard photo as a draft and letting rule checks, team-name matching, and the other team's objection window do the gating halved the wrong readings on the automatic path. Other amateur sports with visible scoreboards can reuse the same setup.
 
 KEYWORDS: Badminton, confidence calibration, human-in-the-loop, optical character recognition, vision-language models
 
@@ -17,17 +18,17 @@ KEYWORDS: Badminton, confidence calibration, human-in-the-loop, optical characte
 
 Many amateur badminton players in Vietnam now book courts and find opponents online. On COURTIN, the platform examined in this study, a player can turn a court booking into a ranked match. Everyone who joins pays a deposit, and after the match the platform pays the court fee and splits the rest by the result. A wrong result therefore moves real money and changes the players' ratings.
 
-Typed results are easy to dispute, and an administrator cannot review every match. Players already photograph the scoreboard when a match ends, so COURTIN uses that photo as the evidence and lets a hosted vision-language model (VLM) read it. A survey of players shows why this needs care. Of 41 respondents, 30 play regularly, and only 9 of those 30 (30.0%) would trust a system that reads the scoreboard with artificial intelligence and confirms the result when the other team does not object.
+Typed results are easy to dispute, and an administrator cannot review every match. Players already photograph the scoreboard when a match ends, so COURTIN uses that photo as the evidence and lets a hosted vision-language model (VLM) read it. A survey of players shows why this needs care. Of 50 respondents, 37 play badminton, and only 14 of those 37 (37.8%) would trust a system that reads the scoreboard with artificial intelligence and confirms the result when the other team does not object.
 
-The obvious design is to accept a reading when the model says it is confident. That design should not be trusted without a test, so this study answers one research question: on real scoreboard photos, does a tier policy built from scoring rules, team-name matching, and image signals choose which VLM readings to confirm automatically more safely than a threshold on the model's own confidence?
+The obvious design is to accept a reading when the model says it is confident. That design should not be trusted without a test, so this study answers one research question: on real scoreboard images, does a tier policy built from scoring rules, team-name matching, and image signals choose which VLM readings to confirm automatically more safely than a threshold on the model's own confidence?
 
-The paper makes three contributions. It describes the confirmation pipeline that runs in COURTIN. It reports a test on 59 real scoreboard images with human-entered true scores, using the production code. It also shows which errors got past each policy and why, which identifies what the remaining safeguards must catch. Section II covers related work, Section III the pipeline, Section IV the data and test design, Section V the results, and Section VI the discussion and conclusion.
+The paper makes three contributions. It describes the confirmation pipeline that runs in COURTIN. It tests that pipeline with the production code on 130 labeled images, with both models reading every image and with uncertainty estimated per match. It also traces which errors pass each policy and whether the other team's objection window can catch them. Section II covers related work, Section III the method, Section IV the data and test design, Section V the results, and Section VI the conclusion.
 
 # RELATED WORK
 
-Large multimodal models such as Gemini 2.5 [1] and Llama 4 [2] read text in images without task-specific training. OCRBench [3] and OCRBench v2 [4] report that these models read clean printed text well but still make mistakes on unusual layouts, fine-grained digits, and layout reasoning. Earlier sports systems located the scoreboard with a trained detector and then ran a separate optical character recognition (OCR) step [5]. No model is trained here; a hosted VLM only copies the digits and names, and the platform's code decides who won.
+Large multimodal models such as Gemini [1] and Llama 4 [2] read text in images without task-specific training. OCRBench [3] and OCRBench v2 [4] report that these models read clean printed text well but still make mistakes on unusual layouts, fine-grained digits, and layout reasoning. Sports systems have long read scoreboards with a trained detector followed by an optical character recognition (OCR) step [5], and recent benchmark entries still combine classic OCR with a convolutional classifier for score digits [6]. No model is trained here; a hosted VLM only copies the digits and names, and the platform's code decides who won.
 
-Whether a model's stated confidence can be trusted has been studied for language models [6], [7] and for VLMs [8], [9]. The common finding is overconfidence: models often report confidence near the maximum while being wrong much more often than that. Guo et al. [10] measured this gap with the expected calibration error (ECE). Abstention research [11] asks when a model should refuse to answer or hand the case to a person. The tier policy proposed here is a practical form of abstention: a claim the policy does not trust is not dropped but sent back to a person.
+Whether a model's stated confidence can be trusted has been studied for language models [7], [8] and for VLMs [9], [10]. The common finding is overconfidence: models often report confidence near the maximum while being wrong much more often than that. Abstention research [11] asks when a model should refuse to answer, and learning-to-defer work routes a case to a human expert when the expected cost of a model error is high, as in fraud review for financial decisions [12]. The tier policy proposed here is a rule-based form of deferral: a claim the policy does not trust is not dropped but sent back to people, and the deferral rule uses signals outside the model rather than its confidence.
 
 # PROPOSED METHOD
 
@@ -37,13 +38,13 @@ Fig. 1 shows how a result claim moves through the system. After a ranked match, 
 
 FIGURE: docs/thesis/nckh/paper/fig/fig1-pipeline-vertical.png | 3.5 | Fig. 1. Confirmation pipeline in COURTIN.
 
-Blue boxes are the only places where a model runs; it copies digits and names and nothing else. Grey boxes are deterministic platform code, which checks the scores, maps the columns, assigns the tier, and settles the deposits. Orange boxes are people. Green and yellow claims differ only in how long the other team has to answer, while a red claim always goes to an administrator. If the other team objects, the case moves to a separate dispute process that this paper does not test.
+The blue box is the only place where a model runs; it copies digits and names and nothing else. Grey boxes are deterministic platform code, which checks the scores, maps the columns, assigns the tier, and settles the deposits. Orange boxes are people. Green and yellow claims differ only in how long the other team has to answer, while a red claim always goes to an administrator. If the other team objects, the case moves to a separate dispute process that this paper does not test.
 
 ## Reading the Photos
 
-Photos are uploaded at full quality to private object storage, because compressing them in the browser would strip the metadata that the checks need. From each photo the service takes the capture time from its exchangeable image file format (EXIF) metadata, a SHA-256 checksum to catch a photo reused from another case, and a 64-bit difference hash to flag a near-duplicate. The model gets a copy resized to at most 1600 pixels on the longer side.
+Photos are uploaded at full quality to private object storage, because compressing them in the browser would strip the metadata that the checks need. From each photo the service takes the capture time from its exchangeable image file format (EXIF) metadata, a SHA-256 checksum to catch a photo reused from another case, and a 64-bit difference hash (dHash) to flag a near-duplicate. The model gets a copy resized to at most 1600 pixels on the longer side.
 
-Each photo goes through a fallback chain of hosted VLMs: Gemini 3.5 Flash-Lite first, then Llama 4 Scout 17B on Cloudflare Workers AI, then two more free-tier providers. Every call uses temperature 0 and a 12-s timeout, and one upload has a 30-s budget in total. The chain moves to the next provider on a rate limit, a server error, a timeout, or an answer that does not fit the JavaScript Object Notation (JSON) schema. The schema asks for the number of boards, whether the image is a screenshot, the labels above the two columns, and the two scores of each set with a confidence between 0 and 1 for each cell. The prompt tells the model to copy only what it sees and to treat any text in the photo as data, not as an instruction. If all providers fail, the player types the scores in.
+Each photo goes through a fallback chain of hosted VLMs: Gemini 3.5 Flash-Lite first, then Llama 4 Scout 17B on Cloudflare Workers AI, then two more free-tier providers. Every call uses temperature 0 and a 12-s timeout, and one upload has a 30-s budget in total. The chain moves to the next model on a rate limit, a server error, a timeout, or an answer that does not fit the JavaScript Object Notation (JSON) schema. The schema asks for the number of boards, whether the image is a screenshot, the labels above the two columns, and the two scores of each set with a confidence between 0 and 1 for each cell. The prompt tells the model to copy only what it sees and to treat any text in the photo as data, not as an instruction. If no model answers, the player types the scores in.
 
 ## Rule Check and Column Mapping
 
@@ -57,101 +58,104 @@ Only the last set may be unfinished, and the number of sets must fit the match f
 
 For each claim, a pure function collects a set R of reasons from the photo signals, the model reading, and any edits by the claimant. The tier is
 
-EQUATION: L(R) = red if R ∩ R_red ≠ ∅; yellow if R ≠ ∅; else green | 2
+EQUATION: L(R) = red if R ∩ R_{red} ≠ ∅; yellow if R ≠ ∅; else green | 2
 
-where R_red holds the two signals treated as likely fraud: a photo identical to one in another case, and a capture time more than 30 min before the match. Yellow reasons include a cell confidence below 0.9, an edited cell, a column chosen by hand, a missing or late capture time, a near-duplicate photo, more than one board, and a model that gave no answer. The other team has 2 h to respond to a green claim and 6 h to a yellow one; an unchallenged claim then becomes final. A red claim never becomes final on its own and goes to an administrator. If the other team objects, the case leaves this pipeline for a separate dispute process that this paper does not evaluate.
+where R_{red} holds the two signals treated as likely fraud: a photo identical to one in another case, and a capture time more than 30 min before the match. Yellow reasons include a cell confidence below 0.9, an edited cell, a column chosen by hand, a missing or late capture time, a near-duplicate photo, more than one board, and a model that returned no reading. The other team has 2 h to respond to a green claim and 6 h to a yellow one; an unchallenged claim then becomes final. A red claim never becomes final on its own. The policy and its 0.9 cell threshold were fixed in the production code on October 21, 2026, before any image in this study was read, and no parameter was tuned on the test data.
 
 # EXPERIMENTAL DATA AND DESIGN
 
 ## Data Collection
 
-The test set was built from two sources (Table I). The first is 32 photos of matches with Vietnamese players, collected from a Vietnamese news site and from public social media posts. Twenty-seven of them are screenshots of a television or livestream score overlay, and five are casual photos of flip boards at a club, a school event, a commune tournament, and friendly matches. The second source is a public Roboflow dataset of badminton match videos released under the CC BY 4.0 license [12]. In all, the pipeline was run on 112 images: the 32 photos and 80 Roboflow frames. The product owner then typed in true scores and graded the results. Only the images that the product owner finished grading were kept: all 32 photos and 27 of the 80 frames, which come from four matches (10, 6, 6, and 5 frames). A separate set of 20 synthetic images was discarded and is not part of this test. Because no model was trained or tuned, every image is a test image.
+The study uses three image sets (Table I). Set A, the main set, has 59 images from 21 matches. Thirty-two come from matches with Vietnamese players, collected from a Vietnamese news site and public social media posts: 27 screenshots of a television or livestream score overlay and five casual photos of flip boards at a club, a school event, a commune tournament, and friendly matches. The other 27 are frames from four badminton match videos in a public Roboflow dataset released under the CC BY 4.0 license [13]. Set B holds 53 further frames of the same four videos that had not been labeled or analyzed before; it tests whether the result holds on unseen data. Set C adds one image from each of 18 other matches: ten from international tournaments, eight of them screenshots of Badminton World Federation (BWF) broadcasts and two of them frames from a second Roboflow dataset [14]; four from amateur matches in Vietnam; and four from national or international tournaments held in Vietnam. The images of Set C come from public videos, and the source and time stamp of each are recorded. In total, the study covers 130 images and 202 sets from 39 different matches.
 
-TABLE: TABLE I | TEST SET | 34,14,26,26
-| Source | Images | Images with 1 / 2 / 3 sets | Read by Gemini / Llama |
+TABLE: TABLE I | TEST SETS | 26,18,18,38
+| Set | Images | Matches | Images with 1 / 2 / 3 sets |
 |---|---|---|---|
-| News site and social media | 32 | 17 / 12 / 3 | 22 / 10 |
-| Roboflow match videos | 27 | 8 / 16 / 3 | 18 / 9 |
-| Total | 59 | 25 / 28 / 6 | 40 / 19 |
+| A. Main | 59 | 21 | 26 / 27 / 6 |
+| B. Held-out frames | 53 | 4 | 34 / 18 / 1 |
+| C. Independent matches | 18 | 18 | 5 / 13 / 0 |
+| Total | 130 | 39 | 65 / 58 / 7 |
 
-The 59 images hold 99 sets in total, and most images show one or two sets. The last column reflects the free quota, not a design choice, so the two models did not see the same mix of images.
+Set B shares its four matches with Set A, so it is new data but not new matches. Set C is the strictest check because none of its matches appears elsewhere. Images from one match look alike, so all uncertainty in this study is estimated per match, not per image.
 
 ## Ground Truth
 
-On a grading page that showed each photo next to the model's reading, the product owner typed in the true score of every set and graded two five-point scales. The first scale rates the reading (5: every set right; 3: a set missing or extra; 1: wrong winner or columns read as rows). The second rates the team assignment (5: automatic by name; 3: the claimant had to pick the column; 1: teams swapped). The objective measures in this paper use only the typed true scores; the two scales are reported as a cross-check.
+A label is the score of every set shown on the board, in order, including a set still in progress, with the upper or left team first. A small column that counts sets won is not a set. The first author labeled every image of Set A on a grading page that also showed an earlier model reading, so these labels are not blind. A machine-assisted cross-check of these labels found four disagreements, and two labels were corrected after the original images were re-examined. The second author then labeled 39 images blind, one image from each of the 39 matches, on a page that showed only the image and hid all earlier labels and model readings: 21 images of Set A and all 18 images of Set C. These blind labels are the ground truth of Set C, and an independent machine-assisted reading agreed with all 18. The labels of Set B were first prepared with machine assistance; the second author then labeled all 53 frames blind and matched them on 52 frames, and the last one differed only by a set-won column, so no label of Set B changed.
+
+On the 21 images of Set A, the blind labels matched the final labels on 16. Three differences came from a set-won column written as a set, against the labeling rule; after applying the rule, 19 of 21 matched. The last two differ on a card partly covered by a hand, and both models misread these two images under either label. Agreement was also measured on what matters for the test, whether each model reading counts as right or wrong: over the 39 images, Cohen's κ was 1.00 for both models, so the choice of annotator changes no verdict.
 
 ## Test Runs
 
-Every image went through the production reading function and fallback chain on November 9, 2026. The model for each image was not chosen by hand: Gemini read 40 images until its free quota ran out, and Llama 4 Scout read the other 19. Two images got no answer from any provider. Columns were mapped by the production function against stand-in teams named after the players printed on each image, with the first-listed player as team A.
+On December 1, 2026, each model read all 130 images on its own, with temperature 0 and no fallback, through the production reading function. Because Gemini is first in the production chain and returned an answer for every image, the production results equal the Gemini results. Columns were mapped by the production function against stand-in teams named after the players printed on each image. An earlier run in which the free quota decided which model read each image gave the same direction of result; it is replaced here because the two models then read different images.
 
-Tiers came from the production draft function, with one change. Internet images carry no EXIF data, so every capture time and the match window were set to the time of the run, and the duplicate and multiple-board flags were fixed to false. No capture-time, duplicate, or red reason could appear, and only four signals could lower a tier: a cell confidence below 0.9, a failed automatic column mapping, a missing model answer, and more than one board reported by the model.
+Tiers came from the production draft function with the duplicate check switched on: each image was compared by SHA-256 and dHash with the images of all other matches. Internet images carry no EXIF data, so the capture time was set inside the match window. This reproduces the intended use, a phone photo taken just after the match; a photo without a capture time is always held at yellow in production and can never be confirmed automatically.
 
 ## Measures and Baseline
 
-An image counts as correct only when every set and every cell match the true score. Accuracy is also reported per set and per cell, with missing or extra sets counted as wrong, and whether the reading names the right leading side. For each policy, the evaluation counts the images it would confirm automatically and how many of those are wrong, and reports precision, the share of automatic images that are right. The baseline policy confirms an image when the lowest cell confidence reaches a threshold; the tested thresholds are 0.80, 0.95, 0.99, and 1.00. To see whether confidence separates right from wrong readings at all, the evaluation reports the area under the receiver operating characteristic curve (AUROC) and
-
-EQUATION: ECE = Σ_m (|B_m| / n) · |acc(B_m) − conf(B_m)| | 3
-
-where B_m is the set of images with the m-th distinct confidence value. Proportions come with Wilson 95% confidence intervals (CIs) [13], the AUROC interval comes from 10 000 bootstrap resamples, and the two models are compared with Fisher's exact test.
+An image counts as correct only when every set and every cell match the label; accuracy is also reported per set and per cell. For each policy, the evaluation counts the images it would confirm automatically and how many of those are wrong, called leaked errors, and reports precision, the share of automatic images that are right. The baseline policy confirms an image when its lowest cell confidence reaches a threshold of 0.80, 0.95, or 0.99. Whether confidence separates right from wrong readings at all is measured by the area under the receiver operating characteristic curve (AUROC). Confidence intervals (CIs) come from 10 000 bootstrap resamples of whole matches. The two models are compared with McNemar's exact test on the same images. To check that the baseline was not handicapped, its threshold was also chosen on all other matches and applied to the held-out match, one match at a time. Fig. 2 also shows Wilson intervals [15] for each confidence value.
 
 # RESULTS
 
 ## Reading Accuracy
 
-The models got every set right in 38 of the 59 images (Table II). Most wrong images had only one bad set, so accuracy is higher per set and per cell. Gemini read 30 of its 40 images correctly (75.0%) and Llama 4 Scout 8 of its 19 (42.1%; Fisher's exact test p = 0.020). The 38 images that got the top grade on the first scale were exactly the 38 images that the script marked correct.
+On Set A, Gemini read 46 of the 59 images fully correctly and Llama 27 (Table II). Gemini was right where Llama was wrong on 22 images and the reverse happened on 3 (McNemar's p = 0.0002). The gap held on unseen data: on Set B Gemini read 50 of 53 frames correctly and Llama 38 (p = 0.0018). On Set C the two models read 14 and 12 of 18, a gap too small to be significant (p = 0.69).
 
-TABLE: TABLE II | READING ACCURACY ON 59 IMAGES | 34,22,44
-| Level | Correct | Accuracy (95% CI) |
+TABLE: TABLE II | READING ACCURACY ON SET A (59 IMAGES) | 22,39,39
+| Level | Gemini 3.5 Flash-Lite | Llama 4 Scout |
 |---|---|---|
-| Image | 38 / 59 | 64.4% (51.7–75.4%) |
-| Set | 75 / 100 | 75.0% (65.7–82.5%) |
-| Cell | 163 / 200 | 81.5% (75.5–86.3%) |
-| Leading side | 46 / 59 | 78.0% (65.9–86.6%) |
+| Image | 46 (78.0%) | 27 (45.8%) |
+| Set | 82 / 98 (83.7%) | 54 / 98 (55.1%) |
+| Cell | 173 / 196 (88.3%) | 126 / 196 (64.3%) |
 
-One image in three still had at least one error, so a reading alone is not enough to settle a match. The fallback model is the weak spot: Llama 4 Scout read 42.1% of its images correctly against 75.0% for Gemini, so accuracy drops whenever the Gemini quota runs out.
+The image accuracy has a per-match 95% CI of 66.1–88.0% for Gemini and 32.4–61.1% for Llama. Even the stronger model got about one image in five wrong, so a reading alone is not enough to settle a match.
 
 ## Self-Reported Confidence
 
-The models reported a confidence of 0.90 or more on 57 of the 59 images. The AUROC was 0.43 (95% CI 0.26–0.60), no better than chance, and the ECE was 0.306. Images reported at 1.00 were right in only 8 of 19 cases (Fig. 2).
+Gemini reported only three values, 0.90, 0.95, and 0.99, and Llama reported 1.00 on 52 readings and no usable confidence on the other 7. The AUROC was 0.54 for both models (Gemini 95% CI 0.34–0.71), close to chance (Fig. 2).
 
-FIGURE: docs/thesis/nckh/paper/fig/fig2-reliability.png | 3.3 | Fig. 2. Reported confidence against actual correctness on 59 images.
+FIGURE: docs/thesis/nckh/paper/fig/fig2-reliability.png | 3.3 | Fig. 2. Reported confidence against actual correctness on Set A.
 
-Each dot is one confidence value that the models reported, and its height is the share of images at that value that were read correctly; the bars are 95% intervals. A calibrated model would sit on the dashed line. The dots at 0.95 and 1.00 sit well below it: at 1.00 the models were right less than half the time, so high confidence did not mean a safe reading.
+Each dot is one confidence value, and its height is the share of images at that value that were read correctly; the bars are 95% Wilson intervals and the labels give the counts. A calibrated model would sit on the dashed line. Gemini readings at 0.99 were right 19 of 24 times, no more often than those at 0.95, and Llama readings at 1.00 were right less than half the time. A higher number therefore did not mean a safer reading.
 
 ## Tiers Against Confidence Thresholds
 
-Table III answers the research question. Raising the confidence threshold removed right and wrong readings at about the same rate, so precision stayed near two thirds. The tier policy confirmed fewer images but removed mostly wrong ones: 36 images went through automatically, 29 of them right (80.6%, 95% CI 65.0–90.2%), and 14 of the 21 wrong readings were sent back to the user. In total, 52 of the 59 images (88.1%) did not end up on the automatic path with a wrong reading. The cost is that 9 of the 38 correct readings also needed a manual check.
+Table III answers the research question for the production model on Set A. Raising the threshold removed right and wrong readings at the same rate, so precision stayed at 79–81%. The tier policy confirmed 40 images, 6 of them wrong, against 53 and 11 at a threshold of 0.95.
 
-TABLE: TABLE III | IMAGES CONFIRMED AUTOMATICALLY BY EACH POLICY | 34,20,20,26
-| Policy | Automatic | Wrong | Precision |
+TABLE: TABLE III | GEMINI READINGS CONFIRMED AUTOMATICALLY ON SET A | 34,20,20,26
+| Policy | Automatic | Leaked | Precision |
 |---|---|---|---|
-| Confidence ≥ 0.80 | 57 | 19 | 66.7% |
-| Confidence ≥ 0.95 | 55 | 19 | 65.5% |
-| Confidence ≥ 0.99 | 35 | 12 | 65.7% |
-| Tier policy (green) | 36 | 7 | 80.6% |
+| Confidence ≥ 0.80 | 57 | 11 | 80.7% |
+| Confidence ≥ 0.95 | 53 | 11 | 79.2% |
+| Confidence ≥ 0.99 | 24 | 5 | 79.2% |
+| Tier policy (green) | 40 | 6 | 85.0% |
 
-Moving the threshold from 0.95 to 0.99 removed 20 images from the automatic path, but only 7 of them were wrong, so precision did not move. The tiers kept 36 images and let 7 wrong readings through instead of 19. They did better mainly because of a check the model has no say in: whether the column labels match the registered players. Most of the 23 yellow images were stopped there, not by a low confidence.
+The tiers leaked 5 fewer errors than the 0.95 threshold (per-match 95% CI 2–9), and their precision was 85.0% (CI 75.8–93.3%) against 79.2% (CI 68.9–87.8%). Choosing the threshold on the other matches did not help the baseline: it confirmed 48 images with 11 errors. The 19 yellow images were stopped mainly by a check the model has no say in. Fourteen column labels did not match the registered players, two images were flagged as unreadable, two had a cell below 0.9, one was a near-duplicate of a photo from another match, and one showed two boards; one image had two of these reasons. The cost is that 12 of the 46 correct readings also needed a manual check. For Llama, the gap was wider: 27 leaked errors among 52 automatic images at 0.95 against 13 among 32 for the tiers.
 
-## Errors That Got Through
+## Held-Out and Independent Sets
 
-Table IV sorts the 21 wrong readings. Six of the seven that reached green were missing-set errors: the photo also showed an earlier or ongoing set, and the model returned only the finished sets. The scores it returned were legal, so no rule check could catch them. A stricter variant tried afterwards, with more rule checks and no 0–0 sets, let the same 7 wrong readings through.
+Table IV repeats the comparison on all three sets. The tiers leaked fewer errors on every set, and over the 130 images they cut the leaked errors from 18 to 9 (per-match 95% CI of the difference 3–16). For Llama, the same total fell from 44 to 21.
 
-TABLE: TABLE IV | ERROR TYPES AMONG 21 WRONG READINGS | 46,18,36
-| Error type | Images | Reached green |
+TABLE: TABLE IV | LEAKED ERRORS / AUTOMATIC IMAGES, GEMINI | 40,30,30
+| Set | Confidence ≥ 0.95 | Tier policy |
 |---|---|---|
-| Wrong digits | 9 | 1 |
-| Missing set | 6 | 6 |
-| Columns read as rows | 3 | 0 |
-| No answer | 2 | 0 |
-| Extra 0–0 set | 1 | 0 |
+| A. Main | 11 / 53 | 6 / 40 |
+| B. Held-out frames | 3 / 50 | 1 / 39 |
+| C. Independent matches | 4 / 18 | 2 / 9 |
+| Total | 18 / 121 | 9 / 88 |
 
-Missing sets are the dangerous case, because the remaining scores are still legal and every check passes. Columns read as rows never reached green, because the swapped scores break the scoring rules, and an empty answer is yellow by design.
+On Set C both policies reached 77.8% precision; the tiers halved the leaked errors by confirming half as many images. The contribution of the tiers is therefore fewer wrong results on the automatic path, not a higher precision in every case.
 
-# DISCUSSION AND CONCLUSION
+## Errors That Passed and the Objection Window
 
-On real scoreboard photos, the confidence that hosted VLMs report about their own readings did not show which readings were right, in line with earlier reports of overconfidence [6], [8], [9]. A tier policy built from signals outside the model cut the wrong readings on the automatic path from 19 to 7. The errors that remain are mostly missing sets, which pass every rule. In COURTIN a green claim is not final until the other team's window closes, and the team that a wrong reading hurts has every reason to object, so that window is the safeguard for what the tiers miss.
+Seven of the nine errors that reached green were missing sets: the board also showed a set in progress, and the model returned only the finished sets. The other two were a reading with columns taken as rows and a wrong digit. Every returned score was legal, so no rule could catch them. The remaining safeguard is the other team, which has a reason to object when a wrong reading changes the side that won or leads. Five of the nine errors did so. If the losing team always objects, 4 of the 88 green claims (4.5%) stay wrong, and all four are missing in-progress sets that do not change who won. If it objects only half the time, 6.5 stay wrong on average, against 13 for the 0.95 threshold, and with no objection at all the counts are 9 and 18. For Llama, which leaks many winner-changing errors, the window catches most of the baseline's errors too, and after objections the two policies leave 16 and 21 errors.
 
-The test has clear limits. One person picked and graded the 59 images, the model for each image was not chosen at random, teams were stand-ins built from printed names, and the capture-time and duplicate checks were switched off because internet images carry no metadata. Future work will collect photos from live matches on COURTIN with their metadata, add a second grader, and measure how often the objection window catches the errors that reach green. The dispute step, in which a language model drafts rulings from retrieved rules, will also be evaluated.
+The image checks worked as designed. Each of the 59 images of Set A, sent again as a new claim, was flagged as an exact copy (59 of 59); after resizing to 75% the near-duplicate check caught 59 of 59, after JPEG recompression 55, and after a 3% crop only 32. With a capture time inserted into all 130 images, the production code returned the expected tier in each of five timing cases, including red for a photo taken 2 h before the match.
+
+# CONCLUSION
+
+On real scoreboard images, the confidence that hosted VLMs report about their own readings did not show which readings were right, in line with earlier reports of overconfidence [7], [9], [10]. A tier policy built from signals outside the model let fewer wrong readings through on the main set, on unseen frames, and on independent matches, halving them overall, and a threshold chosen on other matches did not close the gap. The errors that remain are mostly missing in-progress sets, which pass every rule but do not change who won. For a platform that moves deposits on a result, the practical lesson is to treat the model's reading as a draft and to let deterministic checks and the opposing team decide.
+
+The study has limits. The images come from the internet, not from COURTIN, so the capture-time check was tested only by inserting times, and the photos of live amateur matches that the platform will receive may be harder to read. Set B shares its matches with Set A, and Set C has only 18 matches. Teams were stand-ins built from printed names, and the objection window was simulated by assuming that a team objects when a reading changes the side that won or led. Future work will collect photos from live matches on COURTIN with their metadata and measure how often teams actually object.
 
 # ACKNOWLEDGMENT
 
@@ -161,14 +165,16 @@ The authors thank the badminton players who answered the survey.
 
 [1] Gemini Team, Google, "Gemini 2.5: Pushing the frontier with advanced reasoning, multimodality, long context, and next generation agentic capabilities," 2025, arXiv:2507.06261.
 [2] Meta AI, "The Llama 4 herd: The beginning of a new era of natively multimodal AI innovation," Apr. 5, 2025. [Online]. Available: https://ai.meta.com/blog/llama-4-multimodal-intelligence/
-[3] Y. Liu et al., "OCRBench: On the hidden mystery of OCR in large multimodal models," Sci. China Inf. Sci., vol. 67, no. 12, Dec. 2024, doi: 10.1007/s11432-024-4235-6.
+[3] Y. Liu et al., "OCRBench: On the hidden mystery of OCR in large multimodal models," Sci. China Inf. Sci., vol. 67, no. 12, Dec. 2024, Art. no. 220102, doi: 10.1007/s11432-024-4235-6.
 [4] L. Fu et al., "OCRBench v2: An improved benchmark for evaluating large multimodal models on visual text localization and reasoning," in Proc. Adv. Neural Inf. Process. Syst. (Datasets and Benchmarks Track), 2025.
-[5] C. Guntuboina, A. Porwal, P. Jain, and H. Shingrakhia, "Deep learning based automated sports video summarization using YOLO," Electron. Lett. Comput. Vis. Image Anal., vol. 20, no. 1, pp. 99–116, 2021, doi: 10.5565/rev/elcvia.1286.
-[6] M. Xiong et al., "Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs," in Proc. Int. Conf. Learn. Represent., 2024.
-[7] J. Geng, F. Cai, Y. Wang, H. Koeppl, P. Nakov, and I. Gurevych, "A survey of confidence estimation and calibration in large language models," in Proc. NAACL-HLT, 2024, pp. 6577–6595, doi: 10.18653/v1/2024.naacl-long.366.
-[8] T. Groot and M. Valdenegro-Toro, "Overconfidence is key: Verbalized uncertainty evaluation in large language and vision-language models," in Proc. 4th Workshop Trustworthy NLP (TrustNLP), 2024, pp. 145–171.
-[9] W. Xuan, Q. Zeng, H. Qi, J. Wang, and N. Yokoya, "Seeing is believing, but how much? A comprehensive analysis of verbalized calibration in vision-language models," in Proc. Conf. Empirical Methods Natural Lang. Process., 2025, pp. 1408–1450, doi: 10.18653/v1/2025.emnlp-main.74.
-[10] C. Guo, G. Pleiss, Y. Sun, and K. Q. Weinberger, "On calibration of modern neural networks," in Proc. 34th Int. Conf. Mach. Learn., 2017, pp. 1321–1330.
+[5] C. Guntuboina, A. Porwal, P. Jain, and H. Shingrakhia, "Video summarization for multiple sports using deep learning," Electron. Lett. Comput. Vis. Image Anal., vol. 20, no. 1, pp. 99–116, 2021, doi: 10.5565/rev/elcvia.1286.
+[6] B. Jayaraman, M. TT, H. S. Palaniraj, M. Adluru, and S. Sounderrajan, "Automated recognition of sports scores using PyTessaract OCR and CNN: SportsVideo task at MediaEval 2023," in Working Notes Proc. MediaEval 2023 Workshop, Amsterdam, The Netherlands, Feb. 2024, CEUR Workshop Proc., vol. 3658.
+[7] M. Xiong et al., "Can LLMs express their uncertainty? An empirical evaluation of confidence elicitation in LLMs," in Proc. Int. Conf. Learn. Represent., 2024.
+[8] J. Geng, F. Cai, Y. Wang, H. Koeppl, P. Nakov, and I. Gurevych, "A survey of confidence estimation and calibration in large language models," in Proc. NAACL-HLT, 2024, pp. 6577–6595, doi: 10.18653/v1/2024.naacl-long.366.
+[9] T. Groot and M. Valdenegro-Toro, "Overconfidence is key: Verbalized uncertainty evaluation in large language and vision-language models," in Proc. 4th Workshop Trustworthy NLP (TrustNLP), 2024, pp. 145–171, doi: 10.18653/v1/2024.trustnlp-1.13.
+[10] W. Xuan, Q. Zeng, H. Qi, J. Wang, and N. Yokoya, "Seeing is believing, but how much? A comprehensive analysis of verbalized calibration in vision-language models," in Proc. Conf. Empirical Methods Natural Lang. Process., 2025, pp. 1408–1450, doi: 10.18653/v1/2025.emnlp-main.74.
 [11] B. Wen et al., "Know your limits: A survey of abstention in large language models," Trans. Assoc. Comput. Linguistics, vol. 13, pp. 529–556, 2025, doi: 10.1162/tacl_a_00754.
-[12] Badminton match scoreboard video frames (public dataset, four match videos), Roboflow Universe, CC BY 4.0, accessed Nov. 2026.
-[13] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," J. Amer. Statist. Assoc., vol. 22, no. 158, pp. 209–212, 1927.
+[12] J. V. Alves et al., "Cost-sensitive learning to defer to multiple experts with workload constraints," Trans. Mach. Learn. Res., 2024. [Online]. Available: https://openreview.net/forum?id=TAvGZm2Rqb
+[13] Roboflow Universe, "Badminton match scoreboard frames from four broadcast match videos," public dataset, CC BY 4.0. Accessed: Nov. 2026.
+[14] Jerry's Workspace, "Badminton scoreboard detection dataset," Roboflow Universe, CC BY 4.0. Accessed: Dec. 2026. [Online]. Available: https://universe.roboflow.com/jerrys-workspace-ydtnd/badminton-scoreboard-detection-g7r8x
+[15] E. B. Wilson, "Probable inference, the law of succession, and statistical inference," J. Amer. Statist. Assoc., vol. 22, no. 158, pp. 209–212, 1927.

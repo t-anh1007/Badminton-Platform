@@ -4,13 +4,13 @@ Số liệu chi tiết: `tong-hop.md` (mục ghi trong ngoặc).
 
 | # | Góp ý của C | Đã làm | Kết quả chính |
 |---|---|---|---|
-| 1 | Ground truth chỉ một người gán | Người gán thứ hai độc lập, phân xử ảnh lệch (mục 1, `adjudication.md`) | Trùng 93,2% theo ảnh, 96,0% theo ô; κ 0,86–0,97; sửa 2 nhãn |
+| 1 | Ground truth chỉ một người gán | Người gán thứ hai là người (Trần Chí Tiến) gán mù 39 ảnh, mỗi trận 1 ảnh; phân xử ảnh lệch (mục 1, `adjudication.md`) | Trùng 37/39 ảnh (94,9%) sau quy ước; κ nhãn đúng/sai 1,00; sửa 2 nhãn |
 | 2 | 27 ảnh từ 4 trận, ảnh không độc lập | CI cluster bootstrap theo trận; kiểm 1 ảnh/trận; thêm tập 18 trận độc lập (mục 5, 8) | Hiệu số lỗi lọt 13 [5; 24] không chứa 0 |
 | 3 | Hai model đọc khác tập ảnh | Chạy lại cả hai model trên cùng ảnh ở 3 tập (mục 2, 8) | McNemar p = 0,0002 (59 ảnh), p = 0,0018 (53 khung) |
 | 4 | Tín hiệu thời gian/ảnh trùng bị tắt | Bật SHA-256 + dHash thật (mục 6); kiểm chức năng EXIF 5 kịch bản (mục 9) | Bắt 59/59 ảnh gửi lại, 59/59 thu nhỏ; EXIF đúng 130/130 mọi kịch bản |
-| 5 | Lỗi thiếu ván lọt tier, cần đánh giá luồng phản đối | Mô phỏng cửa sổ phản đối (mục 7, 10) | Lỗi lọt sau phản đối 4/88 (4,5%), không lỗi nào đổi bên thắng |
+| 5 | Lỗi thiếu ván lọt tier, cần đánh giá luồng phản đối | Mô phỏng cửa sổ phản đối, độ nhạy theo xác suất phản đối p (mục 7, 10) | Gemini: lỗi còn lại tier 4–9 so với conf 8–18 với mọi p; không lỗi nào đổi bên thắng |
 | 6 | Ngưỡng chỉnh trên tập đánh giá | Tier cố định trong code từ 21/10 (commit 73c74ab/e58727e) trước thí nghiệm; tập giữ riêng 53 khung; LOMO cho baseline (mục 4, 8) | Tập giữ riêng: tier 1 lỗi lọt / 39 so với 3 / 50 |
-| 7 | Tập mẫu nhỏ | 59 → 130 ảnh, khoảng 43 trận, thêm trận phong trào và chuyên nghiệp VN (mục 8) | Tier giảm lỗi lọt ở cả 4 tập; tổng 18 → 9 |
+| 7 | Tập mẫu nhỏ | 59 → 130 ảnh, 39 trận khác nhau (tập C cùng 4 trận với tập A/B), thêm trận phong trào và chuyên nghiệp VN (mục 8) | Tier giảm lỗi lọt ở cả 4 tập; tổng 18 → 9 |
 | 8 | Tài liệu tham khảo thiếu | Bổ sung nhận dạng bảng điểm thể thao và learning-to-defer (mục 11) | 10 tài liệu |
 
 
@@ -22,7 +22,14 @@ Mọi CI "cluster" = bootstrap 10 000 lần, lấy mẫu lại theo trận.
 
 ## 1. Người gán thứ hai và mức đồng thuận (góp ý: chỉ một người gán)
 
-- Người gán 1: Tuấn Anh. Người gán 2: Claude đọc bằng mắt, nhãn tách riêng, không hiện trên trang chấm.
+- Người gán 1: Tuấn Anh (cả 59 ảnh). Người gán 2 là người: Trần Chí Tiến, gán mù 39 ảnh (mỗi trận 1 ảnh: 21 ảnh tập 59 + 18 ảnh tập D),
+  trên trang không hiện nhãn cũ hay kết quả AI (`gan-mu-39.html`, kết quả `gan-mu-39-ket-qua.txt`).
+  - Trùng nguyên văn 34/39 ảnh. 3 ảnh lệch do ghi cả cột số ván thắng (trái quy ước; người gán 1 cũng từng mắc ở real02);
+    sau khi áp quy ước trùng 37/39 (94,9%), ván 63/65, ô 128/130. 2 ảnh còn lệch (real12, real19) là lá số bị che, người gán tự đánh dấu "không chắc".
+  - Cohen κ nhãn đúng/sai của lần đọc 01/12 trên 39 ảnh: nguyên văn 0,805 (Gemini), 0,948 (Llama); sau quy ước 1,000 cả hai.
+- Trần Chí Tiến gán mù thêm toàn bộ 53 khung tập giữ riêng (`gan-mu-53-ket-qua.txt`): khớp nhãn hiện có 52/53, ảnh lệch duy nhất
+  (frame1_103) cũng do ghi cột số ván thắng; sau quy ước 53/53, không nhãn nào đổi.
+- Lần đọc độc lập thứ ba bằng VLM (Claude, cả 59 ảnh) dùng để rà soát:
 - Trùng tỉ số cả ảnh 55/59 (93,2%), trùng ván 94/99 (94,9%), trùng ô điểm 190/198 (96,0%).
 - Cohen κ cho nhãn đúng/sai của lần đọc: 0,963 (chuỗi 09/11), 0,856 (Gemini 01/12), 0,966 (Llama 01/12).
 - 4 ảnh lệch được phân xử khi xem lại ảnh gốc; sửa 2 nhãn (real02: cột 0/1 là số ván thắng; frame2_42: ván 1 là 21-16).
@@ -83,6 +90,7 @@ Lý do hạ mức (Gemini): không tự ghép cột theo tên 14, AI không đ�
 | Gửi lại nguyên file | 59/59 (trùng chính xác → red) |
 | Thu nhỏ 75% | 59/59 (gần trùng) |
 | Nén JPEG chất lượng 80 | 55/59 |
+| Cắt mép 3% | 32/59 (dHash yếu với cắt xén) |
 
 ## 7. Lỗi lọt green và cửa sổ phản đối (góp ý: đánh giá luồng phản đối)
 
@@ -148,6 +156,21 @@ bản nháp đúng không bị phản đối. Chuỗi production (Gemini):
 
 Cả 4 lỗi còn lại đều là thiếu ván đang đánh (real04, frame2_105, Aadya_100, p04) và không làm đổi bên thắng/dẫn,
 tức không làm đổi kết quả trận dùng để xếp hạng và phân bổ tiền.
+
+Độ nhạy theo xác suất p mà đội bị thiệt thật sự phản đối, và so với baseline conf ≥ 0,95 cũng có cửa sổ phản đối
+(script `appeal-sim.mjs`, bản Node của `appeal-sim.py`; cộng ba tập B, C, D; lỗi còn lại = lỗi lọt − p × lỗi đổi bên):
+
+| Model | Chính sách | Tự xác nhận | p = 1 | p = 0,8 | p = 0,5 | p = 0 |
+|---|---|---|---|---|---|---|
+| Gemini | tier | 88 | 4 (4,5%) | 5 (5,7%) | 6,5 (7,4%) | 9 (10,2%) |
+| Gemini | conf ≥ 0,95 | 121 | 8 (6,6%) | 10 (8,3%) | 13 (10,7%) | 18 (14,9%) |
+| Llama | tier | 71 | 16 (22,5%) | 17 (23,9%) | 18,5 (26,1%) | 21 (29,6%) |
+| Llama | conf ≥ 0,95 | 118 | 21 (17,8%) | 25,6 (21,7%) | 32,5 (27,5%) | 44 (37,3%) |
+
+- Với mọi p, tier để lại ít lỗi hơn về số lượng ở cả hai model.
+- Lưu ý trung thực: với Llama khi p ≥ 0,8, tỉ lệ lỗi trên số tự xác nhận của tier cao hơn baseline. Lý do: phần lớn lỗi
+  baseline mà tier loại bỏ là lỗi đổi bên thắng, vốn cửa sổ phản đối cũng bắt được; phần còn lại của cả hai là lỗi thiếu ván
+  không đổi bên. Tier và cửa sổ phản đối chồng lấn một phần; tier có giá trị nhất khi đội bị thiệt không phản đối.
 
 ## 11. Tài liệu tham khảo bổ sung (góp ý: tài liệu còn thiếu)
 

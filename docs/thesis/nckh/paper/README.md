@@ -1,27 +1,37 @@
-# Bài báo NCKH (IEEE, short paper) — bản theo góp ý của thầy ngày 12/11/2026
+# Bài báo NCKH (IEEE, short paper) — bản sửa theo phản biện vòng 1 (03/12/2026)
 
-- File Word: `Paper-IEEE-draft.docx` (Letter, 2 cột, 4 trang, đã có đủ 7 đoạn giải thích; đã bỏ chú thích trang 1 theo góp ý).
+- File Word: `Paper-IEEE-draft.docx` (Letter, 2 cột, 5 trang).
 - Nguồn nội dung: `paper-en.md` → dựng lại bằng `node ai-notes/nckh-paper/build-paper.mjs`. Không sửa thẳng file Word.
-- Hình: `fig/fig1-pipeline-vertical.png` (vẽ bằng `ai-notes/nckh-paper/fig1-vertical.mjs`, kiểu giống hình ngang cũ; bản tối giản trước: `fig1-vertical.minimal.mjs`), `fig/fig2-reliability.png`.
-- Bản 7 trang trước (2 thực nghiệm, có RAG): `ai-notes/nckh-paper/paper-en.before-short.md`. Kết quả đo RAG vẫn giữ ở `../ket-qua-do-rag.md` để dùng cho bài sau.
+- Hình: `fig/fig1-pipeline-vertical.png` (vẽ bằng `ai-notes/nckh-paper/fig1-vertical.mjs`), `fig/fig2-reliability.png` (vẽ lại bằng `ai-notes/nckh-paper/make-figs.mjs` từ lần chạy 01/12: hai model đọc cùng 59 ảnh).
+- Số liệu và script: `ai-notes/eval/paper-v2/` (tổng hợp ở `tong-hop-full.md`, phân xử nhãn ở `adjudication.md`).
+- Xem trước PDF: `ai-notes/nckh-paper/paper-preview.pdf` (xuất bằng Word); ảnh từng trang bằng `ai-notes/nckh-paper/pdf-to-png.ps1`.
 
-## Đã làm theo góp ý
+## Đã làm theo phản biện C
 
-| Góp ý | Đã làm |
+| Góp ý | Trong bài |
 |---|---|
-| Short paper, tối đa 5 trang | 4 trang + chỗ cho nhóm viết |
-| 1 RQ | Còn 1 RQ: phân tầng có chọn ảnh an toàn hơn ngưỡng độ tin cậy không (59 ảnh thật). Bỏ thực nghiệm RAG khỏi bài; tiêu đề bỏ cụm "Retrieval-Augmented Reasoning"; RAG chỉ nhắc 1 câu ở hướng phát triển |
-| ≤ 15 tài liệu, mới, đúng | 13 tài liệu, 9 tài liệu từ 2024–2025; đã kiểm trên trang gốc (ACL Anthology, NeurIPS, TACL, arXiv, ELCVIA). Giữ 2 tài liệu nền: Guo 2017 (ECE), Wilson 1927 (khoảng tin cậy) |
-| Hình ít chữ, xếp dọc | Hình 1 vẽ lại dạng dọc 1 cột theo 4 giai đoạn, nhãn MODEL/CODE/HUMAN như hình ngang cũ; bỏ hình ngưỡng và hình RAG |
-| Bảng đơn giản | 4 bảng, mỗi bảng 3–4 cột |
-| Giải thích dưới hình/bảng do HUMAN viết | Đã viết nháp 7 đoạn (13/11/2026) để nhóm duyệt, sửa lại theo lời mình |
-| Mô tả kỹ dữ liệu và thiết kế | Mục IV mới: thu thập dữ liệu, ground truth, cách chạy, tín hiệu bật/tắt, thước đo và baseline |
+| Ground truth một người gán | IV-B: tác giả 2 gán mù 39 ảnh (mỗi trận 1 ảnh) và cả 53 khung Set B; khớp 19/21 ảnh tập A và 53/53 khung sau quy ước; κ đúng/sai = 1,00 |
+| 27 ảnh từ 4 trận, không độc lập | Mọi CI bootstrap theo trận; Set C 18 trận độc lập; Bảng I ghi số trận |
+| Hai model đọc khác tập ảnh | IV-C: chạy lại 01/12, mỗi model đọc cả 130 ảnh; McNemar (V-A) |
+| Tín hiệu production bị tắt | IV-C: bật SHA-256 + dHash; V-E: phép thử gửi lại ảnh, kiểm EXIF 5 kịch bản |
+| Đánh giá luồng phản đối | V-E: mô phỏng phản đối, độ nhạy theo tỉ lệ phản đối |
+| Ngưỡng trên tập giữ riêng | III-D: tier cố định từ 21/10; Set B 53 khung; chọn ngưỡng baseline theo trận khác (V-C) |
+| Tập mẫu nhỏ | 59 → 130 ảnh, 39 trận (Bảng I, Bảng IV) |
+| Tài liệu bảng điểm thể thao, human-in-the-loop tài chính | [6] MediaEval 2023, [12] learning-to-defer trong duyệt gian lận |
 
-## 7 đoạn giải thích (nháp, chờ nhóm duyệt)
+## Còn chờ (tô vàng trong bài)
 
-Dưới Hình 1, dưới Bảng I, tiêu chí chọn 59/112 ảnh (mục IV-A), dưới Bảng II, Hình 2, Bảng III, Bảng IV. Nhóm nên đọc và chỉnh lại theo giọng của mình.
+- Không còn chỗ tô vàng. [13] bộ Roboflow 80 khung (Aadya, frame, frame1, frame2) không tìm lại được link gốc → PO chọn ghi nguồn chung, không link (03/12/2026); nếu Tuấn Anh tìm lại được thì bổ sung. [14] bộ jerrys-workspace-ydtnd cho 2 khung m01, m02 của Set C. Bài 15 tài liệu.
+
+## Rà soát 03/12/2026
+
+- Đối chiếu lại mọi số trong bài với `res-*.json`, `tier-*.json`, `ket-qua-v2-*.txt`, `appeal-sim.mjs`, `exif-test.json`: khớp (CI tổng 3–16 dao động 16/17 theo seed bootstrap).
+- Khảo sát đổi sang bản 19/11 (50 phản hồi, 14/37 = 37,8%) cho khớp khóa luận.
+- Tài liệu: [3] thêm Art. no. 220102, [5] sửa tên bài theo Crossref, [9] thêm DOI.
+- Phương trình dùng `X_{...}` để in chỉ số dưới (bộ dựng đã hỗ trợ).
 
 ## Lưu ý trung thực
 
-- PO chấm trên trang đặt ảnh cạnh kết quả AI đọc (không phải chấm mù); bài đã ghi đúng.
-- Tài liệu [12] (Roboflow) chưa có tên/tác giả/link thật; nên bổ sung khi tìm lại được (giấy phép CC BY 4.0).
+- Nhãn tập A của tác giả 1 không chấm mù (trang chấm có hiện kết quả AI); bài đã ghi rõ.
+- Nhãn của lần đọc bằng máy (Claude) chỉ dùng để rà soát; bài ghi là "machine-assisted cross-check".
+- Lần chạy 09/11 (model chia theo quota) chỉ nhắc một câu ở IV-C.
