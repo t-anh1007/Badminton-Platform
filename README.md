@@ -133,8 +133,8 @@ Bằng chứng: [docs/benchmarks/load.mjs](docs/benchmarks/load.mjs) ·
 
 | Chỉ số | Kết quả | Phạm vi |
 |---|---:|---|
-| Test thực thi pass | **298 test** | Venue Booking 117 · Finance 95 · Matchmaking 77 · Object Storage 9 |
-| Test inventory tĩnh | **486 test case / 108 file**, cộng **11 E2E** | toàn repo (chưa chứng minh pass rate) |
+| Test thực thi pass | **1.080 / 1.080 test** (0 fail) | Web 264 · Account 61 · Venue Booking 176 · Finance 139 · Matchmaking 341 · Community 29 · AI 45 · Object Storage 21 · Eventbus 4 |
+| Kiểm tra tĩnh | **`tsc -b` + oxlint: 0 lỗi** | toàn bộ web, service và package; cộng **11 E2E** Playwright |
 
 #### Automation / productivity
 
