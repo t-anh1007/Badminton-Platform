@@ -9,9 +9,9 @@ import { prisma } from '../src/lib/prisma.js';
 import { purgeResultCases } from './resultTestUtils.js';
 import type { VenueBookingClient, VenueMatchContext } from '../src/clients/venueBooking.js';
 import type { AccountClient } from '../src/clients/account.js';
-import { allocateResultReserve, inferMatchOutcome } from '../src/domain/matchRules.js';
-import { handleBookingCompletedForMatch } from '../src/lib/matchLifecycleEventConsumer.js';
-import { sweepResultDeadlines, sweepResultReminders } from '../src/domain/resultLifecycle.js';
+import { allocateResultReserve, inferMatchOutcome } from '../src/domain/match/matchRules.js';
+import { handleBookingCompletedForMatch } from '../src/events/matchLifecycleEventConsumer.js';
+import { sweepResultDeadlines, sweepResultReminders } from '../src/domain/result/resultLifecycle.js';
 
 const CHECKSUM = Buffer.alloc(32, 7).toString('base64');
 const s3 = new S3Client({

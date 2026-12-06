@@ -3,9 +3,9 @@ import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { acceptRuling, submitAppeal } from '../src/domain/resultDisputeV2.js';
-import { decideAdminResult, previewAdminDecision } from '../src/domain/resultLifecycle.js';
-import { sweepResultDeadlinesV2 } from '../src/domain/resultSweepV2.js';
+import { acceptRuling, submitAppeal } from '../src/domain/result/resultDisputeV2.js';
+import { decideAdminResult, previewAdminDecision } from '../src/domain/result/resultLifecycle.js';
+import { sweepResultDeadlinesV2 } from '../src/domain/result/resultSweepV2.js';
 import { HOUR, MemoryStorage, accountClient, cleanupV2, fakeAi, matchIds, randomChecksum, token, v2Fixture, venueBookingClient } from './resultV2TestUtils.js';
 
 afterAll(async () => {

@@ -62,11 +62,8 @@ describe('ACC-08 — Quản lý quyền truy cập tài khoản (khóa / khôi p
     expect(user.status).toBe('active');
   });
 
-  it.skip('AC-ACC-08-3: khóa NCC có 3 booking confirmed -> booking giữ nguyên, cơ sở biến mất khỏi tìm kiếm [BLOCKED: chờ G2 — venue-booking-service tiêu thụ AccountLocked]', () => {
-    // Producer side đã kiểm ở test AccountLocked event dưới đây.
-  });
-
-  it.skip('AC-ACC-08-4: NCC đang bị khóa, người chơi gọi thẳng API tạo booking mới -> từ chối [BLOCKED: chờ G2 — venue-booking-service]', () => {});
+  // AC-ACC-08-3 và AC-ACC-08-4 (phía tiêu thụ AccountLocked) được kiểm ở
+  // services/venue-booking-service/test/accountLockedConsumer.test.ts; phía phát sự kiện kiểm ở test bên dưới.
 
   it('AC-ACC-08-5: Admin khôi phục tài khoản đang locked -> status=active, tạo bản ghi audit thứ hai', async () => {
     const admin = await createVerifiedUser(['admin']);

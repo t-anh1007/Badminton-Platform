@@ -1,0 +1,65 @@
+# AD-016a — UC16a Khai kết quả trận bằng ảnh và tự chốt
+# Nguồn: docs/thesis/use-cases/thesis-short/UC16a-khai-ket-qua-bang-anh.md
+lanes Người khai kết quả | Thành viên đội kia | Hệ thống
+start Người khai kết quả
+if Hệ thống: Có người khai trong 12 giờ | Hết 12 giờ không ai khai
+else
+  act Hệ thống: Ghi tạm "Không có kết quả", cho thêm 12 giờ để báo sự cố
+  if Hệ thống: Không ai báo sự cố | Có người báo sự cố
+  else
+    end Hệ thống: Chuyển sang giải quyết tranh chấp (UC16b)
+  endif
+  end Hệ thống: Chốt "Không có kết quả"
+endif
+act Người khai kết quả: Mở kèo, vào phần "Kết quả trận"
+act Người khai kết quả: Chọn 1–5 ảnh bảng tỉ số
+act Hệ thống: Lưu ảnh gốc, ghi lại giờ chụp
+act Hệ thống: Nhờ AI đọc tỉ số từng set trên ảnh
+if Hệ thống: AI đọc được ảnh | AI không đọc được ảnh
+else
+  act Hệ thống: Báo chưa đọc được ảnh, mở bảng nhập tay theo số set của thể thức
+  act Người khai kết quả: Nhập tỉ số theo ảnh (bản khai tối đa ở mức Vàng)
+  goto B8
+endif
+act Hệ thống: Kiểm tra tỉ số theo luật cầu lông và thể thức của kèo
+if Hệ thống: Tỉ số hợp lệ | Tỉ số sai luật
+else
+  act Hệ thống: Báo "Tỉ số chưa hợp lệ theo luật: set thắng cần 21 điểm, từ 20–20 phải hơn 2 điểm (tối đa 30)."
+  goto B7
+endif
+act Hệ thống: Xếp mức tin cậy Xanh, Vàng hoặc Đỏ
+if Hệ thống: Mức Xanh hoặc Vàng | Mức Đỏ
+else
+  act Hệ thống: Báo kết quả có ảnh lạ không tự chốt, mở 12 giờ phản hồi
+  end Hệ thống: Hết 12 giờ hoặc đội kia đồng ý thì chuyển quản trị viên (UC16b)
+endif
+anchor B7
+act Hệ thống: Hiển thị bản nháp tỉ số kèm ảnh và mức dự kiến
+anchor B8
+act Người khai kết quả: Kiểm tra bản nháp
+if Người khai kết quả: Giữ nguyên số AI đọc | Sửa số AI đọc
+else
+  act Hệ thống: Xếp mức Vàng, hiển thị số AI đọc cạnh số đã sửa
+endif
+act Người khai kết quả: Bấm "Gửi kết quả"
+act Hệ thống: Ghi bản khai, xác định đội thắng
+if Hệ thống: Có đội thắng | Hai đội hòa hợp lệ
+else
+  act Hệ thống: Ghi "Không có kết quả" (chi phí chia đều, không tính điểm xếp hạng)
+endif
+act Hệ thống: Mở thời gian phản hồi cho đội kia theo mức tin cậy (Xanh 2 giờ, Vàng 6 giờ)
+act Hệ thống: Thông báo cho cả kèo
+act Thành viên đội kia: Xem kết quả, ảnh và tỉ số AI đọc
+if Thành viên đội kia: Bấm "Đồng ý kết quả" hoặc hết thời gian phản hồi | Bấm "Phản đối" hoặc "Báo sự cố"
+else
+  end Hệ thống: Chuyển sang giải quyết tranh chấp (UC16b)
+endif
+if Hệ thống: Không cần chờ thêm | Kèo đôi, người đồng ý được chủ kèo trả phí giúp
+else
+  act Hệ thống: Chờ chủ kèo cùng đồng ý hoặc hết thời gian phản hồi
+endif
+act Hệ thống: Chốt kết quả
+act Hệ thống: Chia khoản giữ chờ kết quả cho đội thắng (hòa thì chia đều)
+act Hệ thống: Cập nhật rating và điểm xếp hạng
+act Hệ thống: Thông báo kết quả cuối cho cả kèo
+stop Hệ thống: Kết quả đã chốt

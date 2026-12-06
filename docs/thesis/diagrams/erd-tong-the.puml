@@ -1,0 +1,409 @@
+@startuml erd-tong-the
+' ERD tổng thể — các thực thể nghiệp vụ cốt lõi của 5 schema PostgreSQL (schema-per-service).
+' Nguồn: services/*/prisma/schema.prisma. Chỉ ghi khóa và thuộc tính chính.
+' Nét liền: khóa ngoại thật trong cùng schema. Nét đứt: tham chiếu logic giữa các service (không có FK).
+' Lược bỏ: Outbox, ProcessedEvent, QuarantinedEvent, bảng audit, AiCallLog, KnowledgeChunk, ảnh phụ,
+' lịch sử chuyển trạng thái, bảng thống kê / rating chi tiết.
+hide circle
+hide empty members
+skinparam linetype ortho
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam packageStyle rectangle
+
+package "account" {
+  entity User {
+    * id : uuid <<PK>>
+    --
+    email : string <<U>>
+    phone : string
+    roles : UserRole[]
+    status : UserStatus
+    verified : boolean
+  }
+  entity PlayerProfile {
+    * userId : uuid <<PK, FK>>
+    --
+    displayName : string
+    avatarUrl : string
+  }
+  entity Notification {
+    * id : uuid <<PK>>
+    --
+    userId : uuid <<FK>>
+    category, kind : string
+    readAt : datetime
+  }
+}
+
+package "venue_booking" {
+  entity Provider {
+    * id : uuid <<PK>>
+    --
+    userId : uuid <<ref User>>
+    orgName : string
+    status : ProviderStatus
+    decisionReason : string
+  }
+  entity Venue {
+    * id : uuid <<PK>>
+    --
+    providerId : uuid <<FK>>
+    name, address : string
+    lat, lng : float
+    provinceCode : string
+  }
+  entity Court {
+    * id : uuid <<PK>>
+    --
+    venueId : uuid <<FK>>
+    name : string
+    active : boolean
+    images : json
+  }
+  entity OperatingHour {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK>>
+    weekday, openMinute, closeMinute : int
+  }
+  entity PricingRule {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK>>
+    weekday, startMinute, endMinute : int
+    price : bigint
+    effectiveFrom : datetime
+  }
+  entity BookingRule {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK, U>>
+    stepMinutes, min/maxDuration : int
+  }
+  entity Closure {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK>>
+    date : date
+    startMinute, endMinute : int
+  }
+  entity Hold {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK>>
+    userId : uuid <<ref User>>
+    startAt, endAt, expiresAt : datetime
+    purpose : checkout | match
+  }
+  entity Booking {
+    * id : uuid <<PK>>
+    --
+    courtId : uuid <<FK>>
+    holdId : uuid <<U>>
+    userId : uuid <<ref User>>
+    source : marketplace | internal
+    status : held | confirmed | completed | cancelled
+    priceSnapshot : bigint
+    policySnapshot : json
+    startAt, endAt : datetime
+  }
+  entity OperationalShutdown {
+    * id : uuid <<PK>>
+    --
+    scopeType : venue | court
+    scopeId : uuid <<ref Venue/Court>>
+    mode : winding_down | scheduled_close | emergency
+    operationalStatus : string
+  }
+}
+
+package "finance" {
+  entity Wallet {
+    * id : uuid <<PK>>
+    --
+    userId : uuid <<ref User>>
+    walletType : personal | business | platform
+    available, pending, reserved : bigint
+  }
+  entity LedgerEntry {
+    * id : uuid <<PK>>
+    --
+    walletId : uuid <<FK>>
+    amount : bigint
+    type : LedgerEntryType
+    refType, refId : string
+    before, after : bigint
+  }
+  entity PaymentIntent {
+    * id : uuid <<PK>>
+    --
+    userId : uuid <<ref User>>
+    method : balance | sepay
+    refType : booking | topup | matchFee
+    refId : uuid
+    matchCode : string <<U>>
+    status : PaymentIntentStatus
+  }
+  entity SepayEvent {
+    * id : uuid <<PK>>
+    --
+    direction : in | out
+    amount : bigint
+    externalRef : string <<U>>
+    status : SepayStatus
+  }
+  entity WithdrawalRequest {
+    * id : uuid <<PK>>
+    --
+    sellerUserId : uuid <<ref User>>
+    walletType : WalletType
+    amount, fee, paidAmount : bigint
+    transferCode : string <<U>>
+    status : WithdrawalStatus
+  }
+  entity BookingRevenue {
+    * bookingId : uuid <<PK, ref Booking>>
+    --
+    businessWalletId : uuid <<FK>>
+    gross, net, commission : bigint
+    releaseAt, releasedAt : datetime
+  }
+  entity Dispute {
+    * id : uuid <<PK>>
+    --
+    bookingId : uuid <<U, ref Booking>>
+    raiserUserId : uuid <<ref User>>
+    status : DisputeStatus
+    resolution : string
+    resolutionAmount : bigint
+  }
+  entity MatchFunding {
+    * matchId : uuid <<PK, ref Match>>
+    --
+    bookingId : uuid <<U>>
+    feePerSlot, resultReserve : bigint
+    cutoffAt : datetime
+    status : MatchFundingStatus
+  }
+  entity MatchContribution {
+    * id : uuid <<PK>>
+    --
+    matchId : uuid <<FK>>
+    joinId : uuid <<U, ref Join>>
+    userId : uuid <<ref User>>
+    amount : bigint
+    status : MatchContributionStatus
+  }
+  entity RewardPayout {
+    * id : uuid <<PK>>
+    --
+    awardId : uuid <<U, ref RewardAward>>
+    userId : uuid <<ref User>>
+    amount : bigint
+    status : RewardPayoutStatus
+  }
+}
+
+package "matchmaking" {
+  entity Match {
+    * id : uuid <<PK>>
+    --
+    organizerUserId : uuid <<ref User>>
+    bookingId : uuid <<U, ref Booking>>
+    mode : friendly | ranked
+    discipline : singles | doubles
+    ratio, format : string
+    feePerSlot : bigint
+    status : MatchStatus
+    cutoffAt : datetime
+  }
+  entity Join {
+    * id : uuid <<PK>>
+    --
+    matchId : uuid <<FK>>
+    participantUserId : uuid <<ref User>>
+    teamSide : A | B
+    status : JoinStatus
+  }
+  entity PartnerInvite {
+    * id : uuid <<PK>>
+    --
+    matchId : uuid <<FK>>
+    inviteeUserId : uuid <<ref User>>
+    payMode : self | organizer
+    status : PartnerInviteStatus
+  }
+  entity MatchResultCase {
+    * id : uuid <<PK>>
+    --
+    matchId : uuid <<FK, U>>
+    status : ResultCaseStatus
+    outcome : MatchOutcome
+    rulesVersion : legacy | ra_v1
+  }
+  entity ResultClaim {
+    * id : uuid <<PK>>
+    --
+    caseId : uuid <<FK>>
+    claimantUserId : uuid <<ref User>>
+    setWinsA, setWinsB : int
+    level : green | yellow | red
+  }
+  entity ResultEvidence {
+    * id : uuid <<PK>>
+    --
+    caseId : uuid <<FK>>
+    claimId : uuid <<FK>>
+    objectKey : string <<U>>
+    capturedAt : datetime
+    level : ResultLevel
+  }
+  entity AiRuling {
+    * id : uuid <<PK>>
+    --
+    caseId : uuid <<FK>>
+    outcome : MatchOutcome
+    citations : json
+    confidence : float
+  }
+  entity ResultAppeal {
+    * id : uuid <<PK>>
+    --
+    caseId : uuid <<FK>>
+    rulingId : uuid
+    userId : uuid <<ref User>>
+    reason : string
+  }
+  entity AdminResultDecision {
+    * id : uuid <<PK>>
+    --
+    caseId : uuid <<FK, U>>
+    adminUserId : uuid <<ref User>>
+    outcome : MatchOutcome
+    reason : string
+  }
+  entity Passport {
+    * userId : uuid <<PK, ref User>>
+    * discipline : singles | doubles <<PK>>
+    --
+    declaredTier : SkillTier
+    ratingMu, ratingRd : float
+  }
+  entity Evaluation {
+    * id : uuid <<PK>>
+    --
+    matchId : uuid <<FK>>
+    raterUserId, rateeUserId : uuid
+    perceivedTier : SkillTier
+  }
+  entity Season {
+    * id : uuid <<PK>>
+    --
+    name : string
+    startAt, endAt : datetime
+  }
+  entity RewardProgram {
+    * id : uuid <<PK>>
+    --
+    seasonId : uuid
+    criterion : RewardCriterion
+    status : RewardProgramStatus
+  }
+  entity RewardAward {
+    * id : uuid <<PK>>
+    --
+    programId : uuid <<FK>>
+    userId : uuid <<ref User>>
+    rank : int
+    amount : bigint
+  }
+}
+
+package "community" {
+  entity Post {
+    * id : uuid <<PK>>
+    --
+    authorUserId : uuid <<ref User>>
+    body : text
+    status : ContentStatus
+  }
+  entity Comment {
+    * id : uuid <<PK>>
+    --
+    postId : uuid <<FK>>
+    authorUserId : uuid <<ref User>>
+    status : ContentStatus
+  }
+  entity Report {
+    * id : uuid <<PK>>
+    --
+    reporterUserId : uuid <<ref User>>
+    targetType : post | comment
+    targetId : uuid
+    status : ReportStatus
+  }
+  entity Ticket {
+    * id : uuid <<PK>>
+    --
+    requesterUserId : uuid <<ref User>>
+    type : TicketType
+    status : TicketStatus
+  }
+  entity TicketMessage {
+    * id : uuid <<PK>>
+    --
+    ticketId : uuid <<FK>>
+    senderRole : player | admin
+    body : text
+  }
+}
+
+' --- Quan hệ trong cùng schema (khóa ngoại thật) ---
+User ||--o| PlayerProfile
+User ||--o{ Notification
+Provider ||--o{ Venue
+Venue ||--o{ Court
+Court ||--o{ OperatingHour
+Court ||--o{ PricingRule
+Court ||--o| BookingRule
+Court ||--o{ Closure
+Court ||--o{ Hold
+Court ||--o{ Booking
+Wallet ||--o{ LedgerEntry
+Wallet ||--o{ BookingRevenue
+MatchFunding ||--o{ MatchContribution
+Match ||--o{ Join
+Match ||--o{ PartnerInvite
+Match ||--o| MatchResultCase
+Match ||--o{ Evaluation
+MatchResultCase ||--o{ ResultClaim
+MatchResultCase ||--o{ ResultEvidence
+ResultClaim |o--o{ ResultEvidence
+MatchResultCase ||--o{ AiRuling
+MatchResultCase ||--o{ ResultAppeal
+MatchResultCase ||--o| AdminResultDecision
+RewardProgram ||--o{ RewardAward
+Post ||--o{ Comment
+Ticket ||--o{ TicketMessage
+
+' --- Tham chiếu logic giữa các service (không có FK) ---
+User ||..o| Provider : userId
+User ||..o{ Wallet : userId
+User ||..o{ Booking : userId
+User ||..o{ Passport : userId
+Hold |o..o| Booking : holdId
+Booking ||..o| BookingRevenue : bookingId
+Booking ||..o| Dispute : bookingId
+Booking ||..o| Match : bookingId
+Match ||..|| MatchFunding : matchId
+Join |o..o| MatchContribution : joinId
+Season ||..o{ RewardProgram : seasonId
+RewardAward ||..o| RewardPayout : awardId
+SepayEvent |o..o| WithdrawalRequest : sePayEventId
+Booking ||..o{ PaymentIntent : refId (refType = booking)
+Venue ||..o{ OperationalShutdown : scopeId (venue / court)
+Post ||..o{ Report : targetId (post / comment)
+
+note "Các cột *UserId không nối nét để sơ đồ gọn:\nđều là tham chiếu logic tới account.User" as N1
+@enduml

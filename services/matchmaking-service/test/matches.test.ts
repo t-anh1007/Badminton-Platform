@@ -6,8 +6,8 @@ import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
 import type { VenueBookingClient, VenueMatchContext } from '../src/clients/venueBooking.js';
 import type { AccountClient } from '../src/clients/account.js';
-import { releaseExpiredApprovedJoins, startJoinExpiryScheduler } from '../src/domain/joins.js';
-import { handleShutdownBookingCancellation } from '../src/lib/matchLifecycleEventConsumer.js';
+import { releaseExpiredApprovedJoins, startJoinExpiryScheduler } from '../src/domain/match/joins.js';
+import { handleShutdownBookingCancellation } from '../src/events/matchLifecycleEventConsumer.js';
 
 class FakeVenueBookingClient implements VenueBookingClient {
   readonly contexts = new Map<string, VenueMatchContext>();

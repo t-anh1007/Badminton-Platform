@@ -1,6 +1,6 @@
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
-import { vietnamDateIdentifier, vietnamMinuteOfDay, vietnamMinuteToInstant, vietnamWeekday } from '../lib/vietnamTime.js';
+import { describeBookingSlots, vietnamDateIdentifier, vietnamMinuteOfDay, vietnamMinuteToInstant, vietnamWeekday } from '../lib/vietnamTime.js';
 import { lockCourtSchedule } from '../lib/courtScheduleLock.js';
 import { findClosureOverlapping } from './slotAvailability.js';
 
@@ -47,7 +47,7 @@ async function assertNoConflictForNarrowedWindow(
   if (conflictingBookings.length > 0) {
     throw new AppError(
       'BLOCKED_BY_FUTURE_BOOKINGS',
-      `Giờ hoạt động mới không phủ ${conflictingBookings.length} lượt đặt sân đã xác nhận. Hủy qua BOK-10 trước.`,
+      `Giờ hoạt động mới không phủ ${conflictingBookings.length} lượt đặt sân đã xác nhận (${describeBookingSlots(conflictingBookings)}). Hủy hoặc đổi sân các lượt này trước.`,
       409,
       { bookings: conflictingBookings },
     );
@@ -156,7 +156,7 @@ export async function addClosure(
     if (bookings.length > 0) {
       throw new AppError(
         'BLOCKED_BY_FUTURE_BOOKINGS',
-        `Khoảng khóa trùng ${bookings.length} lượt đặt sân đã xác nhận. Hủy các lượt này trước.`,
+        `Khoảng khóa trùng ${bookings.length} lượt đặt sân đã xác nhận (${describeBookingSlots(bookings)}). Hủy hoặc đổi sân các lượt này trước.`,
         409,
         { bookings },
       );

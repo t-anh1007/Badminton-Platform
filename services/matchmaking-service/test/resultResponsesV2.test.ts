@@ -1,9 +1,9 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { resetCircuitBreaker, type OcrReading } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { confirmV2, objectV2, reportIncidentV2, submitClaimV2 } from '../src/domain/resultClaimsV2.js';
-import { openEvidenceWindow } from '../src/domain/resultDisputeV2.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { confirmV2, objectV2, reportIncidentV2, submitClaimV2 } from '../src/domain/result/resultClaimsV2.js';
+import { openEvidenceWindow } from '../src/domain/result/resultDisputeV2.js';
 import { HOUR, MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, v2Fixture } from './resultV2TestUtils.js';
 
 afterAll(cleanupV2);

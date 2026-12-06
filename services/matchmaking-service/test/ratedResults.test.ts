@@ -1,8 +1,8 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma.js';
-import { finalizeUndisputedResult } from '../src/domain/resultLifecycle.js';
-import { handleRatingPeriodReady, type RatingPeriodReadyPayload } from '../src/lib/ratingEventConsumer.js';
+import { finalizeUndisputedResult } from '../src/domain/result/resultLifecycle.js';
+import { handleRatingPeriodReady, type RatingPeriodReadyPayload } from '../src/events/ratingEventConsumer.js';
 import { purgeResultCases } from './resultTestUtils.js';
 
 const DAY = 24 * 60 * 60_000;

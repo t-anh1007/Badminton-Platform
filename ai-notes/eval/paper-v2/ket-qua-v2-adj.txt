@@ -1,0 +1,84 @@
+=== A. HAI MODEL DOC CUNG 59 ANH (01/12/2026, temperature 0, khong fallback) ===
+
+[gemini] n=59; tra loi 59/59
+  dung ca anh : 46/59 = 78.0% [Wilson 65.9; 86.6] | cluster CI 78.0 [cluster 66.1; 88.0]
+  dung van    : 82/99 = 82.8% [Wilson 74.2; 89.0]
+  dung o diem : 173/198 = 87.4% [Wilson 82.0; 91.3]
+  AUROC conf  : 0.54 [cluster 0.34; 0.71]
+  muc: {'green': 40, 'yellow': 19}  ly do: {'LOW_CELL_CONFIDENCE': 2, 'NEAR_DUPLICATE': 1, 'USER_COLUMN_MAPPING': 14, 'MULTIPLE_BOARDS': 1, 'AI_UNAVAILABLE': 2}
+  chinh sach        | tu chot | sai lot | precision (Wilson)            | precision cluster CI
+  conf>=0.80        |      57 |      11 | 46/57 = 80.7% [Wilson 68.7; 88.9] | 80.7 [cluster 70.0; 88.7]
+  conf>=0.95        |      53 |      11 | 42/53 = 79.2% [Wilson 66.5; 88.0] | 79.2 [cluster 68.9; 87.8]
+  conf>=0.99        |      24 |       5 | 19/24 = 79.2% [Wilson 59.5; 90.8] | 79.2 [cluster 63.2; 92.9]
+  conf>=1.00        |       0 |       0 | 0/0 = nan% [Wilson nan; nan]  | nan [cluster nan; nan]
+  tier (green)      |      40 |       6 | 34/40 = 85.0% [Wilson 70.9; 92.9] | 85.0 [cluster 75.8; 93.3]
+  [do nhay 1 anh/tran, 10000 lan rut]  dung ca anh: 75.5 [cluster 61.9; 85.7]
+    conf>=0.95: sai lot TB 4.79 | precision 75.9 [cluster 63.2; 85.7]
+    tier (green): sai lot TB 1.81 | precision 85.3 [cluster 66.7; 100.0]
+  sai lot vao green: [('real04.png', [[18, 20]], [[18, 21], [18, 20]]), ('real06.png', [[21, 10], [19, 12]], [[21, 19], [10, 12]]), ('real08.png', [[19, 21]], [[19, 21], [13, 12]]), ('frame_67.jpg', [[22, 20], [15, 21], [12, 21]], [[22, 20], [15, 21], [12, 1]]), ('frame2_105.jpg', [[21, 16]], [[21, 16], [3, 0]]), ('Aadya_100.jpg', [[14, 21]], [[14, 21], [0, 3]])]
+  phep thu cai lai anh: {'resave-same-bytes': {'exact': 59, 'near': 0, 'missed': 0}, 'jpeg-q80': {'exact': 0, 'near': 55, 'missed': 4}, 'resize-75%': {'exact': 0, 'near': 59, 'missed': 0}, 'crop-3%': {'exact': 0, 'near': 32, 'missed': 27}}
+
+[llama] n=59; tra loi 59/59
+  dung ca anh : 27/59 = 45.8% [Wilson 33.7; 58.3] | cluster CI 45.8 [cluster 32.4; 61.1]
+  dung van    : 54/99 = 54.5% [Wilson 44.8; 64.0]
+  dung o diem : 126/198 = 63.6% [Wilson 56.7; 70.0]
+  AUROC conf  : 0.54 [cluster 0.49; 0.61]
+  muc: {'green': 32, 'yellow': 27}  ly do: {'USER_COLUMN_MAPPING': 18, 'LOW_CELL_CONFIDENCE': 14, 'NEAR_DUPLICATE': 1}
+  chinh sach        | tu chot | sai lot | precision (Wilson)            | precision cluster CI
+  conf>=0.80        |      52 |      27 | 25/52 = 48.1% [Wilson 35.1; 61.3] | 48.1 [cluster 33.9; 64.6]
+  conf>=0.95        |      52 |      27 | 25/52 = 48.1% [Wilson 35.1; 61.3] | 48.1 [cluster 34.2; 64.6]
+  conf>=0.99        |      52 |      27 | 25/52 = 48.1% [Wilson 35.1; 61.3] | 48.1 [cluster 34.3; 64.4]
+  conf>=1.00        |      52 |      27 | 25/52 = 48.1% [Wilson 35.1; 61.3] | 48.1 [cluster 33.9; 64.1]
+  tier (green)      |      32 |      13 | 19/32 = 59.4% [Wilson 42.3; 74.5] | 59.4 [cluster 40.7; 80.0]
+  [do nhay 1 anh/tran, 10000 lan rut]  dung ca anh: 49.9 [cluster 33.3; 66.7]
+    conf>=0.95: sai lot TB 8.38 | precision 54.1 [cluster 36.8; 72.2]
+    tier (green): sai lot TB 3.40 | precision 65.6 [cluster 40.0; 90.0]
+  sai lot vao green: [('real04.png', [[18, 21]], [[18, 21], [18, 20]]), ('real06.png', [[21, 19]], [[21, 19], [10, 12]]), ('real21.png', [[15, 21]], [[15, 21], [12, 20]]), ('real23.png', [[9, 9]], [[21, 18], [9, 9]]), ('real32.png', [[0, 7]], [[7, 10]]), ('Aadya_16.jpg', [[21, 6], [14, 6]], [[14, 21], [6, 6]]), ('Aadya_22.jpg', [[14, 21]], [[14, 21], [3, 4]]), ('Aadya_38.jpg', [[14, 21]], [[14, 21], [0, 0]]), ('Aadya_55.jpg', [[14, 21]], [[14, 21], [3, 3]]), ('frame2_190.jpg', [[21, 16]], [[21, 16], [10, 4]]), ('frame2_42.jpg', [[21, 15], [16, 6]], [[21, 16], [15, 6]]), ('frame_116.jpg', [[22, 20], [15, 21]], [[22, 20], [15, 21], [4, 0]]), ('Aadya_100.jpg', [[14, 21]], [[14, 21], [0, 3]])]
+  phep thu cai lai anh: {'resave-same-bytes': {'exact': 59, 'near': 0, 'missed': 0}, 'jpeg-q80': {'exact': 0, 'near': 55, 'missed': 4}, 'resize-75%': {'exact': 0, 'near': 59, 'missed': 0}, 'crop-3%': {'exact': 0, 'near': 32, 'missed': 27}}
+
+  McNemar: Gemini dung/Llama sai = 22, Gemini sai/Llama dung = 3, ca hai dung = 24, ca hai sai = 10
+  McNemar exact p = 0.0002
+  chenh lech do chinh xac (Gemini - Llama), diem %: 32.2 [cluster 11.7; 50.6]
+
+=== B. CHUOI PRODUCTION (Gemini, roi Llama neu Gemini khong tra loi) ===
+
+[chain] n=59; tra loi 59/59
+  dung ca anh : 46/59 = 78.0% [Wilson 65.9; 86.6] | cluster CI 78.0 [cluster 65.6; 88.1]
+  dung van    : 82/99 = 82.8% [Wilson 74.2; 89.0]
+  dung o diem : 173/198 = 87.4% [Wilson 82.0; 91.3]
+  AUROC conf  : 0.54 [cluster 0.35; 0.71]
+  muc: {'green': 40, 'yellow': 19}  ly do: {'LOW_CELL_CONFIDENCE': 2, 'NEAR_DUPLICATE': 1, 'USER_COLUMN_MAPPING': 14, 'MULTIPLE_BOARDS': 1, 'AI_UNAVAILABLE': 2}
+  chinh sach        | tu chot | sai lot | precision (Wilson)            | precision cluster CI
+  conf>=0.80        |      57 |      11 | 46/57 = 80.7% [Wilson 68.7; 88.9] | 80.7 [cluster 69.8; 88.9]
+  conf>=0.95        |      53 |      11 | 42/53 = 79.2% [Wilson 66.5; 88.0] | 79.2 [cluster 68.4; 88.1]
+  conf>=0.99        |      24 |       5 | 19/24 = 79.2% [Wilson 59.5; 90.8] | 79.2 [cluster 63.2; 92.3]
+  conf>=1.00        |       0 |       0 | 0/0 = nan% [Wilson nan; nan]  | nan [cluster nan; nan]
+  tier (green)      |      40 |       6 | 34/40 = 85.0% [Wilson 70.9; 92.9] | 85.0 [cluster 75.9; 93.0]
+  [do nhay 1 anh/tran, 10000 lan rut]  dung ca anh: 75.5 [cluster 61.9; 85.7]
+    conf>=0.95: sai lot TB 4.78 | precision 75.8 [cluster 63.2; 85.7]
+    tier (green): sai lot TB 1.80 | precision 85.2 [cluster 66.7; 100.0]
+  sai lot vao green: [('real04.png', [[18, 20]], [[18, 21], [18, 20]]), ('real06.png', [[21, 10], [19, 12]], [[21, 19], [10, 12]]), ('real08.png', [[19, 21]], [[19, 21], [13, 12]]), ('frame_67.jpg', [[22, 20], [15, 21], [12, 21]], [[22, 20], [15, 21], [12, 1]]), ('frame2_105.jpg', [[21, 16]], [[21, 16], [3, 0]]), ('Aadya_100.jpg', [[14, 21]], [[14, 21], [0, 3]])]
+
+=== C. LEAVE-ONE-MATCH-OUT cho baseline nguong conf (tier co dinh tu 21/10, khong hoc tham so) ===
+  gemini: baseline LOMO tu chot 48, sai lot 11 (precision 77.1%) | tier tu chot 40, sai lot 6 (precision 85.0%)
+  llama: baseline LOMO tu chot 52, sai lot 27 (precision 48.1%) | tier tu chot 32, sai lot 13 (precision 59.4%)
+  chain: baseline LOMO tu chot 48, sai lot 11 (precision 77.1%) | tier tu chot 40, sai lot 6 (precision 85.0%)
+
+=== D. SO LIEU BAN NOP (09/11, doc cua chuoi ngay 09/11) TINH LAI THEO GROUND TRUTH ai-notes/eval/paper-v2/graded-59-adjudicated.txt VA CI THEO TRAN ===
+  dung ca anh (dem): 37/59 = 62.7% [Wilson 50.0; 73.9] | khac ban nop o: ['real02.png']
+  dung ca anh: 62.7 [cluster 46.6; 77.8]
+  AUROC: 0.45 [cluster 0.33; 0.61]
+  conf>=0.95: precision 63.6 [cluster 48.9; 78.0] | sai lot 20
+  tier green: precision 80.6 [cluster 67.6; 91.1] | sai lot 7
+  so sai lot (conf>=0.95) - (tier): 13 [cluster 5; 24]
+  1 anh/tran: dung ca anh 64.4 [cluster 52.4; 81.0]
+    conf>=0.95: precision 65.1 [cluster 50.0; 80.0] | sai lot TB 7.15
+    tier green: precision 80.7 [cluster 60.0; 100.0] | sai lot TB 2.01
+
+=== E. DONG THUAN HAI NGUOI GAN (1: Tuan Anh, 2: Claude doc bang mat) ===
+  trung ti so ca anh: 55/59 = 93.2% [Wilson 83.8; 97.3]
+  trung van: 94/99 = 94.9% [Wilson 88.7; 97.8]
+  trung o diem: 190/198 = 96.0% [Wilson 92.2; 97.9]
+  nhan dung/sai cua chain 09/11: dong thuan 98.3%, Cohen kappa = 0.963
+  nhan dung/sai cua gemini 01/12: dong thuan 94.9%, Cohen kappa = 0.856
+  nhan dung/sai cua llama 01/12: dong thuan 98.3%, Cohen kappa = 0.966

@@ -1,7 +1,7 @@
 import { connectRabbitMQ, startOutboxRelay } from '@khoaluantn/eventbus';
 import { prisma } from './prisma.js';
 import { fetchUnpublishedOutbox, markOutboxPublished } from './outbox.js';
-import { startAccountLockedConsumption } from './accountLockedConsumer.js';
+import { startAccountLockedConsumption } from '../events/accountLockedConsumer.js';
 
 /** Starts community's Outbox relay. AccountLocked consumption is added in P2-M8. */
 export async function bootstrapEventPublishing(): Promise<() => Promise<void>> {

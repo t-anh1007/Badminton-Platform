@@ -3,12 +3,12 @@ import { createApp as createVenueApp } from '../services/venue-booking-service/s
 import { createApp as createFinanceApp } from '../services/finance-service/src/app.js';
 import { createApp as createMatchmakingApp } from '../services/matchmaking-service/src/app.js';
 import { createApp as createCommunityApp } from '../services/community-service/src/app.js';
-import { bootstrapEventConsumption as venueConsume } from '../services/venue-booking-service/src/lib/eventConsumer.js';
+import { bootstrapEventConsumption as venueConsume } from '../services/venue-booking-service/src/events/eventConsumer.js';
 import { bootstrapEventPublishing as venuePublish } from '../services/venue-booking-service/src/lib/rabbitmq.js';
-import { bootstrapEventConsumption as accountConsume } from '../services/account-service/src/lib/eventConsumer.js';
-import { bootstrapEventConsumption as financeConsume } from '../services/finance-service/src/lib/eventConsumer.js';
+import { bootstrapEventConsumption as accountConsume } from '../services/account-service/src/events/eventConsumer.js';
+import { bootstrapEventConsumption as financeConsume } from '../services/finance-service/src/events/eventConsumer.js';
 import { bootstrapEventPublishing as financePublish } from '../services/finance-service/src/lib/rabbitmq.js';
-import { bootstrapMatchLifecycleEventConsumption } from '../services/matchmaking-service/src/lib/matchLifecycleEventConsumer.js';
+import { bootstrapMatchLifecycleEventConsumption } from '../services/matchmaking-service/src/events/matchLifecycleEventConsumer.js';
 import { bootstrapEventPublishing as matchmakingPublish } from '../services/matchmaking-service/src/lib/rabbitmq.js';
 
 async function start() {

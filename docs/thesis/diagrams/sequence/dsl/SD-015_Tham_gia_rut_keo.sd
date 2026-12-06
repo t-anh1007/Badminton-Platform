@@ -1,0 +1,80 @@
+# SD-015 — UC15 Tham gia / rút khỏi kèo
+# Nguồn: docs/thesis/use-cases/thesis-short/UC15-tham-gia-keo.md; code: apps/web/src/pages/{MatchListPage,MatchDetailPage}.tsx,
+# apps/web/src/components/AssistantBubble.tsx, services/matchmaking-service/src/routes/matches.ts, domain/{matchLifecycle,aiMatchmaker}.ts.
+# Gợi ý kèo bằng AI chỉ có trong bong bóng chat (AssistantBubble). Sự kiện qua RabbitMQ vẽ thành thông điệp gửi thẳng tới service nhận.
+title UC15 - Tham gia / rút khỏi kèo
+actor P Người chơi
+boundary UI MatchDetailPage
+boundary AB AssistantBubble
+control GW API Gateway
+control MM Matchmaking Service
+entity MDB Matchmaking DB
+control AI AI (Gemini)
+control VB Venue Booking Service
+control FIN Finance Service
+
+banner Basic Flow — Tìm kèo, chọn đội và giữ chỗ 10 phút
+P -> UI : 1: Mở trang Tìm kèo, lọc theo thời gian, khu vực, trình độ và phí
+UI -> GW : 1.1: GET /matches?{bộ lọc}
+GW -> MM : 1.1.1: Forward (chuyển tiếp)
+MM -> MDB : 1.1.1.1: Đọc kèo đang mở còn chỗ
+MM --> GW : 200 { matches[] (phí tham gia, đội còn trống) }
+deactivate GW MM MDB
+UI --> P : Hiển thị các kèo còn chỗ kèm phí tham gia và đội còn trống
+P -> UI : 2: Mở một kèo, chọn đội, bấm "Tham gia và thanh toán"
+UI -> GW : 2.1: GET /matches/me/schedule-conflicts?startAt&endAt&excludeMatchId
+GW -> MM : 2.1.1: Forward (chuyển tiếp)
+MM -> VB : 2.1.1.1: GET /internal/players/schedule-conflicts (lượt đặt sân trùng giờ)
+VB --> MM : 200 { conflicts[] }
+MM --> GW : 200 { conflicts[] } (gồm kèo trùng giờ)
+deactivate GW MM VB
+alt [Có lịch trùng]
+  UI --> P : Hiện "Cảnh báo trùng lịch"
+  P -> UI : Bấm "Vẫn tiếp tục" (bấm "Quay lại" thì về bước 2)
+end
+UI -> GW : 2.2: POST /matches/:matchId/joins { teamSide }
+GW -> MM : 2.2.1: Forward (chuyển tiếp)
+MM -> MDB : 2.2.1.1: requestJoin() (khóa theo kèo; kiểm kèo còn mở, chưa tới hạn chốt, đủ điều kiện; đếm chỗ theo đội)
+alt [Kèo không còn mở]
+  MM --> GW : 409 { code: MATCH_NOT_OPEN }
+  UI --> P : Báo "Kèo không còn mở nhận người chơi."
+else [Đội đã đủ người hoặc chỗ cuối đang có người thanh toán]
+  MM --> GW : 409 { code: MATCH_TEAM_FULL | MATCH_FULL }
+  UI --> P : Báo "Đội này đã đủ người. Hãy chọn đội còn chỗ." hoặc "Kèo đã hết chỗ hoặc đang có người thanh toán."
+else [Còn chỗ]
+  MM -> MDB : 2.2.1.2: Giữ chỗ trong đội 10 phút; ghi outbox JoinApproved
+  MM --> GW : 201 { join }
+  UI --> P : Hiện đồng hồ 10 phút, chuyển sang thanh toán phí tham gia (UC11)
+end
+deactivate P UI GW MM MDB
+
+banner A1 — Nhờ hệ thống gợi ý kèo (tại bước 1)
+P -> AB : 3: Hỏi gợi ý kèo trong bong bóng chat
+AB -> GW : 3.1: GET /matches/suggestions/ai
+GW -> MM : 3.1.1: Forward (chuyển tiếp)
+MM -> MDB : 3.1.1.1: suggestAiMatches() (kèo còn chỗ hợp trình độ, xếp theo mức phù hợp)
+MM -> AI : 3.1.1.2: Xin lời giải thích cho từng kèo gợi ý
+alt [AI trả lời]
+  AI --> MM : Lời giải thích
+else [AI lỗi]
+  MM -> MM : Dùng lời giải thích soạn sẵn
+end
+MM --> GW : 200 { suggestions[] }
+AB --> P : Hiển thị kèo gợi ý kèm lời giải thích; người chơi tự chọn kèo (bước 2)
+deactivate P AB GW MM MDB AI
+
+banner A2 — Người chơi đã tham gia rút khỏi kèo (tại bước 2)
+P -> UI : 4: Bấm "Rút khỏi kèo", rồi "Xác nhận rút khỏi kèo"
+UI -> GW : 4.1: POST /matches/:matchId/joins/:joinId/withdraw
+GW -> MM : 4.1.1: Forward (chuyển tiếp)
+MM -> MDB : 4.1.1.1: withdrawJoin() (kiểm hạn chốt kèo)
+alt [Sau hạn chốt kèo]
+  MM --> GW : 409 { code: JOIN_LOCKED_AT_CUTOFF }
+  UI --> P : Báo "Sau hạn chốt kèo không thể rút khỏi kèo. Nếu có vấn đề, hãy báo sự cố."
+else [Trước hạn chốt kèo]
+  MM -> VB : 4.1.1.2: resolveMatchBooking(withdraw) (kèo từ khung giờ đang giữ)
+  MM -> MDB : 4.1.1.3: Mở lại chỗ; ghi outbox MatchFeeRefundRequested
+  MM --> GW : 200 { join: withdrawn, refunded }
+  UI --> P : Báo "Đã rút khỏi kèo."
+  MM -> FIN : 4.2: MatchFeeRefundRequested (qua RabbitMQ): hoàn 100% phí đã đóng vào ví
+end

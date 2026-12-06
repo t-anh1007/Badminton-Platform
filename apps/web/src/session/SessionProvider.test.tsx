@@ -1,9 +1,9 @@
 import { act, renderHook, waitFor } from '@testing-library/react'
 import { beforeEach, describe, expect, it, vi } from 'vitest'
-import { logout, refreshSession } from '../lib/accountApi.js'
+import { logout, refreshSession } from '../api/accountApi.js'
 import { SessionProvider, useSession } from './SessionProvider.js'
 
-vi.mock('../lib/accountApi.js', () => ({ refreshSession: vi.fn(), logout: vi.fn() }))
+vi.mock('../api/accountApi.js', () => ({ refreshSession: vi.fn(), logout: vi.fn() }))
 
 const token = (sub: string) => `x.${btoa(JSON.stringify({ sub }))}.x`
 

@@ -1,0 +1,105 @@
+# SD-012 — UC12 Rút tiền và xử lý đối soát
+# Nguồn: docs/thesis/use-cases/thesis-short/UC12-rut-tien.md; code: apps/web/src/components/{PersonalWithdrawalModal,FinanceAdminPanel}.tsx,
+# services/finance-service/src/routes/{wallets,withdrawals,financeOperations,payments}.ts, domain/sepayWebhook.ts.
+# Thứ tự cột theo Basic Flow: Người dùng | Admin | Hệ thống. Chủ sân rút từ ví kinh doanh dùng /providers/me/withdrawals (cùng luồng, không phí).
+title UC12 - Rút tiền và xử lý đối soát
+actor U Người dùng
+boundary UI PersonalWithdrawalModal
+actor A Admin
+boundary AUI FinanceAdminPanel
+control GW API Gateway
+control FIN Finance Service
+entity FDB Finance DB
+actor SP HTTT SePay
+
+banner Basic Flow — Gửi yêu cầu rút, Admin chuyển khoản, SePay xác nhận đã chi
+U -> UI : 1: Mở ví, chọn rút tiền về ngân hàng
+UI -> GW : 1.1: GET /wallets/me
+GW -> FIN : 1.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 1.1.1.1: Đọc số dư & tổng đã rút hôm nay
+FIN --> GW : 200 { available, dailyFreeWithdrawal, withdrawnToday }
+deactivate GW FIN FDB
+UI --> U : Hiển thị số dư & hạn mức rút miễn phí còn lại trong ngày
+U -> UI : 2: Nhập số tiền, ngân hàng, số & tên tài khoản; bấm "Gửi yêu cầu rút tiền"
+UI -> GW : 2.1: POST /players/me/withdrawals { amount, bankCode, bankAccountNumber, bankAccountName }
+GW -> FIN : 2.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 2.1.1.1: Khóa ví, kiểm số dư khả dụng & yêu cầu đang xử lý
+alt [Thông tin không hợp lệ, vượt số dư hoặc đã có yêu cầu đang xử lý]
+  FIN --> GW : 400 VALIDATION_ERROR | 400 INSUFFICIENT_AVAILABLE | 409 WITHDRAWAL_PENDING
+  UI --> U : Báo lỗi tương ứng, nhập lại (bước 2)
+else [Hợp lệ]
+  alt [Người chơi rút quá 1.000.000đ trong ngày]
+    FIN -> FIN : 2.1.1.2: Phí = 1% phần vượt, trừ vào số tiền nhận về
+  end
+  FIN -> FDB : 2.1.1.3: Tạo yêu cầu "Đang chờ xử lý" (mã WD…), tạm giữ số tiền; outbox thông báo Admin
+  FIN --> GW : 201 { id, code, status: pending }
+  UI --> U : Hiển thị yêu cầu đang xử lý
+end
+deactivate U UI GW FIN FDB
+A -> AUI : 3: Mở hàng chờ rút tiền
+AUI -> GW : 3.1: GET /admin/withdrawals
+GW -> FIN : 3.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 3.1.1.1: Đọc yêu cầu rút đang chờ
+FIN --> GW : 200 { items[] (tài khoản nhận, mã WD) }
+deactivate GW FIN FDB
+AUI --> A : Hiển thị tài khoản nhận & mã QR điền sẵn số tiền, mã WD
+A -> SP : 4: Chuyển khoản từ tài khoản nền tảng, nội dung là mã WD
+SP -> GW : 4.1: POST /webhooks/sepay { transferType: out } (SePay báo tiền ra)
+GW -> FIN : 4.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 4.1.1.1: handleOutgoingTransfer() (khớp theo mã WD & số tiền còn lại)
+alt [Không khớp yêu cầu nào]
+  FIN -> FDB : Lưu giao dịch "chưa khớp" vào hàng chờ đối soát (A3)
+else [Khớp]
+  FIN -> FDB : Ghi nhận đã chi, yêu cầu sang "Đã chi"; outbox PayoutCompleted & thông báo người dùng
+end
+FIN --> GW : 200 { success: true }
+GW --> SP : 200 (đã nhận webhook)
+deactivate A AUI GW FIN FDB SP
+
+banner A1 — Người dùng hủy yêu cầu khi còn chờ xử lý
+U -> UI : 5: Bấm "Hủy yêu cầu"
+UI -> GW : 5.1: POST /players/me/withdrawals/:id/cancel
+GW -> FIN : 5.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 5.1.1.1: Trả số tiền tạm giữ (và phí nếu có) về số dư; yêu cầu sang "Đã từ chối"
+FIN --> GW : 200 { id, status }
+UI --> U : Cập nhật số dư
+deactivate U UI GW FIN FDB
+
+banner A2 — Admin từ chối, hoặc ghi nhận đã chuyển từ tài khoản ngoài SePay
+A -> AUI : 6: Bấm "Từ chối" hoặc "Đã chuyển", nhập lý do (và mã tham chiếu), xác nhận hai bước
+alt [Từ chối]
+  AUI -> GW : 6.1: POST /admin/withdrawals/:id/reject { reason }
+  GW -> FIN : 6.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 6.1.1.1: Trả tiền tạm giữ (và phí) về số dư, lưu vết; outbox thông báo người dùng
+else [Đã chuyển ngoài SePay]
+  AUI -> GW : 6.1: POST /admin/withdrawals/:id/manual-payout { reason }
+  GW -> FIN : 6.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 6.1.1.1: Ghi nhận đã chi, yêu cầu sang "Đã chi", lưu vết; outbox PayoutCompleted
+end
+FIN --> GW : 200 { id, status }
+AUI --> A : Cập nhật hàng chờ rút tiền
+deactivate A AUI GW FIN FDB
+
+banner A3 — Đối soát giao dịch chưa khớp (tiền vào từ UC11 hoặc tiền ra không khớp)
+A -> AUI : 7: Mở hàng chờ đối soát
+AUI -> GW : 7.1: GET /admin/reconciliation
+GW -> FIN : 7.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 7.1.1.1: Đọc giao dịch "chưa khớp"
+FIN --> GW : 200 { items[] }
+AUI --> A : Hiển thị giao dịch chưa khớp
+A -> AUI : 8: Chọn cách xử lý, nhập lý do, xác nhận
+alt [Tiền vào: "Gán ví cá nhân"]
+  AUI -> GW : 8.1: POST /admin/reconciliation/:id/incoming { userId, reason }
+  GW -> FIN : 8.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 8.1.1.1: Cộng đúng số tiền đã nhận vào ví người đó, lưu vết
+else [Tiền ra: "Gán yêu cầu rút"]
+  AUI -> GW : 8.1: POST /admin/reconciliation/:id/outgoing { withdrawalRequestId, reason }
+  GW -> FIN : 8.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 8.1.1.1: Ghi nhận đã chi cho yêu cầu, yêu cầu sang "Đã chi", lưu vết
+else [Ngoài phạm vi]
+  AUI -> GW : 8.1: POST /admin/reconciliation/:id/out-of-scope { reason }
+  GW -> FIN : 8.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 8.1.1.1: Đánh dấu giao dịch ngoài phạm vi, lưu vết
+end
+FIN --> GW : 200 { status }
+AUI --> A : Cập nhật hàng chờ đối soát

@@ -8,7 +8,7 @@ import type { ChainLink } from '@khoaluantn/ai';
 import type { PlayerDataClient } from '../clients/playerData.js';
 import { answerPlayerQuestion } from '../domain/playerAssistant.js';
 import { requireAuth, requirePlayer, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 
 const chatBody = z.object({ question: z.string().trim().min(1).max(1_000) }).strict();
 const playerChatBody = z.object({

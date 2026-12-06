@@ -9,6 +9,10 @@
     ".": {
       "types": "./dist/index.d.ts",
       "default": "./dist/index.js"
+    },
+    "./analytics": {
+      "types": "./dist/analytics/demandAggregate.d.ts",
+      "default": "./dist/analytics/demandAggregate.js"
     }
   },
   "scripts": {

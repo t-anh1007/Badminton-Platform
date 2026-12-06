@@ -4,7 +4,7 @@ import sharp from 'sharp';
 import type { PrivateObjectStorageClient } from '@khoaluantn/object-storage';
 import type { OcrReading } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import type { AiChains } from '../src/lib/aiClients.js';
+import type { AiChains } from '../src/clients/ai.js';
 import type { AccountClient } from '../src/clients/account.js';
 import type { VenueBookingClient } from '../src/clients/venueBooking.js';
 import { purgeResultCases } from './resultTestUtils.js';

@@ -1,0 +1,68 @@
+@startuml ch5-luong-ai-ket-qua-tran
+' Chương 5 — Pipeline AI cho quy trình kết quả trận (sơ đồ khối, đọc từ trái sang phải).
+' Nguồn: docs/architecture/result-ocr-tech-design.md (§2, §4, §6, §7);
+' services/matchmaking-service/src/lib/aiClients.ts, domain/resultOcr.ts, resultClaimsV2.ts,
+' resultDisputeV2.ts, disputeRulingJob.ts, knowledge.ts.
+left to right direction
+skinparam shadowing false
+skinparam defaultFontName Arial
+skinparam roundCorner 12
+skinparam ArrowColor #444444
+skinparam rectangle {
+  BorderColor #555555
+}
+skinparam package {
+  BorderColor #888888
+  FontStyle bold
+}
+
+rectangle "Ảnh bảng tỉ số\n(1–5 ảnh / lần)" as IN #FFF2CC
+
+package "① Đọc ảnh" {
+  rectangle "Tiền xử lý\ngiờ chụp (EXIF), checksum,\nvân tay ảnh (dHash)" as PRE #D5E8D4
+  rectangle "LLM thị giác (chuỗi dự phòng)\nGemini → Cloudflare Workers AI\n→ Groq → OpenRouter" as OCR #DAE8FC
+}
+
+package "② Kiểm tra bằng code" {
+  rectangle "Kiểm luật tỉ số\nvà thể thức BO3 / BO5" as RULE #D5E8D4
+  rectangle "Xếp mức tin cậy\nXanh · Vàng · Đỏ" as LEVEL #D5E8D4
+}
+
+package "③ Giải quyết bất đồng" {
+  rectangle "Tầng 1: luật bằng chứng\n(hai đội nộp ảnh 2 giờ)" as T1 #D5E8D4
+  database "Kho tri thức\nluật · án lệ · mẫu" as KB #F5F5F5
+  rectangle "Tầng 2: RAG\ntruy hồi vector + toàn văn (RRF)\n→ LLM phán quyết tạm\nGroq → Gemini → OpenRouter" as T2 #DAE8FC
+}
+
+package "④ Kết quả" {
+  rectangle "Chốt kết quả bằng code\nchia tiền tạm giữ,\ncập nhật rating, điểm" as FIN #D5E8D4
+  rectangle "Admin phúc thẩm\n(SLA 48 giờ)" as ADM #FFF2CC
+}
+
+IN --> PRE
+PRE --> OCR
+OCR --> RULE : tỉ số từng set,\nđộ chắc từng ô
+RULE --> LEVEL
+LEVEL --> FIN : Xanh / Vàng,\nđội kia không phản đối
+LEVEL --> T1 : đội kia phản đối
+LEVEL --> ADM : Đỏ
+T1 --> FIN : chỉ một bên\ncó bằng chứng
+T1 --> T2 : cả hai bên\ncó bằng chứng
+KB --> T2
+T2 --> FIN : trích dẫn hợp lệ,\ntin cậy ≥ 0,85
+T2 --> ADM : tin cậy thấp / AI lỗi
+ADM --> FIN
+
+legend right
+  |= Màu |= Ai thực hiện |
+  | <#DAE8FC> | AI (LLM) |
+  | <#D5E8D4> | Code của hệ thống |
+  | <#FFF2CC> | Con người |
+  ----
+  **Nguyên tắc an toàn**
+  • AI chỉ đọc ảnh và đề xuất; bên thắng, số tiền do code quyết định.
+  • Trích dẫn phải nằm trong tập đoạn đã truy hồi.
+  • AI lỗi → gõ tay / chuyển Admin, hệ thống vẫn chạy.
+  • Mọi lần gọi AI được lưu (AiCallLog) để đo đạc.
+endlegend
+@enduml

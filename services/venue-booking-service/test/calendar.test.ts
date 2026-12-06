@@ -29,7 +29,7 @@ describe('VEN-08 — Quản lý lịch sân hợp nhất', () => {
   it('AC-VEN-08-2: một slot booking từ nền tảng, một slot booking ghi tại quầy -> cả hai hiện đã bận, phân biệt nguồn', async () => {
     const provider = await createApprovedProvider();
     const { venue, courts } = await createVenueWithNCourts(provider.id, 2);
-    const day = new Date();
+    const day = new Date(); day.setUTCHours(5, 0, 0, 0); // giữa trưa giờ VN: không lệch ngày khi chạy lúc 0–7h sáng
     await prisma.booking.create({
       data: { courtId: courts[0]!.id, startAt: day, endAt: new Date(day.getTime() + 3600_000), source: 'marketplace', status: 'confirmed', priceSnapshot: 100000n, userId: '11111111-1111-4111-8111-111111111111' },
     });
@@ -49,7 +49,7 @@ describe('VEN-08 — Quản lý lịch sân hợp nhất', () => {
   it('AC-VEN-08-3: slot đang HOLD chưa hết hạn -> hiển thị đang giữ chỗ, khác đã xác nhận', async () => {
     const provider = await createApprovedProvider();
     const { venue, courts } = await createVenueWithNCourts(provider.id, 1);
-    const day = new Date();
+    const day = new Date(); day.setUTCHours(5, 0, 0, 0); // giữa trưa giờ VN: không lệch ngày khi chạy lúc 0–7h sáng
     await prisma.hold.create({
       data: { courtId: courts[0]!.id, startAt: day, endAt: new Date(day.getTime() + 3600_000), userId: 'p1', expiresAt: new Date(Date.now() + 5 * 60_000) },
     });
@@ -62,7 +62,7 @@ describe('VEN-08 — Quản lý lịch sân hợp nhất', () => {
   it('AC-VEN-08-4: ngày nằm trong danh sách đóng cửa -> toàn bộ khung giờ hiển thị đóng cửa, không phải trống', async () => {
     const provider = await createApprovedProvider();
     const { venue, courts } = await createVenueWithNCourts(provider.id, 1);
-    const day = new Date();
+    const day = new Date(); day.setUTCHours(5, 0, 0, 0); // giữa trưa giờ VN: không lệch ngày khi chạy lúc 0–7h sáng
     const dayStart = new Date(Date.UTC(day.getUTCFullYear(), day.getUTCMonth(), day.getUTCDate()));
     await prisma.closure.create({ data: { courtId: courts[0]!.id, date: dayStart } });
 

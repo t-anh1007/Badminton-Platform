@@ -2,6 +2,7 @@ import type { BookingRevenue, Prisma } from '@prisma/client';
 import { prisma } from '../lib/prisma.js';
 import { bookingDetails, type BookingDetail } from './bookingReferences.js';
 import { cancelReason, contains, dateTime, n, range, vnd, type FlowRow, type Kpi, type Tone } from './adminFinancialFlows.js';
+import { SELF_CANCEL_REASON } from './withdrawal.js';
 
 /** Chi tiết dòng tiền của CHÍNH chủ sân — chỉ đọc, mọi truy vấn khóa theo userId.
  * ponytail: gom nhóm/tìm theo tên khách làm trong bộ nhớ trên toàn bộ booking của
@@ -15,7 +16,7 @@ type Row = BookingRevenue & { detail?: BookingDetail };
 const pageOf = <T>(rows: T[], q: ProviderFlowQuery) => rows.slice((q.page - 1) * q.pageSize, q.page * q.pageSize);
 const refundedOf = (row: { gross: bigint; net: bigint; commission: bigint }) => row.gross - row.net - row.commission;
 // withdrawal.ts ghi lý do này khi chủ ví tự hủy (trạng thái vẫn là `rejected`).
-const selfCancelled = (row: { rejectionReason: string | null }) => row.rejectionReason === 'Chủ ví hủy yêu cầu.';
+const selfCancelled = (row: { rejectionReason: string | null }) => row.rejectionReason === SELF_CANCEL_REASON;
 const bookingCode = (row: Row) => row.detail?.businessCode ?? 'Chưa rõ mã đặt sân';
 const place = (row: Row) => [row.detail?.venueName, row.detail?.courtName].filter(Boolean).join(' · ') || 'Cơ sở của bạn';
 const playTime = (row: Row) => `${row.detail?.startAt ? `${dateTime(row.detail.startAt)} → ` : 'kết thúc '}${dateTime(row.endAt)}`;

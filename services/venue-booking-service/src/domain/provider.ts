@@ -53,23 +53,31 @@ export async function registerProvider(userId: string, input: RegisterProviderIn
 
   if (existing.status === 'rejected') {
     // AC-VEN-01-3: nộp lại — CHÍNH hồ sơ đó quay về pending, không tạo bản ghi mới.
-    return prisma.provider.update({
-      where: { id: existing.id },
-      data: {
-        orgName: input.orgName,
-        contact: input.contact as never,
-        status: 'pending',
-        decisionReason: null,
-        decidedByUserId: null,
-        decidedAt: null,
-      },
+    // Báo lại cho Admin như lần nộp đầu (khóa thông báo kèm thời điểm để mỗi lần nộp lại là một thông báo mới).
+    return prisma.$transaction(async (tx) => {
+      const provider = await tx.provider.update({
+        where: { id: existing.id },
+        data: {
+          orgName: input.orgName,
+          contact: input.contact as never,
+          status: 'pending',
+          decisionReason: null,
+          decidedByUserId: null,
+          decidedAt: null,
+        },
+      });
+      await writeOutbox(tx, {
+        aggregateType: 'Notification', aggregateId: `provider.resubmitted:${provider.id}:${Date.now()}`, eventType: 'UserNotificationRequested',
+        payload: { recipient: { type: 'role', targetRole: 'admin' }, category: 'support', kind: 'provider.submitted', title: 'Hồ sơ chủ sân được nộp lại', body: `${provider.orgName} đã bổ sung hồ sơ và đang chờ duyệt.`, priority: 'action_required', entityType: 'provider', entityId: provider.id, actionKind: 'admin.provider.review', actionExpiresAt: null },
+      });
+      return provider;
     });
   }
 
   // AC-VEN-01-2: đã có hồ sơ pending/approved/suspended -> từ chối, không tạo bản ghi thứ hai.
   throw new AppError(
     'PROVIDER_PROFILE_EXISTS',
-    `Bạn đã có hồ sơ nhà cung cấp ở trạng thái "${existing.status}".`,
+    `Bạn đã có hồ sơ chủ sân ${({ pending: 'đang chờ duyệt', approved: 'đã được duyệt', suspended: 'đang bị tạm khóa' } as Record<string, string>)[existing.status] ?? 'đang hoạt động'}.`,
     409,
     { status: existing.status },
   );
@@ -84,7 +92,7 @@ export async function registerProvider(userId: string, input: RegisterProviderIn
  * venue-booking-service KHÔNG tự đụng schema account/finance (D17) — chỉ phát
  * sự kiện, mỗi service tự xử lý phần của mình.
  */
-export async function approveProvider(providerId: string): Promise<void> {
+export async function approveProvider(providerId: string, adminUserId?: string): Promise<void> {
   const provider = await prisma.provider.findUniqueOrThrow({ where: { id: providerId } });
   if (provider.status !== 'pending') {
     throw new AppError(
@@ -97,7 +105,7 @@ export async function approveProvider(providerId: string): Promise<void> {
   await prisma.$transaction(async (tx) => {
     await tx.provider.update({
       where: { id: providerId },
-      data: { status: 'approved', decisionReason: null, decidedAt: new Date() },
+      data: { status: 'approved', decisionReason: null, decidedByUserId: adminUserId ?? null, decidedAt: new Date() },
     });
     await writeOutbox(tx, {
       aggregateType: 'Provider',
@@ -113,7 +121,7 @@ export async function approveProvider(providerId: string): Promise<void> {
 }
 
 /** VEN-02 — Từ chối hồ sơ (AC-VEN-02-2..3). */
-export async function rejectProvider(providerId: string, reason: string): Promise<void> {
+export async function rejectProvider(providerId: string, reason: string, adminUserId?: string): Promise<void> {
   if (!reason.trim()) {
     throw new AppError('REASON_REQUIRED', 'Phải nhập lý do khi từ chối hồ sơ.', 400);
   }
@@ -129,7 +137,7 @@ export async function rejectProvider(providerId: string, reason: string): Promis
   await prisma.$transaction(async (tx) => {
     await tx.provider.update({
       where: { id: providerId },
-      data: { status: 'rejected', decisionReason: reason, decidedAt: new Date() },
+      data: { status: 'rejected', decisionReason: reason, decidedByUserId: adminUserId ?? null, decidedAt: new Date() },
     });
     await writeOutbox(tx, {
       aggregateType: 'Notification', aggregateId: `provider.rejected:${providerId}`, eventType: 'UserNotificationRequested',

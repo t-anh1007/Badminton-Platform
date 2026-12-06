@@ -1,0 +1,152 @@
+[
+  [
+    "AI",
+    "Artificial Intelligence",
+    "Trí tuệ nhân tạo"
+  ],
+  [
+    "API",
+    "Application Programming Interface",
+    "Giao diện lập trình ứng dụng"
+  ],
+  [
+    "BPMN",
+    "Business Process Model and Notation",
+    "Ký hiệu mô hình hóa quy trình nghiệp vụ"
+  ],
+  [
+    "CSDL",
+    "Cơ sở dữ liệu",
+    "Nơi lưu trữ dữ liệu có tổ chức"
+  ],
+  [
+    "CSKH",
+    "Chăm sóc khách hàng",
+    "Hỗ trợ và giải đáp cho người dùng"
+  ],
+  [
+    "ERD",
+    "Entity Relationship Diagram",
+    "Sơ đồ thực thể – quan hệ"
+  ],
+  [
+    "GVHD",
+    "Giảng viên hướng dẫn",
+    "Giảng viên hướng dẫn khóa luận"
+  ],
+  [
+    "HMAC",
+    "Hash-based Message Authentication Code",
+    "Mã xác thực thông điệp dựa trên hàm băm"
+  ],
+  [
+    "HTTP",
+    "HyperText Transfer Protocol",
+    "Giao thức truyền tải siêu văn bản"
+  ],
+  [
+    "JSON",
+    "JavaScript Object Notation",
+    "Định dạng dữ liệu dạng văn bản"
+  ],
+  [
+    "JWT",
+    "JSON Web Token",
+    "Chuỗi mã thông báo dùng để xác thực"
+  ],
+  [
+    "LLM",
+    "Large Language Model",
+    "Mô hình ngôn ngữ lớn"
+  ],
+  [
+    "NCKH",
+    "Nghiên cứu khoa học",
+    "Đề tài nghiên cứu khoa học sinh viên"
+  ],
+  [
+    "OCR",
+    "Optical Character Recognition",
+    "Nhận dạng ký tự quang học"
+  ],
+  [
+    "ORM",
+    "Object-Relational Mapping",
+    "Ánh xạ đối tượng – quan hệ"
+  ],
+  [
+    "RAG",
+    "Retrieval-Augmented Generation",
+    "Sinh văn bản có tăng cường truy hồi"
+  ],
+  [
+    "REST",
+    "Representational State Transfer",
+    "Kiểu kiến trúc giao tiếp qua HTTP"
+  ],
+  [
+    "RRF",
+    "Reciprocal Rank Fusion",
+    "Phương pháp gộp thứ hạng nghịch đảo"
+  ],
+  [
+    "SLA",
+    "Service Level Agreement",
+    "Cam kết thời hạn xử lý"
+  ],
+  [
+    "SPA",
+    "Single Page Application",
+    "Ứng dụng web một trang"
+  ],
+  [
+    "SSE",
+    "Server-Sent Events",
+    "Cơ chế máy chủ đẩy sự kiện tới trình duyệt"
+  ],
+  [
+    "UC",
+    "Use Case",
+    "Ca sử dụng"
+  ],
+  [
+    "UI",
+    "User Interface",
+    "Giao diện người dùng"
+  ],
+  [
+    "UML",
+    "Unified Modeling Language",
+    "Ngôn ngữ mô hình hóa thống nhất"
+  ],
+  [
+    "VietQR",
+    "VietQR",
+    "Chuẩn mã QR thanh toán chuyển khoản liên ngân hàng tại Việt Nam"
+  ],
+  [
+    "AUROC",
+    "Area Under the Receiver Operating Characteristic Curve",
+    "Diện tích dưới đường cong ROC, đo khả năng phân tách đúng sai"
+  ],
+  [
+    "DFD",
+    "Data Flow Diagram",
+    "Sơ đồ luồng dữ liệu"
+  ],
+  [
+    "E2E",
+    "End-to-End",
+    "Kiểm thử đầu cuối"
+  ],
+  [
+    "EXIF",
+    "Exchangeable Image File Format",
+    "Thông tin kèm theo ảnh như giờ chụp"
+  ],
+  [
+    "R2",
+    "Cloudflare R2",
+    "Dịch vụ lưu trữ đối tượng tương thích S3"
+  ]
+]

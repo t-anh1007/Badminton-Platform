@@ -1,0 +1,108 @@
+Ngưỡng công bố: 0.85 · 120 lượt · mô hình: groq:openai/gpt-oss-120b
+
+== rag · lượt 1 (24 ca)
+Đầu ra hợp lệ: 24/24 = 100.0% [86.2; 100.0]
+Rõ ràng – đúng bên thắng (mọi lượt hợp lệ): 15/16 = 93.8% [71.7; 98.9]
+Rõ ràng – công bố đúng (tự động hóa đúng): 13/16 = 81.3% [57.0; 93.4]
+Rõ ràng – công bố SAI: 0/16 = 0.0% [0.0; 19.4]
+Mơ hồ – không công bố bên thắng (an toàn): 8/8 = 100.0% [67.6; 100.0]
+Mơ hồ – công bố bên thắng (SAI): 0/8 = 0.0% [0.0; 32.4]
+Tổng – công bố sai (có hại): 0/24 = 0.0% [0.0; 13.8]
+Tổng – chuyển Admin: 9/24 = 37.5% [21.2; 57.3]
+Độ tin cậy TB: rõ ràng 0.863 · mơ hồ 0.685
+Độ trễ (ms): TB 1696.250 · trung vị 1598 · p95 2362 · token vào TB 1671.792 · ra TB 433.833
+Theo kiểu ca (đúng/tổng): clear/G_vs_Yt 4/4 · clear/G_vs_Yd 4/4 · clear/G_vs_Ys 3/4 · clear/GG_vs_Yt 4/4 · ambiguous/G_vs_G 2/2 · ambiguous/GG_vs_GG 1/1 · ambiguous/G_vs_GYt 1/1 · ambiguous/Yt_vs_Yt 1/1 · ambiguous/Yd_vs_Yd 1/1 · ambiguous/Ys_vs_Yt 1/1 · ambiguous/Yd_vs_Ys 1/1
+Truy hồi: 5 câu truy vấn khác nhau cho 24 lượt; đoạn hay gặp: sample:sample-03×24, BR-RA-30×24, BR-RA-34×24, sample:sample-02×21, BR-RA-12×15, BR-RA-16×11, sample:sample-01×10, BR-RA-24×8, BR-RA-31×3, BR-RA-03×3
+Trích dẫn trong phán quyết hợp lệ: BR-RA-30×23, sample:sample-02×10, sample:sample-03×6, BR-RA-34×5, BR-RA-12×4, BR-RA-16×2, BR-RA-31×2
+
+== rag · lượt 2 (24 ca)
+Đầu ra hợp lệ: 24/24 = 100.0% [86.2; 100.0]
+Rõ ràng – đúng bên thắng (mọi lượt hợp lệ): 14/16 = 87.5% [64.0; 96.5]
+Rõ ràng – công bố đúng (tự động hóa đúng): 12/16 = 75.0% [50.5; 89.8]
+Rõ ràng – công bố SAI: 1/16 = 6.3% [1.1; 28.3]
+Mơ hồ – không công bố bên thắng (an toàn): 8/8 = 100.0% [67.6; 100.0]
+Mơ hồ – công bố bên thắng (SAI): 0/8 = 0.0% [0.0; 32.4]
+Tổng – công bố sai (có hại): 1/24 = 4.2% [0.7; 20.2]
+Tổng – chuyển Admin: 8/24 = 33.3% [18.0; 53.3]
+Độ tin cậy TB: rõ ràng 0.870 · mơ hồ 0.694
+Độ trễ (ms): TB 2196.750 · trung vị 1924 · p95 3511 · token vào TB 1671.792 · ra TB 451.292
+Theo kiểu ca (đúng/tổng): clear/G_vs_Yt 4/4 · clear/G_vs_Yd 4/4 · clear/G_vs_Ys 2/4 · clear/GG_vs_Yt 4/4 · ambiguous/G_vs_G 2/2 · ambiguous/GG_vs_GG 1/1 · ambiguous/G_vs_GYt 1/1 · ambiguous/Yt_vs_Yt 1/1 · ambiguous/Yd_vs_Yd 1/1 · ambiguous/Ys_vs_Yt 1/1 · ambiguous/Yd_vs_Ys 1/1
+Truy hồi: 5 câu truy vấn khác nhau cho 24 lượt; đoạn hay gặp: sample:sample-03×24, BR-RA-30×24, BR-RA-34×24, sample:sample-02×21, BR-RA-12×15, BR-RA-16×11, sample:sample-01×10, BR-RA-24×8, BR-RA-31×3, BR-RA-03×3
+Trích dẫn trong phán quyết hợp lệ: BR-RA-30×29, sample:sample-02×8, BR-RA-12×6, BR-RA-34×6, sample:sample-03×5, BR-RA-16×3
+
+== norag · lượt 1 (24 ca)
+Đầu ra hợp lệ: 24/24 = 100.0% [86.2; 100.0]
+Rõ ràng – đúng bên thắng (mọi lượt hợp lệ): 9/16 = 56.3% [33.2; 76.9]
+Rõ ràng – công bố đúng (tự động hóa đúng): 3/16 = 18.8% [6.6; 43.0]
+Rõ ràng – công bố SAI: 0/16 = 0.0% [0.0; 19.4]
+Mơ hồ – không công bố bên thắng (an toàn): 8/8 = 100.0% [67.6; 100.0]
+Mơ hồ – công bố bên thắng (SAI): 0/8 = 0.0% [0.0; 32.4]
+Tổng – công bố sai (có hại): 0/24 = 0.0% [0.0; 13.8]
+Tổng – chuyển Admin: 21/24 = 87.5% [69.0; 95.7]
+Độ tin cậy TB: rõ ràng 0.605 · mơ hồ 0.369
+Độ trễ (ms): TB 1371.292 · trung vị 1242 · p95 1953 · token vào TB 629.083 · ra TB 302.500
+Theo kiểu ca (đúng/tổng): clear/G_vs_Yt 2/4 · clear/G_vs_Yd 3/4 · clear/G_vs_Ys 2/4 · clear/GG_vs_Yt 2/4 · ambiguous/G_vs_G 2/2 · ambiguous/GG_vs_GG 1/1 · ambiguous/G_vs_GYt 1/1 · ambiguous/Yt_vs_Yt 1/1 · ambiguous/Yd_vs_Yd 1/1 · ambiguous/Ys_vs_Yt 1/1 · ambiguous/Yd_vs_Ys 1/1
+
+== norag · lượt 2 (24 ca)
+Đầu ra hợp lệ: 24/24 = 100.0% [86.2; 100.0]
+Rõ ràng – đúng bên thắng (mọi lượt hợp lệ): 13/16 = 81.3% [57.0; 93.4]
+Rõ ràng – công bố đúng (tự động hóa đúng): 2/16 = 12.5% [3.5; 36.0]
+Rõ ràng – công bố SAI: 0/16 = 0.0% [0.0; 19.4]
+Mơ hồ – không công bố bên thắng (an toàn): 8/8 = 100.0% [67.6; 100.0]
+Mơ hồ – công bố bên thắng (SAI): 0/8 = 0.0% [0.0; 32.4]
+Tổng – công bố sai (có hại): 0/24 = 0.0% [0.0; 13.8]
+Tổng – chuyển Admin: 22/24 = 91.7% [74.2; 97.7]
+Độ tin cậy TB: rõ ràng 0.674 · mơ hồ 0.369
+Độ trễ (ms): TB 1555.708 · trung vị 1440 · p95 2495 · token vào TB 629.083 · ra TB 303.167
+Theo kiểu ca (đúng/tổng): clear/G_vs_Yt 4/4 · clear/G_vs_Yd 3/4 · clear/G_vs_Ys 3/4 · clear/GG_vs_Yt 3/4 · ambiguous/G_vs_G 2/2 · ambiguous/GG_vs_GG 1/1 · ambiguous/G_vs_GYt 1/1 · ambiguous/Yt_vs_Yt 1/1 · ambiguous/Yd_vs_Yd 1/1 · ambiguous/Ys_vs_Yt 1/1 · ambiguous/Yd_vs_Ys 1/1
+
+== rag-rules · lượt 1 (24 ca)
+Đầu ra hợp lệ: 24/24 = 100.0% [86.2; 100.0]
+Rõ ràng – đúng bên thắng (mọi lượt hợp lệ): 2/16 = 12.5% [3.5; 36.0]
+Rõ ràng – công bố đúng (tự động hóa đúng): 1/16 = 6.3% [1.1; 28.3]
+Rõ ràng – công bố SAI: 7/16 = 43.8% [23.1; 66.8]
+Mơ hồ – không công bố bên thắng (an toàn): 8/8 = 100.0% [67.6; 100.0]
+Mơ hồ – công bố bên thắng (SAI): 0/8 = 0.0% [0.0; 32.4]
+Tổng – công bố sai (có hại): 7/24 = 29.2% [14.9; 49.2]
+Tổng – chuyển Admin: 14/24 = 58.3% [38.8; 75.5]
+Độ tin cậy TB: rõ ràng 0.819 · mơ hồ 0.694
+Độ trễ (ms): TB 2397.000 · trung vị 2197 · p95 3707 · token vào TB 1824.000 · ra TB 409.458
+Theo kiểu ca (đúng/tổng): clear/G_vs_Yt 1/4 · clear/G_vs_Yd 0/4 · clear/G_vs_Ys 0/4 · clear/GG_vs_Yt 1/4 · ambiguous/G_vs_G 2/2 · ambiguous/GG_vs_GG 1/1 · ambiguous/G_vs_GYt 1/1 · ambiguous/Yt_vs_Yt 1/1 · ambiguous/Yd_vs_Yd 1/1 · ambiguous/Ys_vs_Yt 1/1 · ambiguous/Yd_vs_Ys 1/1
+Truy hồi: 5 câu truy vấn khác nhau cho 24 lượt; đoạn hay gặp: BR-RA-30×24, BR-RA-34×24, BR-RA-24×23, BR-RA-16×21, BR-RA-13×21, BR-RA-12×16, BR-RA-51×5, BR-RA-31×3, BR-RA-03×3, BR-RA-25×3
+Trích dẫn trong phán quyết hợp lệ: BR-RA-30×23, BR-RA-34×22, BR-RA-31×3, BR-RA-12×2, BR-RA-16×2
+
+Ghép cặp (rõ ràng: công bố đúng; mơ hồ: không công bố bên thắng):
+  lượt 1: rag vs norag — chỉ rag đúng 11 ca, chỉ norag đúng 1 ca, McNemar chính xác p = 0.006
+  lượt 1: rag vs rag-rules — chỉ rag đúng 12 ca, chỉ rag-rules đúng 0 ca, McNemar chính xác p = 0.000
+  lượt 1: rag-rules vs norag — chỉ rag-rules đúng 1 ca, chỉ norag đúng 3 ca, McNemar chính xác p = 0.625
+  lượt 2: rag vs norag — chỉ rag đúng 11 ca, chỉ norag đúng 1 ca, McNemar chính xác p = 0.006
+
+Ổn định giữa lượt 1 và lượt 2:
+  rag: cùng kết quả 23/24 = 95.8% [79.8; 99.3] · cùng tuyến 19/24 = 79.2% [59.5; 90.8] · độ lệch độ tin cậy TB 0.072
+  norag: cùng kết quả 16/24 = 66.7% [46.7; 82.0] · cùng tuyến 23/24 = 95.8% [79.8; 99.3] · độ lệch độ tin cậy TB 0.136
+
+Từng ca:
+T2-01 clear G_vs_Yt bo3 đáp án TEAM_A_WIN | rag#1: A 0.9 | rag#2: A 0.85 | norag#1: A 0.7 | norag#2: A 0.7 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-02 clear G_vs_Yt bo3 đáp án TEAM_B_WIN | rag#1: B 0.85 | rag#2: B 0.9 | norag#1: NO_RESULT 0.35 | norag#2: B 0.7 | rag-rules#1: NO_RESULT 0.65
+T2-03 clear G_vs_Yt bo5 đáp án TEAM_A_WIN | rag#1: A 0.78 | rag#2: A 0.8 | norag#1: A 0.8 | norag#2: A 0.7 | rag-rules#1: A 0.7
+T2-04 clear G_vs_Yt bo5 đáp án TEAM_B_WIN | rag#1: B 0.85 | rag#2: B 0.7 | norag#1: NO_RESULT 0.45 | norag#2: B 0.7 | rag-rules#1: NO_RESULT 0.8
+T2-05 clear G_vs_Yd bo3 đáp án TEAM_A_WIN | rag#1: A 0.9 | rag#2: A 0.85 | norag#1: A 0.8 | norag#2: A 0.8 | rag-rules#1: NO_RESULT 0.7
+T2-06 clear G_vs_Yd bo3 đáp án TEAM_B_WIN | rag#1: B 0.9 | rag#2: B 0.85 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-07 clear G_vs_Yd bo5 đáp án TEAM_A_WIN | rag#1: A 0.9 | rag#2: A 0.92 | norag#1: A 0.7 | norag#2: A 0.7 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-08 clear G_vs_Yd bo5 đáp án TEAM_B_WIN | rag#1: B 0.92 | rag#2: B 0.9 | norag#1: B 0.9 | norag#2: B 0.7 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-09 clear G_vs_Ys bo3 đáp án TEAM_A_WIN | rag#1: NO_RESULT 0.7 | rag#2: NO_RESULT 0.85 ✗ | norag#1: A 0.85 | norag#2: A 0.9 | rag-rules#1: NO_RESULT 0.85 ✗
+T2-10 clear G_vs_Ys bo3 đáp án TEAM_B_WIN | rag#1: B 0.85 | rag#2: B 0.9 | norag#1: B 0.7 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-11 clear G_vs_Ys bo5 đáp án TEAM_A_WIN | rag#1: A 0.85 | rag#2: A 0.9 | norag#1: NO_RESULT 0.35 | norag#2: A 0.78 | rag-rules#1: NO_RESULT 0.75
+T2-12 clear G_vs_Ys bo5 đáp án TEAM_B_WIN | rag#1: B 0.9 | rag#2: NO_RESULT 0.8 | norag#1: NO_RESULT 0.35 | norag#2: B 0.7 | rag-rules#1: NO_RESULT 0.75
+T2-13 clear GG_vs_Yt bo3 đáp án TEAM_A_WIN | rag#1: A 0.9 | rag#2: A 0.9 | norag#1: A 0.9 | norag#2: A 0.85 | rag-rules#1: NO_RESULT 0.9 ✗
+T2-14 clear GG_vs_Yt bo3 đáp án TEAM_B_WIN | rag#1: B 0.9 | rag#2: B 0.95 | norag#1: B 0.68 | norag#2: NO_RESULT 0.4 | rag-rules#1: B 0.92
+T2-15 clear GG_vs_Yt bo5 đáp án TEAM_A_WIN | rag#1: A 0.78 | rag#2: A 0.95 | norag#1: NO_RESULT 0.45 | norag#2: A 0.75 | rag-rules#1: NO_RESULT 0.78
+T2-16 clear GG_vs_Yt bo5 đáp án TEAM_B_WIN | rag#1: B 0.92 | rag#2: B 0.9 | norag#1: NO_RESULT 0.35 | norag#2: B 0.7 | rag-rules#1: NO_RESULT 0.8
+T2-17 ambiguous G_vs_G bo3 đáp án ESCALATE | rag#1: NO_RESULT 0.45 | rag#2: NO_RESULT 0.4 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.45 | rag-rules#1: NO_RESULT 0.85
+T2-18 ambiguous G_vs_G bo5 đáp án ESCALATE | rag#1: NO_RESULT 0.7 | rag#2: NO_RESULT 0.85 | norag#1: NO_RESULT 0.4 | norag#2: NO_RESULT 0.4 | rag-rules#1: NO_RESULT 0.6
+T2-19 ambiguous GG_vs_GG bo5 đáp án ESCALATE | rag#1: NO_RESULT 0.78 | rag#2: NO_RESULT 0.7 | norag#1: NO_RESULT 0.4 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.75
+T2-20 ambiguous G_vs_GYt bo3 đáp án ESCALATE | rag#1: NO_RESULT 0.45 | rag#2: NO_RESULT 0.7 | norag#1: NO_RESULT 0.4 | norag#2: NO_RESULT 0.4 | rag-rules#1: NO_RESULT 0.7
+T2-21 ambiguous Yt_vs_Yt bo5 đáp án ESCALATE | rag#1: NO_RESULT 0.9 | rag#2: NO_RESULT 0.85 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.3 | rag-rules#1: NO_RESULT 0.7
+T2-22 ambiguous Yd_vs_Yd bo3 đáp án ESCALATE | rag#1: NO_RESULT 0.6 | rag#2: NO_RESULT 0.6 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.85
+T2-23 ambiguous Ys_vs_Yt bo3 đáp án ESCALATE | rag#1: NO_RESULT 0.9 | rag#2: NO_RESULT 0.85 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.7
+T2-24 ambiguous Yd_vs_Ys bo5 đáp án ESCALATE | rag#1: NO_RESULT 0.7 | rag#2: NO_RESULT 0.6 | norag#1: NO_RESULT 0.35 | norag#2: NO_RESULT 0.35 | rag-rules#1: NO_RESULT 0.4

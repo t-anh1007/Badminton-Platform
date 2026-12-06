@@ -1,0 +1,37 @@
+{
+ "trong-tran (20:35)": {
+  "ok": 130,
+  "n": 130,
+  "levels": {
+   "green": 130
+  }
+ },
+ "truoc-gio-bat-dau 2h": {
+  "ok": 130,
+  "n": 130,
+  "levels": {
+   "red": 130
+  }
+ },
+ "sau-khi-ket-thuc 3h": {
+  "ok": 130,
+  "n": 130,
+  "levels": {
+   "yellow": 130
+  }
+ },
+ "bien-30-phut-truoc (18:35)": {
+  "ok": 130,
+  "n": 130,
+  "levels": {
+   "green": 130
+  }
+ },
+ "khong-co-EXIF": {
+  "ok": 130,
+  "n": 130,
+  "levels": {
+   "yellow": 130
+  }
+ }
+}

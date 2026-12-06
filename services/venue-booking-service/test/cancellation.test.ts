@@ -3,7 +3,7 @@ import request from 'supertest';
 import { prisma } from '../src/lib/prisma.js';
 import { createApp } from '../src/app.js';
 import { CANCELLATION_POLICY } from '../src/domain/cancellationPolicy.js';
-import { createApprovedProvider, createVenueWithCourt, fakeUserId, signTestAccessToken } from './helpers.js';
+import { createApprovedProvider, createVenueWithCourt, fakeUserId, makeCourtSearchable, signTestAccessToken } from './helpers.js';
 import { createHold } from '../src/domain/hold.js';
 import { vietnamDateIdentifier, vietnamWeekday } from '../src/lib/vietnamTime.js';
 
@@ -49,8 +49,9 @@ describe('BOK-09 — Người chơi hủy booking', () => {
   it('hủy booking đang giữ chỗ thì xóa booking tạm, giải phóng hold và không lưu lịch sử', async () => {
     const playerId = fakeUserId();
     const provider = await createApprovedProvider(fakeUserId());
-    const { court } = await createVenueWithCourt(provider.id);
+    const { court } = await makeCourtSearchable(provider.id);
     const startAt = new Date(Date.now() + 24 * 3_600_000);
+    startAt.setUTCMinutes(0, 0, 0); // tròn giờ để slot 1 giờ không vượt qua nửa đêm
     const hold = await createHold(playerId, {
       courtId: court.id,
       startAt,

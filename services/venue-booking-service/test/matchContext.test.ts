@@ -71,10 +71,18 @@ describe('matchmaking booking context contract', () => {
         provider: { create: { id: providerId, userId: providerUserId, orgName: 'P' } } } } } },
     } });
     bookingIds.push(booking.id);
-    const single = await request(app).get(`/internal/bookings/${booking.id}/match-context`).expect(200);
+    const single = await request(app).get(`/internal/bookings/${booking.id}/match-context`)
+      .set('x-internal-service-token', process.env.INTERNAL_SERVICE_TOKEN!).expect(200);
     expect(single.body).toMatchObject({ providerUserId, provinceCode: 'da-nang' });
-    const batch = await request(app).post('/internal/bookings/match-contexts').send({ bookingIds: [booking.id] }).expect(200);
+    const batch = await request(app).post('/internal/bookings/match-contexts')
+      .set('x-internal-service-token', process.env.INTERNAL_SERVICE_TOKEN!).send({ bookingIds: [booking.id] }).expect(200);
     expect(batch.body.contexts[0]).toMatchObject({ providerUserId, provinceCode: 'da-nang' });
+    // Một id hỏng không làm hỏng cả lô; thiếu token nội bộ thì bị từ chối.
+    const mixed = await request(app).post('/internal/bookings/match-contexts')
+      .set('x-internal-service-token', process.env.INTERNAL_SERVICE_TOKEN!).send({ bookingIds: ['khong-phai-uuid', booking.id] }).expect(200);
+    expect(mixed.body.contexts[0]).toBeNull();
+    expect(mixed.body.contexts[1]).toMatchObject({ providerUserId });
+    await request(app).get(`/internal/bookings/${booking.id}/match-context`).expect(401);
   });
 
   it('returns booking display references only to an authenticated internal caller', async () => {
@@ -190,6 +198,7 @@ describe('matchmaking booking context contract', () => {
 
     const response = await request(app)
       .get(`/internal/bookings/${booking.id}/match-context`)
+      .set('x-internal-service-token', process.env.INTERNAL_SERVICE_TOKEN!)
       .expect(200);
 
     expect(response.body).toMatchObject({

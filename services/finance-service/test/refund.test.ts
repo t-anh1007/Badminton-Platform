@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, it } from 'vitest';
-import * as eventConsumer from '../src/lib/eventConsumer.js';
+import * as eventConsumer from '../src/events/eventConsumer.js';
 import { prisma } from '../src/lib/prisma.js';
 import { randomUUID } from 'node:crypto';
 import { recordBookingRevenue } from '../src/domain/revenue.js';

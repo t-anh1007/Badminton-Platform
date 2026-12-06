@@ -1,0 +1,113 @@
+# SD-016b — UC16b Giải quyết tranh chấp kết quả trận
+# Nguồn: docs/thesis/use-cases/thesis-short/UC16b-giai-quyet-tranh-chap-ket-qua.md; code: apps/web/src/components/result/dispute/DisputeFrames.tsx,
+# apps/web/src/pages/admin/AdminMatchResultsPage.tsx, services/matchmaking-service/src/routes (result-*, admin-decision),
+# domain/{resultLifecycle,disputeRulingJob}.ts; services/finance-service/src/domain/matchResult.ts.
+# Sự kiện qua RabbitMQ vẽ thành thông điệp gửi thẳng tới service nhận. Admin là actor phụ nên đặt bên phải như mẫu UC16 của PO.
+title UC16b - Giải quyết tranh chấp kết quả trận
+actor P Người chơi
+boundary UI DisputeFrames
+control GW API Gateway
+control MM Matchmaking Service
+entity MDB Matchmaking DB
+control AI AI (Gemini)
+control FIN Finance Service
+boundary AUI AdminMatchResultsPage
+actor A Admin
+
+banner Basic Flow — Phản đối "Tỉ số sai", nộp bằng chứng, công bố và chấp nhận kết quả tạm
+P -> UI : 1: Đội bị xử thua bấm "Phản đối", chọn "Tỉ số sai", bấm "Gửi phản đối"
+UI -> GW : 1.1: POST /matches/:matchId/result-responses/object { reason: score_wrong, claimVersion }
+GW -> MM : 1.1.1: Forward (chuyển tiếp)
+MM -> MDB : 1.1.1.1: Mở 2 giờ nộp ảnh bằng chứng, tạm khóa tiền & điểm của kèo
+MM --> GW : 200 { resultCase: evidence_window }
+deactivate GW MM MDB
+UI --> P : Hiển thị khung nộp bằng chứng & đồng hồ 2 giờ
+loop [Mỗi đội, trong 2 giờ]
+  P -> UI : 2: Nộp ảnh bằng chứng (đã tải lên kho riêng tư), bấm "Đội tôi đã nộp đủ"
+  UI -> GW : 2.1: POST /matches/:matchId/result-evidence/dispute, rồi /result-evidence/done
+  GW -> MM : 2.1.1: Forward (chuyển tiếp)
+  MM -> MDB : 2.1.1.1: Lưu bằng chứng, giữ kín tới khi hết giờ hoặc cả hai đội nộp đủ
+  MM --> GW : 200 { resultCase }
+  deactivate GW MM MDB
+end
+alt [Hết 2 giờ nộp bằng chứng]
+  UI --> P : Báo "Đã hết thời gian nộp bằng chứng.", xét với các ảnh đã nộp
+end
+MM -> AI : 3: Đọc tỉ số trên từng ảnh bằng chứng
+AI --> MM : Tỉ số từng ảnh
+deactivate AI
+MM -> MM : 3.1: Xếp mức từng ảnh (ảnh lạ chỉ bị loại riêng ảnh đó), xét theo luật bằng chứng
+alt [Chỉ một đội có ảnh hợp lệ]
+  MM -> MDB : 3.2: Kết quả tạm theo đội có ảnh hợp lệ
+else [Không đội nào có ảnh hợp lệ]
+  MM -> MDB : 3.2: Kết quả tạm "Không có kết quả"
+else [Cả hai đội có ảnh hợp lệ]
+  MM -> MM : 3.2: runPendingRulings() (tra luật thi đấu & các vụ đã xử trước đó)
+  MM -> AI : 3.3: proposeRuling() (đối chiếu ảnh với luật và tiền lệ)
+  AI --> MM : { outcome, reasons, citations, confidence }
+  alt [AI đủ chắc chắn]
+    MM -> MDB : 3.4: Lưu "Phán quyết tạm" của AI làm kết quả tạm
+  else [AI chưa đủ chắc chắn]
+    MM -> MDB : 3.4: Chuyển quản trị viên xem xét (A2)
+  end
+end
+MM -> MDB : 4: Công bố kết quả tạm kèm lý do, mở 6 giờ kháng nghị; outbox thông báo cả kèo
+deactivate MM MDB AI
+P -> UI : 5: Một người của đội bị xử thua bấm "Chấp nhận kết quả"
+UI -> GW : 5.1: POST /matches/:matchId/result-rulings/:rulingId/accept
+GW -> MM : 5.1.1: Forward (chuyển tiếp)
+MM -> MDB : 5.1.1.1: Chốt kết quả, cập nhật điểm; outbox MatchResultFinalized & thông báo cả kèo
+MM --> GW : 200 { resultCase: finalized }
+UI --> P : Hiển thị kết quả cuối
+MM -> FIN : 5.2: MatchResultFinalized (qua RabbitMQ): chia khoản giữ chờ kết quả
+deactivate P UI GW MM MDB FIN
+
+banner A1 — Hết 6 giờ không ai kháng nghị, hoặc đội bị xử thua kháng nghị (tại bước 5)
+alt [Hết 6 giờ không ai kháng nghị]
+  MM -> MM : 6: Bộ hẹn giờ: tự chốt theo kết quả tạm
+  MM -> MDB : 6.1: Chốt kết quả, cập nhật điểm; outbox MatchResultFinalized
+  MM -> FIN : 6.2: MatchResultFinalized (qua RabbitMQ): chia khoản giữ chờ kết quả
+else [Đội bị xử thua kháng nghị]
+  P -> UI : 7: Bấm "Kháng nghị", kèm tối đa 2 ảnh mới hoặc chọn điểm sai cụ thể
+  UI -> GW : 7.1: POST /matches/:matchId/result-appeals { rulingId, reason, pointedReason?, evidence[] (≤ 2) }
+  GW -> MM : 7.1.1: Forward (chuyển tiếp)
+  MM -> MDB : 7.1.1.1: Kiểm thời hạn 6 giờ & căn cứ kháng nghị
+  alt [Quá 6 giờ]
+    MM --> GW : 409 { code: RESULT_APPEAL_CLOSED }
+    UI --> P : Báo "Đã hết thời gian kháng nghị."
+  else [Kháng nghị không có căn cứ]
+    MM --> GW : 400 { code: RESULT_APPEAL_GROUNDS_REQUIRED }
+    UI --> P : Báo "Kháng nghị cần kèm ảnh mới hoặc chỉ ra điểm sai cụ thể trong lý do.", kháng nghị lại trong thời hạn
+  else [Hợp lệ]
+    MM -> MDB : 7.1.1.2: Chuyển hồ sơ vào hàng chờ quản trị viên (A2); outbox thông báo Admin
+    MM --> GW : 201 { appeal }
+    UI --> P : Báo đã gửi kháng nghị
+  end
+end
+deactivate P UI GW MM MDB FIN
+
+banner A2 — Admin phúc thẩm (kháng nghị, AI chưa đủ chắc chắn, "Không có trận", báo sự cố hoặc bản khai mức Đỏ)
+loop [Quá 48 giờ Admin chưa quyết định]
+  MM -> A : 8: Nhắc Admin xử lý hồ sơ (không tự chia tiền)
+end
+deactivate MM
+A -> AUI : 9: Mở hồ sơ
+AUI -> GW : 9.1: GET /matches/admin/result-cases/:caseId
+GW -> MM : 9.1.1: Forward (chuyển tiếp)
+MM -> MDB : 9.1.1.1: Đọc bản khai, ảnh, tỉ số AI đọc, kết quả tạm, kháng nghị
+MM --> GW : 200 { resultCase }
+deactivate GW MM MDB
+AUI --> A : Hiển thị hồ sơ
+A -> AUI : 10: Chọn kết quả cuối, nhập lý do
+AUI -> GW : 10.1: POST /matches/:matchId/admin-decision/preview
+GW -> MM : 10.1.1: Forward (chuyển tiếp)
+MM --> GW : 200 { ảnh hưởng tới tiền & điểm }
+deactivate GW MM
+AUI --> A : Hiển thị ảnh hưởng tới tiền và điểm
+A -> AUI : 11: Xác nhận hai bước
+AUI -> GW : 11.1: POST /matches/:matchId/admin-decision { outcome, reason, previewToken, confirm }
+GW -> MM : 11.1.1: Forward (chuyển tiếp)
+MM -> MDB : 11.1.1.1: Chốt theo quyết định của quản trị viên, cập nhật điểm; outbox MatchResultFinalized & thông báo cả kèo
+MM --> GW : 201 { decision }
+AUI --> A : Báo đã chốt kết quả cuối
+MM -> FIN : 11.2: MatchResultFinalized (qua RabbitMQ): chia khoản giữ chờ kết quả theo kết quả cuối

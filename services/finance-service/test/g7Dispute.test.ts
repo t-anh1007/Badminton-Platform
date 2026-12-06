@@ -1,7 +1,7 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma.js';
-import { createDispute, resolveDispute } from '../src/domain/dispute.js';
+import { createDispute, listEligibleDisputeBookings, resolveDispute } from '../src/domain/dispute.js';
 import { recordBookingRevenue } from '../src/domain/revenue.js';
 import { releaseBookingRevenue, releaseMatureRevenue } from '../src/domain/revenueRelease.js';
 import { refundCancelledBooking } from '../src/domain/refund.js';
@@ -35,6 +35,18 @@ describe('FIN-12 — gửi tranh chấp trong cửa sổ 24 giờ', () => {
     const revenue = await prisma.bookingRevenue.findUniqueOrThrow({ where: { bookingId: fixture.bookingId } });
     expect(revenue.releasedAt).toBeNull();
     expect((await prisma.wallet.findUniqueOrThrow({ where: { id: revenue.businessWalletId } })).pending).toBe(180000n);
+  });
+
+  it('lượt đặt sân trả bằng số dư ví cũng gửi được tranh chấp', async () => {
+    const bookingId = randomUUID(); const playerId = randomUUID();
+    const wallet = await prisma.wallet.create({ data: { userId: playerId, walletType: 'personal' } });
+    await prisma.ledgerEntry.create({ data: { walletId: wallet.id, amount: -200000n, type: 'payment', refType: 'booking', refId: bookingId, before: 200000n, after: 0n } });
+    await recordBookingRevenue(randomUUID(), {
+      bookingId, businessUserId: randomUUID(), venueId: randomUUID(), gross: '200000', endAt: new Date(Date.now() - 2 * 3_600_000).toISOString(), source: 'marketplace',
+    });
+    expect((await listEligibleDisputeBookings(playerId)).map((row) => row.bookingId)).toEqual([bookingId]);
+    const dispute = await createDispute(playerId, { bookingId, reason: 'Sân không đúng mô tả', contactPhone: CONTACT_PHONE, evidence: [] });
+    expect(dispute).toMatchObject({ bookingId, raiserUserId: playerId, status: 'open' });
   });
 
   it('AC-FIN-12-2/3: từ chối sau hạn và trước khi ca kết thúc', async () => {

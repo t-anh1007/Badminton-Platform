@@ -7,6 +7,8 @@ export interface AccountClient {
   getPublicMatchProfile(userId: string): Promise<PublicMatchProfile | null>;
   /** Endpoint nội bộ có sẵn của Account; dùng để làm giàu một trang BXH/lịch sử, không sao chép hồ sơ. */
   getPublicDisplayNames(userIds: string[]): Promise<PublicDisplayName[]>;
+  /** Lô hồ sơ công khai; người không hợp lệ bị bỏ khỏi kết quả. */
+  getPublicMatchProfiles?(userIds: string[]): Promise<PublicMatchProfile[]>;
   /** D58: tìm người chơi theo email để mời partner; null khi không có người chơi hợp lệ. */
   findPlayerIdByEmail?(email: string): Promise<string | null>;
   /** Mời bằng SĐT: chỉ khớp khi đúng một người chơi dùng số này. */
@@ -42,6 +44,16 @@ export class HttpAccountClient implements AccountClient {
     if (response.status === 409) return { error: 'ambiguous' as const };
     if (!response.ok) throw new Error(`account player phone lookup failed with ${response.status}`);
     return { userId: z.object({ userId: z.string().uuid() }).parse(await response.json()).userId };
+  }
+
+  async getPublicMatchProfiles(userIds: string[]) {
+    const unique = [...new Set(userIds)];
+    if (unique.length === 0) return [];
+    const response = await fetch(`${this.baseUrl}/internal/players/public-match-profiles`, {
+      method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ userIds: unique }),
+    });
+    if (!response.ok) throw new Error(`account public match profiles failed with ${response.status}`);
+    return z.object({ profiles: z.array(publicMatchProfileSchema) }).parse(await response.json()).profiles;
   }
 
   async getPublicDisplayNames(userIds: string[]) {

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { prisma } from '../lib/prisma.js';
 import { HttpAccountDisplayNameClient } from '../clients/account.js';
 import { activateMatchHold, createBookingFromHold, findPlayerScheduleConflicts, getMatchContext, getMatchContexts, getPaymentStatus, listAdminBookings, listMyBookings, listMyMatchSources, getMyBookingDetail, resolveMatchBooking } from '../domain/booking.js';
@@ -82,6 +82,7 @@ bookingRouter.post(
 // FIN-03/04/06). Không qua gateway công khai, không cần requireAuth người chơi.
 bookingRouter.get(
   '/internal/bookings/:id/payment-status',
+  requireInternalService,
   h(async (req, res) => {
     const status = await getPaymentStatus(req.params.id!);
     res.status(200).json(status);
@@ -90,6 +91,7 @@ bookingRouter.get(
 
 bookingRouter.get(
   '/internal/bookings/:id/match-context',
+  requireInternalService,
   h(async (req, res) => {
     res.status(200).json(await getMatchContext(req.params.id!));
   }),
@@ -97,9 +99,14 @@ bookingRouter.get(
 
 bookingRouter.post(
   '/internal/bookings/match-contexts',
+  requireInternalService,
   h(async (req, res) => {
-    const { bookingIds } = z.object({ bookingIds: z.array(z.string().uuid()).min(1).max(500) }).parse(req.body);
-    res.status(200).json({ contexts: await getMatchContexts(bookingIds) });
+    const { bookingIds } = z.object({ bookingIds: z.array(z.string()).min(1).max(500) }).parse(req.body);
+    // Id không phải uuid trả null tại đúng vị trí, không làm hỏng cả lô.
+    const isUuid = (id: string) => z.string().uuid().safeParse(id).success;
+    const contexts = await getMatchContexts(bookingIds.filter(isUuid));
+    let next = 0;
+    res.status(200).json({ contexts: bookingIds.map((id) => (isUuid(id) ? contexts[next++] : null)) });
   }),
 );
 

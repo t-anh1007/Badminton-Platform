@@ -1,0 +1,42 @@
+@startuml st-01-booking
+' State machine — Booking (lượt đặt sân). Ma trận chuyển trạng thái: docs/thesis/state-machines.md (ST-01).
+' Nguồn: venue-booking-service prisma/schema.prisma (BookingStatus, CancellationReason),
+' domain/booking.ts, cancellation.ts, internalBooking.ts, lib/eventConsumer.ts, domain/operationalShutdown.ts.
+skinparam shadowing false
+skinparam defaultFontName Arial
+hide empty description
+
+state "Đang giữ chỗ\n(held)" as held
+state "Đã xác nhận\n(confirmed)" as confirmed
+state "Hoàn thành\n(completed)" as completed
+state "Đã hủy\n(cancelled)" as cancelled
+
+[*] --> held : Tạo booking từ giữ chỗ\n(đặt sân UC09 / tạo kèo UC14)
+[*] --> confirmed : Chủ sân ghi booking tại quầy\n(source = internal)
+
+held --> confirmed : PaymentCompleted\n[còn hạn giữ chỗ, sân nhận lịch]\n/ xóa hold, phát BookingConfirmed
+held --> confirmed : Chốt kèo đủ người\n[giữ chỗ kèo còn hiệu lực]
+held --> cancelled : Hết hạn giữ chỗ\n(tác vụ nền / khi hỏi trạng thái thanh toán)
+held --> cancelled : Tiền về muộn\n/ phát PaymentTooLate
+held --> cancelled : Chốt kèo thiếu người / thu hồi;\nsân ngừng hoạt động
+held --> [*] : Người chơi "Đổi khung giờ"\n/ xóa booking và hold
+
+confirmed --> confirmed : Chủ sân đổi sân con\n[chưa tới giờ bắt đầu]
+confirmed --> cancelled : Người chơi hủy [chưa bắt đầu]\n/ hoàn theo chính sách (self)
+confirmed --> cancelled : Chủ sân hủy / Admin hủy / sân ngừng hoạt động\n/ hoàn 100% (provider_fault, platform_admin)
+confirmed --> completed : Tới giờ kết thúc ca\n[không thuộc đợt hủy do ngừng hoạt động]\n/ phát BookingCompleted
+
+completed --> [*]
+cancelled --> [*]
+
+note right of completed
+  Tranh chấp giao dịch trong 24 giờ (UC13)
+  và chuyển doanh thu thuộc finance-service,
+  không đổi trạng thái booking.
+end note
+
+note bottom of cancelled
+  Booking đã hủy không được phục hồi
+  (BR-BOK-04, D55).
+end note
+@enduml

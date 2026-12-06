@@ -15,7 +15,7 @@ describe('COURTIN design-system source contract', () => {
   });
 
   it('does not leave expiring Figma asset URLs in the runtime source', () => {
-    const sources = ['src/pages/HomePage.tsx', 'src/pages/VenueListPage.tsx', 'src/pages/CommunityPage.tsx'].map(readSource).join('\n');
+    const sources = ['src/features/home/HomePage.tsx', 'src/features/venues/VenueListPage.tsx', 'src/features/community/CommunityPage.tsx'].map(readSource).join('\n');
     expect(sources).not.toContain('figma.com/api/mcp');
   });
 });

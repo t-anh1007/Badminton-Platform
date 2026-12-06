@@ -23,7 +23,7 @@ badge Featured/Bookable, rating chip); (3) carousel **Discover Games**; (4) lư�
   slogan dự án nếu muốn giữ nét, hoặc bỏ để tối giản.
 
 ## Route
-`/` — công khai. Đã có `HomePage` (`apps/web/src/pages/HomePage.tsx`) → re-layout.
+`/` — công khai. Đã có `HomePage` (`apps/web/src/features/home/HomePage.tsx`) → re-layout.
 
 ## Bố cục (section theo thứ tự)
 

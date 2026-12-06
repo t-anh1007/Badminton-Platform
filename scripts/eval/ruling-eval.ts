@@ -7,9 +7,9 @@ import { fileURLToPath } from 'node:url';
 import {
   parseChain, proposeRuling, resetCircuitBreaker, runChain, type ChainLink, type Ruling, type RulingEvidence,
 } from '../../packages/ai/src/index.js';
-import { searchKnowledge } from '../../services/matchmaking-service/src/domain/knowledge.js';
-import { knowledgeQuery } from '../../services/matchmaking-service/src/domain/disputeRulingJob.js';
-import { aiChainsFromEnv } from '../../services/matchmaking-service/src/lib/aiClients.js';
+import { searchKnowledge } from '../../services/matchmaking-service/src/domain/ai/knowledge.js';
+import { knowledgeQuery } from '../../services/matchmaking-service/src/domain/result/disputeRulingJob.js';
+import { aiChainsFromEnv } from '../../services/matchmaking-service/src/clients/ai.js';
 import { prisma } from '../../services/matchmaking-service/src/lib/prisma.js';
 
 interface Sample { id: string; summary: string; evidence: RulingEvidence[]; outcome: Ruling['outcome'] }

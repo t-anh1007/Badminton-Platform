@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { startAccountLockedConsumption } from '../src/lib/accountLockedConsumer.js';
+import { startAccountLockedConsumption } from '../src/events/accountLockedConsumer.js';
 
 describe('AccountLocked RabbitMQ consumer', () => {
   it('rejects malformed messages without requeueing them forever', async () => {

@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_Proc_RutTien" targetNamespace="http://courtin.local/bpmn">
+<bpmn:collaboration id="Collab_Proc_RutTien"><bpmn:participant id="Pool_Proc_RutTien" name="TO-BE — Rút tiền và đối soát SePay" processRef="Proc_RutTien"/></bpmn:collaboration>
+<bpmn:process id="Proc_RutTien" isExecutable="false">
+<bpmn:laneSet id="LaneSet_Proc_RutTien">
+<bpmn:lane id="L_nd" name="Người dùng (Người chơi / Chủ sân)"><bpmn:flowNodeRef>S</bpmn:flowNodeRef><bpmn:flowNodeRef>T_req</bpmn:flowNodeRef><bpmn:flowNodeRef>E_rev</bpmn:flowNodeRef><bpmn:flowNodeRef>E_done</bpmn:flowNodeRef><bpmn:flowNodeRef>LT</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="L_ht" name="Hệ thống"><bpmn:flowNodeRef>T_chk</bpmn:flowNodeRef><bpmn:flowNodeRef>G_ok</bpmn:flowNodeRef><bpmn:flowNodeRef>T_hold</bpmn:flowNodeRef><bpmn:flowNodeRef>G_who</bpmn:flowNodeRef><bpmn:flowNodeRef>T_rev</bpmn:flowNodeRef><bpmn:flowNodeRef>T_sig</bpmn:flowNodeRef><bpmn:flowNodeRef>G_match</bpmn:flowNodeRef><bpmn:flowNodeRef>T_payout</bpmn:flowNodeRef><bpmn:flowNodeRef>T_part</bpmn:flowNodeRef><bpmn:flowNodeRef>G_part</bpmn:flowNodeRef><bpmn:flowNodeRef>T_fin</bpmn:flowNodeRef><bpmn:flowNodeRef>E_fin</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="L_ad" name="Admin"><bpmn:flowNodeRef>LC</bpmn:flowNodeRef><bpmn:flowNodeRef>T_pay</bpmn:flowNodeRef><bpmn:flowNodeRef>T_queue</bpmn:flowNodeRef><bpmn:flowNodeRef>G_rec</bpmn:flowNodeRef><bpmn:flowNodeRef>T_oos</bpmn:flowNodeRef><bpmn:flowNodeRef>E_oos</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="L_sp" name="HTTT SePay"><bpmn:flowNodeRef>T_hook</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S" name="Cần rút tiền về ngân hàng"><bpmn:outgoing>f01</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="T_req" name="Nhập số tiền, tài khoản nhận; gửi yêu cầu"><bpmn:incoming>f01</bpmn:incoming><bpmn:incoming>f04</bpmn:incoming><bpmn:outgoing>f02</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="T_chk" name="Khóa ví; kiểm ≥ 10.000đ, không có yêu cầu đang xử lý, đủ số dư"><bpmn:documentation>Ví cá nhân: miễn phí 1.000.000đ/ngày, phần vượt phí 1% trừ vào tiền nhận (D59). Ví kinh doanh: không phí, chỉ phần khả dụng.</bpmn:documentation><bpmn:incoming>f02</bpmn:incoming><bpmn:outgoing>f03</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="G_ok" name="Hợp lệ?"><bpmn:incoming>f03</bpmn:incoming><bpmn:outgoing>f04</bpmn:outgoing><bpmn:outgoing>f05</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="T_hold" name="Tạo yêu cầu Chờ chi, mã WD…; khả dụng → tạm giữ; báo Admin"><bpmn:incoming>f05</bpmn:incoming><bpmn:outgoing>f06</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="G_who" name="Xử lý yêu cầu?"><bpmn:incoming>f06</bpmn:incoming><bpmn:outgoing>f07</bpmn:outgoing><bpmn:outgoing>f09</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:intermediateCatchEvent id="LC" name="Chuyển bù"><bpmn:outgoing>f10</bpmn:outgoing><bpmn:linkEventDefinition id="LC_def" name="Chuyển bù"/></bpmn:intermediateCatchEvent>
+<bpmn:serviceTask id="T_rev" name="Tạm giữ → khả dụng, hoàn phí; Đã từ chối (có lý do)"><bpmn:incoming>f07</bpmn:incoming><bpmn:outgoing>f08</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:endEvent id="E_rev" name="Yêu cầu bị hủy / từ chối"><bpmn:incoming>f08</bpmn:incoming></bpmn:endEvent>
+<bpmn:userTask id="T_pay" name="Chuyển khoản tay, nội dung = mã rút"><bpmn:documentation>Chi từ tài khoản ngoài SePay: Admin nhập mã tham chiếu, lý do, xác nhận hai bước; hệ thống ghi payout, không có webhook (D51).</bpmn:documentation><bpmn:incoming>f09</bpmn:incoming><bpmn:incoming>f10</bpmn:incoming><bpmn:outgoing>f11</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="T_hook" name="Gửi webhook tiền ra (HMAC)"><bpmn:incoming>f11</bpmn:incoming><bpmn:outgoing>f12</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:serviceTask id="T_sig" name="Kiểm chữ ký, bỏ qua trùng; trích mã WD, so số tiền"><bpmn:incoming>f12</bpmn:incoming><bpmn:outgoing>f13</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="G_match" name="Khớp mã và đúng số còn lại?"><bpmn:incoming>f13</bpmn:incoming><bpmn:outgoing>f14</bpmn:outgoing><bpmn:outgoing>f16</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="T_payout" name="Ghi payout, trừ tạm giữ; Đã chi; thông báo"><bpmn:incoming>f14</bpmn:incoming><bpmn:incoming>f18</bpmn:incoming><bpmn:outgoing>f15</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:endEvent id="E_done" name="Tiền về tài khoản người dùng"><bpmn:incoming>f15</bpmn:incoming></bpmn:endEvent>
+<bpmn:userTask id="T_queue" name="Xem giao dịch chưa khớp trong hàng chờ đối soát"><bpmn:incoming>f16</bpmn:incoming><bpmn:outgoing>f17</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="G_rec" name="Cách xử lý?"><bpmn:incoming>f17</bpmn:incoming><bpmn:outgoing>f18</bpmn:outgoing><bpmn:outgoing>f19</bpmn:outgoing><bpmn:outgoing>f20</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="T_part" name="Ghi payout số thực chi; Đã chi một phần"><bpmn:incoming>f19</bpmn:incoming><bpmn:outgoing>f22</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="T_oos" name="Gán tiền vào cho người dùng / đánh dấu ngoài phạm vi (có lý do)"><bpmn:incoming>f20</bpmn:incoming><bpmn:outgoing>f21</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="E_oos" name="Giao dịch đã giải trình"><bpmn:incoming>f21</bpmn:incoming></bpmn:endEvent>
+<bpmn:exclusiveGateway id="G_part" name="Chuyển bù hay chốt?"><bpmn:incoming>f22</bpmn:incoming><bpmn:outgoing>f23</bpmn:outgoing><bpmn:outgoing>f24</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:intermediateThrowEvent id="LT" name="Chuyển bù"><bpmn:incoming>f23</bpmn:incoming><bpmn:linkEventDefinition id="LT_def" name="Chuyển bù"/></bpmn:intermediateThrowEvent>
+<bpmn:serviceTask id="T_fin" name="Phần còn lại về khả dụng; Đã chi"><bpmn:incoming>f24</bpmn:incoming><bpmn:outgoing>f25</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:endEvent id="E_fin" name="Chốt ở mức đã chi"><bpmn:incoming>f25</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="f01" name="" sourceRef="S" targetRef="T_req"/>
+<bpmn:sequenceFlow id="f02" name="" sourceRef="T_req" targetRef="T_chk"/>
+<bpmn:sequenceFlow id="f03" name="" sourceRef="T_chk" targetRef="G_ok"/>
+<bpmn:sequenceFlow id="f04" name="[không]" sourceRef="G_ok" targetRef="T_req"/>
+<bpmn:sequenceFlow id="f05" name="[có]" sourceRef="G_ok" targetRef="T_hold"/>
+<bpmn:sequenceFlow id="f06" name="" sourceRef="T_hold" targetRef="G_who"/>
+<bpmn:sequenceFlow id="f07" name="[người dùng hủy / Admin từ chối]" sourceRef="G_who" targetRef="T_rev"/>
+<bpmn:sequenceFlow id="f08" name="" sourceRef="T_rev" targetRef="E_rev"/>
+<bpmn:sequenceFlow id="f09" name="[Admin chi tiền]" sourceRef="G_who" targetRef="T_pay"/>
+<bpmn:sequenceFlow id="f10" name="" sourceRef="LC" targetRef="T_pay"/>
+<bpmn:sequenceFlow id="f11" name="" sourceRef="T_pay" targetRef="T_hook"/>
+<bpmn:sequenceFlow id="f12" name="" sourceRef="T_hook" targetRef="T_sig"/>
+<bpmn:sequenceFlow id="f13" name="" sourceRef="T_sig" targetRef="G_match"/>
+<bpmn:sequenceFlow id="f14" name="[có]" sourceRef="G_match" targetRef="T_payout"/>
+<bpmn:sequenceFlow id="f15" name="" sourceRef="T_payout" targetRef="E_done"/>
+<bpmn:sequenceFlow id="f16" name="[không]" sourceRef="G_match" targetRef="T_queue"/>
+<bpmn:sequenceFlow id="f17" name="" sourceRef="T_queue" targetRef="G_rec"/>
+<bpmn:sequenceFlow id="f18" name="[gán đúng số còn lại / chi vượt]" sourceRef="G_rec" targetRef="T_payout"/>
+<bpmn:sequenceFlow id="f19" name="[chi thiếu]" sourceRef="G_rec" targetRef="T_part"/>
+<bpmn:sequenceFlow id="f20" name="[không thuộc yêu cầu rút]" sourceRef="G_rec" targetRef="T_oos"/>
+<bpmn:sequenceFlow id="f21" name="" sourceRef="T_oos" targetRef="E_oos"/>
+<bpmn:sequenceFlow id="f22" name="" sourceRef="T_part" targetRef="G_part"/>
+<bpmn:sequenceFlow id="f23" name="[chuyển bù]" sourceRef="G_part" targetRef="LT"/>
+<bpmn:sequenceFlow id="f24" name="[chốt mức đã chi]" sourceRef="G_part" targetRef="T_fin"/>
+<bpmn:sequenceFlow id="f25" name="" sourceRef="T_fin" targetRef="E_fin"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diag_Proc_RutTien"><bpmndi:BPMNPlane id="Plane_Proc_RutTien" bpmnElement="Collab_Proc_RutTien">
+<bpmndi:BPMNShape id="Pool_Proc_RutTien_di" bpmnElement="Pool_Proc_RutTien" isHorizontal="true"><dc:Bounds x="160" y="80" width="2920" height="600"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_nd_di" bpmnElement="L_nd" isHorizontal="true"><dc:Bounds x="190" y="80" width="2890" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_ht_di" bpmnElement="L_ht" isHorizontal="true"><dc:Bounds x="190" y="230" width="2890" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_ad_di" bpmnElement="L_ad" isHorizontal="true"><dc:Bounds x="190" y="380" width="2890" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_sp_di" bpmnElement="L_sp" isHorizontal="true"><dc:Bounds x="190" y="530" width="2890" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="262" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="220" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_req_di" bpmnElement="T_req"><dc:Bounds x="390" y="115" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_chk_di" bpmnElement="T_chk"><dc:Bounds x="560" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_ok_di" bpmnElement="G_ok" isMarkerVisible="true"><dc:Bounds x="765" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="730" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_hold_di" bpmnElement="T_hold"><dc:Bounds x="900" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_who_di" bpmnElement="G_who" isMarkerVisible="true"><dc:Bounds x="1105" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1070" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="LC_di" bpmnElement="LC"><dc:Bounds x="1112" y="437" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1070" y="477" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_rev_di" bpmnElement="T_rev"><dc:Bounds x="1240" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_rev_di" bpmnElement="E_rev"><dc:Bounds x="1452" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1410" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_pay_di" bpmnElement="T_pay"><dc:Bounds x="1240" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_hook_di" bpmnElement="T_hook"><dc:Bounds x="1410" y="565" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_sig_di" bpmnElement="T_sig"><dc:Bounds x="1580" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_match_di" bpmnElement="G_match" isMarkerVisible="true"><dc:Bounds x="1785" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1750" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_payout_di" bpmnElement="T_payout"><dc:Bounds x="1920" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_done_di" bpmnElement="E_done"><dc:Bounds x="2132" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2090" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_queue_di" bpmnElement="T_queue"><dc:Bounds x="1920" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_rec_di" bpmnElement="G_rec" isMarkerVisible="true"><dc:Bounds x="2125" y="430" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2090" y="484" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_part_di" bpmnElement="T_part"><dc:Bounds x="2260" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_oos_di" bpmnElement="T_oos"><dc:Bounds x="2260" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_oos_di" bpmnElement="E_oos"><dc:Bounds x="2472" y="437" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2430" y="477" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_part_di" bpmnElement="G_part" isMarkerVisible="true"><dc:Bounds x="2465" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2430" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="LT_di" bpmnElement="LT"><dc:Bounds x="2642" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2600" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_fin_di" bpmnElement="T_fin"><dc:Bounds x="2600" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_fin_di" bpmnElement="E_fin"><dc:Bounds x="2812" y="287" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2770" y="327" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="f01_di" bpmnElement="f01"><di:waypoint x="298" y="155"/><di:waypoint x="390" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f02_di" bpmnElement="f02"><di:waypoint x="450" y="195"/><di:waypoint x="450" y="305"/><di:waypoint x="560" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f03_di" bpmnElement="f03"><di:waypoint x="680" y="305"/><di:waypoint x="765" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f04_di" bpmnElement="f04"><di:waypoint x="790" y="280"/><di:waypoint x="790" y="155"/><di:waypoint x="510" y="155"/><bpmndi:BPMNLabel><dc:Bounds x="794" y="133" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f05_di" bpmnElement="f05"><di:waypoint x="815" y="305"/><di:waypoint x="900" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="904" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f06_di" bpmnElement="f06"><di:waypoint x="1020" y="305"/><di:waypoint x="1105" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f07_di" bpmnElement="f07"><di:waypoint x="1155" y="305"/><di:waypoint x="1240" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="1244" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f08_di" bpmnElement="f08"><di:waypoint x="1300" y="265"/><di:waypoint x="1300" y="155"/><di:waypoint x="1452" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f09_di" bpmnElement="f09"><di:waypoint x="1130" y="330"/><di:waypoint x="1130" y="455"/><di:waypoint x="1240" y="455"/><bpmndi:BPMNLabel><dc:Bounds x="1134" y="433" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="1148" y="455"/><di:waypoint x="1240" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1300" y="495"/><di:waypoint x="1300" y="605"/><di:waypoint x="1410" y="605"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="1470" y="565"/><di:waypoint x="1470" y="305"/><di:waypoint x="1580" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1700" y="305"/><di:waypoint x="1785" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f14_di" bpmnElement="f14"><di:waypoint x="1835" y="305"/><di:waypoint x="1920" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="1924" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f15_di" bpmnElement="f15"><di:waypoint x="1980" y="265"/><di:waypoint x="1980" y="155"/><di:waypoint x="2132" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f16_di" bpmnElement="f16"><di:waypoint x="1810" y="330"/><di:waypoint x="1810" y="455"/><di:waypoint x="1920" y="455"/><bpmndi:BPMNLabel><dc:Bounds x="1814" y="433" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f17_di" bpmnElement="f17"><di:waypoint x="2040" y="455"/><di:waypoint x="2125" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f18_di" bpmnElement="f18"><di:waypoint x="2150" y="430"/><di:waypoint x="2150" y="305"/><di:waypoint x="2040" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="2154" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f19_di" bpmnElement="f19"><di:waypoint x="2150" y="430"/><di:waypoint x="2150" y="305"/><di:waypoint x="2260" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="2154" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f20_di" bpmnElement="f20"><di:waypoint x="2175" y="455"/><di:waypoint x="2260" y="455"/><bpmndi:BPMNLabel><dc:Bounds x="2264" y="433" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f21_di" bpmnElement="f21"><di:waypoint x="2380" y="455"/><di:waypoint x="2472" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f22_di" bpmnElement="f22"><di:waypoint x="2380" y="305"/><di:waypoint x="2465" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f23_di" bpmnElement="f23"><di:waypoint x="2490" y="280"/><di:waypoint x="2490" y="155"/><di:waypoint x="2642" y="155"/><bpmndi:BPMNLabel><dc:Bounds x="2494" y="133" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f24_di" bpmnElement="f24"><di:waypoint x="2515" y="305"/><di:waypoint x="2600" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="2604" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f25_di" bpmnElement="f25"><di:waypoint x="2720" y="305"/><di:waypoint x="2812" y="305"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

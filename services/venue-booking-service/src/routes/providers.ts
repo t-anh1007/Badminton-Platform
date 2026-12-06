@@ -1,9 +1,10 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { getProviderSelf, listProviders, registerProvider, approveProvider, rejectProvider } from '../domain/provider.js';
 import { getManagedVenueDetail, listManagedVenues } from '../domain/venue.js';
+import { getManagedVenueDemand } from '../domain/demand.js';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 
 export function createProviderRouter(resolveStorage: () => ObjectStorageClient) {
@@ -37,6 +38,12 @@ providerRouter.get('/me/venues', requireAuth, h(async (req, res) => {
   res.status(200).json(await listManagedVenues(userId, resolveStorage()));
 }));
 
+// F-05 — báo cáo khung giờ ế cho chủ sân.
+providerRouter.get('/me/venues/:id/demand', requireAuth, h(async (req, res) => {
+  const userId = (req as AuthenticatedRequest).user!.id;
+  res.status(200).json(await getManagedVenueDemand(userId, req.params.id!));
+}));
+
 providerRouter.get('/me/venues/:id', requireAuth, h(async (req, res) => {
   const userId = (req as AuthenticatedRequest).user!.id;
   res.status(200).json(await getManagedVenueDetail(userId, req.params.id!, resolveStorage()));
@@ -60,7 +67,7 @@ providerRouter.post(
   requireAuth,
   requireRole('admin'),
   h(async (req, res) => {
-    await approveProvider(req.params.id!);
+    await approveProvider(req.params.id!, (req as AuthenticatedRequest).user!.id);
     res.status(200).json({ message: 'Đã duyệt hồ sơ.' });
   }),
 );
@@ -71,7 +78,7 @@ providerRouter.post(
   requireRole('admin'),
   h(async (req, res) => {
     const { reason } = decisionSchema.parse(req.body);
-    await rejectProvider(req.params.id!, reason ?? '');
+    await rejectProvider(req.params.id!, reason ?? '', (req as AuthenticatedRequest).user!.id);
     res.status(200).json({ message: 'Đã từ chối hồ sơ.' });
   }),
 );

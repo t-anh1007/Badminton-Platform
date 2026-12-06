@@ -23,6 +23,15 @@ export function vietnamMinuteOfDay(value: Date): number {
   return vietnam.getUTCHours() * 60 + vietnam.getUTCMinutes();
 }
 
+/** "dd/MM HH:mm–HH:mm, …" (tối đa 3 lượt) để câu báo chặn liệt kê đúng lịch bị vướng. */
+export function describeBookingSlots(bookings: Array<{ startAt: Date; endAt: Date }>): string {
+  const pad = (n: number) => String(n).padStart(2, '0');
+  const clock = (d: Date) => { const m = vietnamMinuteOfDay(d); return `${pad(Math.floor(m / 60))}:${pad(m % 60)}`; };
+  const day = (d: Date) => { const v = vietnamDateIdentifier(d); return `${pad(v.getUTCDate())}/${pad(v.getUTCMonth() + 1)}`; };
+  const shown = bookings.slice(0, 3).map((b) => `${day(b.startAt)} ${clock(b.startAt)}–${clock(b.endAt)}`).join(', ');
+  return bookings.length > 3 ? `${shown} và ${bookings.length - 3} lượt khác` : shown;
+}
+
 export function vietnamWeekday(value: Date): number {
   return shiftedToVietnam(value).getUTCDay();
 }

@@ -12,7 +12,7 @@ import {
   readResultEvidence,
   sweepResultEvidenceRetention,
   type VerifiedResultEvidence,
-} from '../src/domain/resultEvidence.js';
+} from '../src/domain/result/resultEvidence.js';
 
 const CHECKSUM = Buffer.alloc(32, 1).toString('base64');
 const OTHER_CHECKSUM = Buffer.alloc(32, 2).toString('base64');

@@ -4,8 +4,8 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { declareTier, getOwnPassport } from '../src/domain/passport.js';
-import { handleRatingCorrectionApproved, handleRatingPeriodReady } from '../src/lib/ratingEventConsumer.js';
+import { declareTier, getOwnPassport } from '../src/domain/passport/passport.js';
+import { handleRatingCorrectionApproved, handleRatingPeriodReady } from '../src/events/ratingEventConsumer.js';
 
 const app = createApp();
 const createdUsers = new Set<string>();
@@ -363,9 +363,9 @@ describe('G4 review — leaderboard visibility follows the current season rule',
       const own = await getOwnPassport(user.userId, now);
       expect(own.singles?.leaderboardVisible).toBe(true);
       expect(own.singles?.season).toEqual({ matchesPlayed: 5, wins: 3, currentWinStreak: 2, points: 0 });
-      // Chưa khóa hạng đấu: hạng dự kiến theo điểm kinh nghiệm gốc (1599,6 hiển thị 1600 nhưng vẫn Không chuyên).
+      // Chưa khóa hạng đấu: hạng dự kiến theo điểm kinh nghiệm gốc (1599,6 hiển thị 1599, Không chuyên).
       await prisma.passport.update({ where: { userId_discipline: { userId: user.userId, discipline: 'singles' } }, data: { ratingMu: 1599.6 } });
-      expect((await getOwnPassport(user.userId, now)).singles).toMatchObject({ rating: 1600, division: 'amateur', divisionLocked: false, confidence: 'high', rankedAllowed: true });
+      expect((await getOwnPassport(user.userId, now)).singles).toMatchObject({ rating: 1599, division: 'amateur', divisionLocked: false, confidence: 'high', rankedAllowed: true });
       // Đã khóa hạng đấu thì giữ nguyên dù điểm kinh nghiệm vượt mốc.
       await prisma.seasonStat.update({ where: { seasonId_userId_discipline: { seasonId: season.id, userId: user.userId, discipline: 'singles' } }, data: { division: 'amateur', points: 60 } });
       await prisma.passport.update({ where: { userId_discipline: { userId: user.userId, discipline: 'singles' } }, data: { ratingMu: 1700 } });

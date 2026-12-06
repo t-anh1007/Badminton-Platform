@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { prisma } from '../lib/prisma.js';
 import { requireInternalService } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 
 export function createInternalRouter(): Router {
   const router = Router();

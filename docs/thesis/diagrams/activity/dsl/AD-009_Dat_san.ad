@@ -1,0 +1,63 @@
+# AD-009 — UC09 Đặt sân
+# Nguồn: docs/thesis/use-cases/thesis-short/UC09-dat-san.md (bước 1–12, 4 luồng thay thế, 4 ngoại lệ)
+lanes Người chơi | Hệ thống
+start Người chơi
+act Người chơi: Mở trang đặt sân của cơ sở
+act Người chơi: Chọn sân con và ngày chơi
+act Hệ thống: Hiển thị lịch trong ngày kèm giá từng khung giờ
+loop L4
+  if Người chơi: Giữ ngày đang xem | Muốn đổi ngày
+  else
+    act Người chơi: Chọn ngày khác
+    act Hệ thống: Bỏ lựa chọn cũ, hiển thị lịch của ngày mới
+    back L4
+  endif
+  act Người chơi: Chọn các khung giờ trống liền nhau
+  act Hệ thống: Kiểm tra thời lượng theo quy tắc đặt sân của sân
+  if Hệ thống: Đủ thời lượng tối thiểu | Chưa đủ thời lượng tối thiểu
+  else
+    act Hệ thống: Báo số khung giờ cần chọn thêm, chưa cho xác nhận
+    back L4
+  endif
+  if Hệ thống: Không vượt thời lượng tối đa | Vượt thời lượng tối đa
+  else
+    act Hệ thống: Báo "Mỗi lượt đặt tối đa … phút. Hãy bỏ bớt một khung giờ."
+    back L4
+  endif
+  if Hệ thống: Đã đăng nhập | Chưa đăng nhập
+  else
+    act Hệ thống: Mở hộp "Đăng nhập để đặt sân"
+    act Người chơi: Đăng nhập
+  endif
+  act Hệ thống: Kiểm tra khung giờ còn đặt được
+  if Hệ thống: Khung giờ còn đặt được | Khung giờ không còn đặt được
+  else
+    act Hệ thống: Báo lý do tương ứng (đã qua, sân khóa lịch, ngừng nhận lịch hoặc vướng lịch khác)
+    back L4
+  endif
+  act Hệ thống: Hiển thị tổng tiền
+  act Người chơi: Bấm "XÁC NHẬN"
+  act Hệ thống: Kiểm tra trùng lịch với các lượt đặt sân và kèo khác của người chơi
+  if Hệ thống: Không trùng lịch | Có lịch trùng
+  else
+    act Hệ thống: Hiện "Cảnh báo trùng lịch" kèm danh sách lịch trùng
+    if Người chơi: Bấm "Vẫn tiếp tục" | Bấm "Quay lại"
+    else
+      back L4
+    endif
+  endif
+  act Hệ thống: Giữ chỗ khung giờ trong 10 phút
+  if Hệ thống: Giữ được chỗ | Không giữ được chỗ
+  else
+    act Hệ thống: Báo "Khung giờ vừa có người khác giữ chỗ." hoặc nhắc hoàn tất lượt đặt sân đang chờ
+    back L4
+  endif
+  act Hệ thống: Tạo lượt đặt sân "Đang giữ chỗ", ghi lại giá và chính sách hủy
+  act Hệ thống: Hiển thị đồng hồ đếm ngược và khối thanh toán
+  if Người chơi: Thanh toán | Bấm "Đổi khung giờ"
+  else
+    act Hệ thống: Hủy giữ chỗ, báo "Đã nhả lượt giữ chỗ. Chọn lại khung giờ bạn muốn đặt."
+    back L4
+  endif
+  end Hệ thống: Chuyển sang thanh toán (UC11)
+endloop

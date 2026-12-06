@@ -3,9 +3,9 @@ import { z } from 'zod';
 import { vietnamProvinceCodeSchema } from '@khoaluantn/shared';
 import {
   approveFinal, cancelProgram, createProgram, getAdminProgram, getPublicProgram, listAdminPrograms, listPublicPrograms, publishProgram,
-} from '../domain/rewards.js';
+} from '../domain/reward/rewards.js';
 import { optionalAuth, requireAdmin, requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 import type { AccountClient } from '../clients/account.js';
 
 const createBody = z.object({

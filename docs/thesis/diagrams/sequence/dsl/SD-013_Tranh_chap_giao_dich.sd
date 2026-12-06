@@ -1,0 +1,72 @@
+# SD-013 — UC13 Gửi và xử lý tranh chấp giao dịch
+# Nguồn: docs/thesis/use-cases/thesis-short/UC13-tranh-chap-giao-dich.md; code: apps/web/src/components/{DisputePanel,DisputeAdminPanel}.tsx,
+# services/finance-service/src/routes (dispute*), domain/dispute*.ts.
+# Thứ tự cột theo Basic Flow: Người chơi | Admin | Hệ thống.
+title UC13 - Gửi và xử lý tranh chấp giao dịch
+actor P Người chơi
+boundary UI DisputePanel
+actor A Admin
+boundary AUI DisputeAdminPanel
+control GW API Gateway
+control FIN Finance Service
+entity FDB Finance DB
+entity R2 Cloudflare R2
+
+banner Basic Flow — Gửi tranh chấp, Admin quyết định hoàn toàn bộ
+P -> UI : 1: Mở mục "Hỗ trợ sau ca chơi"
+UI -> GW : 1.1: GET /players/me/dispute-eligible
+GW -> FIN : 1.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 1.1.1.1: Tìm lượt đặt sân VietQR đã kết thúc ≤ 24 giờ, chưa có tranh chấp
+FIN --> GW : 200 { bookings[] }
+deactivate GW FIN FDB
+alt [Không có ca chơi đủ điều kiện]
+  UI --> P : Hiện "Hiện không có lượt đặt sân cần hỗ trợ"
+else [Có ca chơi đủ điều kiện]
+  UI --> P : Liệt kê các ca chơi còn được gửi tranh chấp
+  P -> UI : 2: Bấm "Báo vấn đề", chọn vấn đề, nhập mô tả & số điện thoại, thêm ảnh
+  loop [Mỗi ảnh bằng chứng (tối đa 5 ảnh)]
+    UI -> GW : 2.1: POST /players/me/dispute-evidence-upload { mimeType }
+    GW -> FIN : 2.1.1: Forward (chuyển tiếp)
+    FIN --> GW : 201 { uploadUrl, objectKey }
+    deactivate GW FIN
+    UI -> R2 : 2.2: PUT ảnh (kho riêng tư)
+    deactivate R2
+  end
+  P -> UI : 3: Bấm "Gửi yêu cầu"
+  UI -> GW : 3.1: POST /players/me/disputes { bookingId, reason, contactPhone, evidence[] }
+  GW -> FIN : 3.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 3.1.1.1: Khóa theo lượt đặt sân, kiểm lại điều kiện gửi tranh chấp
+  alt [Quá 24 giờ hoặc đã có tranh chấp]
+    FIN --> GW : 409 { code: DISPUTE_EXPIRED | DISPUTE_EXISTS }
+    UI --> P : Báo "Đã hết hạn khiếu nại 24 giờ." hoặc "Lượt đặt sân đã có tranh chấp."
+  else [Đủ điều kiện]
+    FIN -> FDB : 3.1.1.2: Tạo tranh chấp "Đang xem xét", tạm giữ doanh thu; outbox thông báo Admin
+    FIN --> GW : 201 { dispute }
+    UI --> P : Báo đã gửi tranh chấp
+  end
+end
+deactivate P UI GW FIN FDB
+A -> AUI : 4: Mở "Hàng đợi tranh chấp"
+AUI -> GW : 4.1: GET /admin/disputes
+GW -> FIN : 4.1.1: Forward (chuyển tiếp)
+FIN -> FDB : 4.1.1.1: Đọc tranh chấp đang mở kèm ảnh bằng chứng
+FIN --> GW : 200 { disputes[] }
+deactivate GW FIN FDB
+AUI --> A : Hiển thị nội dung & ảnh bằng chứng
+loop [Số tiền hoàn chưa hợp lệ]
+  A -> AUI : 5: Chọn "Hoàn toàn bộ" ("Hoàn một phần" thì nhập số tiền; hoặc "Bác tranh chấp"), nhập lý do
+  A -> AUI : 6: Bấm "Xem lại & xác nhận", rồi "Xác nhận quyết định"
+  AUI -> GW : 6.1: POST /admin/disputes/:id/resolve { decision, amount?, reason }
+  GW -> FIN : 6.1.1: Forward (chuyển tiếp)
+  FIN -> FDB : 6.1.1.1: Khóa theo lượt đặt sân, đọc tranh chấp & doanh thu
+  alt [Số tiền hoàn không hợp lệ]
+    FIN --> GW : 409 { code: INVALID_REFUND }
+    AUI --> A : Báo "Nhập số tiền hoàn hợp lệ, không vượt giá trị lượt đặt sân."
+  end
+end
+alt [Có tiền hoàn (hoàn toàn bộ / một phần)]
+  FIN -> FDB : 6.1.1.2: Cộng tiền hoàn vào ví người chơi; giảm doanh thu chờ & phí nền tảng
+end
+FIN -> FDB : 6.1.1.3: Chuyển doanh thu còn lại cho chủ sân, đóng tranh chấp, lưu vết; outbox thông báo người chơi & chủ sân
+FIN --> GW : 200 { dispute: resolved }
+AUI --> A : Cập nhật hàng đợi tranh chấp

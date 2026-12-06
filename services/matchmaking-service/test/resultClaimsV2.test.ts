@@ -3,9 +3,9 @@ import request from 'supertest';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { submitClaimV2, type SubmissionInput } from '../src/domain/resultClaimsV2.js';
-import { openEvidenceWindow } from '../src/domain/resultDisputeV2.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { submitClaimV2, type SubmissionInput } from '../src/domain/result/resultClaimsV2.js';
+import { openEvidenceWindow } from '../src/domain/result/resultDisputeV2.js';
 import {
   HOUR, MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, token, v2Fixture, venueBookingClient,
 } from './resultV2TestUtils.js';

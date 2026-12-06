@@ -1,0 +1,136 @@
+@startuml uc-00-tong-quat
+' Sơ đồ use case tổng quát — bản sửa: tách UC16 thành UC16a/UC16b, bỏ UC27 (luật ra_v1 bỏ bước chủ sân).
+left to right direction
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam defaultFontName Arial
+
+actor "Khách" as Guest
+actor "Người chơi" as Player
+actor "Chủ sân" as Provider
+actor "Admin" as Admin
+actor "HTTT SePay" as SePay <<system>>
+actor "AI (Gemini)" as AI <<system>>
+
+Player --|> Guest
+
+rectangle "Badminton-Booking-Platform" {
+
+  package "Thông tin công khai" {
+    usecase "Đăng ký tài khoản" as UC01
+    usecase "Tìm kiếm và xem sân" as UC02
+    usecase "Xem kèo đấu" as UC03
+    usecase "Xem bảng xếp hạng và\nchương trình thưởng" as UC04
+    usecase "Xem bài viết cộng đồng" as UC05
+  }
+
+  package "Tài khoản" {
+    usecase "Đăng nhập" as UC06
+    usecase "Quản lý hồ sơ cá nhân" as UC07
+    usecase "Xem thông báo" as UC08
+  }
+
+  package "Đặt sân và tài chính" {
+    usecase "Đặt sân" as UC09
+    usecase "Giữ chỗ 10 phút" as UC09A
+    usecase "Quản lý lịch sử đặt sân" as UC10
+    usecase "Thanh toán" as UC11
+    usecase "Quản lý ví" as UC12
+    usecase "Gửi tranh chấp giao dịch" as UC13
+  }
+
+  package "Kèo đấu và thi đấu" {
+    usecase "Tạo và quản lý kèo" as UC14
+    usecase "Tham gia / rút khỏi kèo" as UC15
+    usecase "Gợi ý kèo bằng AI" as UC15A
+    usecase "Khai kết quả bằng ảnh\n(AI đọc ảnh) và tự chốt" as UC16a
+    usecase "Giải quyết tranh chấp\nkết quả trận" as UC16b
+    usecase "Đánh giá sau trận" as UC17
+    usecase "Quản lý Player Passport" as UC18
+    usecase "Nhận thưởng" as UC19
+  }
+
+  package "Cộng đồng và hỗ trợ" {
+    usecase "Đăng bài và bình luận" as UC20
+    usecase "Gửi ticket hỗ trợ" as UC21
+    usecase "Chat với trợ lý AI" as UC22
+    usecase "Đăng ký làm chủ sân" as UC23
+  }
+
+  package "Vận hành chủ sân" {
+    usecase "Quản lý cơ sở và sân con" as UC24
+    usecase "Quản lý booking và lịch sân" as UC25
+    usecase "Quản lý doanh thu và rút tiền" as UC26
+  }
+
+  package "Quản trị hệ thống" {
+    usecase "Quản lý tài khoản" as UC28
+    usecase "Duyệt hồ sơ chủ sân" as UC29
+    usecase "Xử lý rút tiền và\nđối soát SePay" as UC30
+    usecase "Xử lý tranh chấp giao dịch và\nphúc thẩm kết quả kèo" as UC31
+    usecase "Kiểm duyệt nội dung\nvà xử lý ticket" as UC32
+    usecase "Quản lý mùa giải và\nchương trình thưởng" as UC33
+  }
+
+  note "Mọi use case của Người chơi, Chủ sân và Admin\n(trừ nhóm Thông tin công khai) đều <<include>> Đăng nhập" as NoteLogin
+  NoteLogin .. UC06
+}
+
+Guest -- UC01
+Guest -- UC02
+Guest -- UC03
+Guest -- UC04
+Guest -- UC05
+
+Player -- UC06
+Player -- UC07
+Player -- UC08
+UC06 -- Provider
+UC07 -- Provider
+UC08 -- Provider
+UC06 -- Admin
+UC07 -- Admin
+UC08 -- Admin
+
+Player -- UC09
+Player -- UC10
+Player -- UC12
+Player -- UC13
+Player -- UC14
+Player -- UC15
+Player -- UC16a
+Player -- UC16b
+Player -- UC17
+Player -- UC18
+Player -- UC19
+Player -- UC20
+Player -- UC21
+Player -- UC22
+Player -- UC23
+
+UC24 -- Provider
+UC25 -- Provider
+UC26 -- Provider
+
+UC28 -- Admin
+UC29 -- Admin
+UC30 -- Admin
+UC31 -- Admin
+UC32 -- Admin
+UC33 -- Admin
+
+UC11 -- SePay
+UC30 -- SePay
+UC15A -- AI
+UC16a -- AI
+UC16b -- AI
+UC22 -- AI
+
+UC09 ..> UC09A : <<include>>
+UC09 ..> UC11 : <<include>>
+UC14 ..> UC11 : <<include>>
+UC15 ..> UC11 : <<include>>
+UC15A ..> UC15 : <<extend>>
+UC16b ..> UC16a : <<extend>>
+
+@enduml

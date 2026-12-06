@@ -1,5 +1,6 @@
 import { z } from 'zod';
 import { venueMatchContextSchema, type MatchBookingResolutionPayload, type VenueMatchContext } from '@khoaluantn/shared';
+import { AppError } from '../lib/errors.js';
 
 export type { VenueMatchContext };
 
@@ -18,9 +19,22 @@ export interface VenueScheduleConflict {
   venue: { id: string; name: string; address: string };
 }
 
+/** Venue tắt/không phản hồi -> 503 có mã lỗi rõ thay vì 500 lan dây chuyền. */
+function venueUnavailable(): AppError {
+  return new AppError(503, 'VENUE_BOOKING_UNAVAILABLE', 'Dịch vụ sân tạm thời không phản hồi, thử lại sau.');
+}
+
+async function venueFetch(url: string, init?: RequestInit): Promise<Response> {
+  try {
+    return await fetch(url, init);
+  } catch {
+    throw venueUnavailable();
+  }
+}
+
 function internalServiceHeaders(): Record<string, string> {
   const token = process.env.INTERNAL_SERVICE_TOKEN;
-  if (!token) throw new Error('Missing INTERNAL_SERVICE_TOKEN for mutating Venue command');
+  if (!token) throw new Error('Missing INTERNAL_SERVICE_TOKEN for internal Venue call');
   return { 'content-type': 'application/json', 'x-internal-service-token': token };
 }
 
@@ -52,21 +66,22 @@ export class HttpVenueBookingClient implements VenueBookingClient {
   constructor(private readonly baseUrl = process.env.VENUE_BOOKING_URL ?? process.env.VENUE_BOOKING_SERVICE_URL ?? 'http://localhost:3002') {}
 
   async getMatchContext(bookingId: string): Promise<VenueMatchContext | null> {
-    const response = await fetch(
+    const response = await venueFetch(
       `${this.baseUrl}/internal/bookings/${encodeURIComponent(bookingId)}/match-context`,
+      { headers: internalServiceHeaders() },
     );
     if (response.status === 404) return null;
-    if (!response.ok) throw new Error(`venue-booking match context failed with ${response.status}`);
+    if (!response.ok) throw venueUnavailable();
     return venueMatchContextSchema.parse(await response.json());
   }
 
   async getMatchContexts(bookingIds: string[]): Promise<Array<VenueMatchContext | null>> {
-    const response = await fetch(`${this.baseUrl}/internal/bookings/match-contexts`, {
+    const response = await venueFetch(`${this.baseUrl}/internal/bookings/match-contexts`, {
       method: 'POST',
-      headers: { 'content-type': 'application/json' },
+      headers: internalServiceHeaders(),
       body: JSON.stringify({ bookingIds }),
     });
-    if (!response.ok) throw new Error(`venue-booking batch match context failed with ${response.status}`);
+    if (!response.ok) throw venueUnavailable();
     return z.object({ contexts: z.array(venueMatchContextSchema.nullable()) }).parse(await response.json()).contexts;
   }
 
@@ -82,7 +97,7 @@ export class HttpVenueBookingClient implements VenueBookingClient {
       endAt: endAt.toISOString(),
     });
     excludeBookingIds.forEach((bookingId) => query.append('excludeBookingId', bookingId));
-    const response = await fetch(`${this.baseUrl}/internal/players/schedule-conflicts?${query}`, {
+    const response = await venueFetch(`${this.baseUrl}/internal/players/schedule-conflicts?${query}`, {
       headers: internalServiceHeaders(),
     });
     if (!response.ok) throw new Error(`venue-booking schedule conflict lookup failed with ${response.status}`);
@@ -96,7 +111,7 @@ export class HttpVenueBookingClient implements VenueBookingClient {
   }
 
   async activateMatchHold(bookingId: string, userId: string, deadlineAt: Date): Promise<void> {
-    const response = await fetch(
+    const response = await venueFetch(
       `${this.baseUrl}/internal/bookings/${encodeURIComponent(bookingId)}/activate-match-hold`,
       {
         method: 'POST',
@@ -108,7 +123,7 @@ export class HttpVenueBookingClient implements VenueBookingClient {
   }
 
   async createBookingFromHold(holdId: string, authorization: string): Promise<string> {
-    const response = await fetch(`${this.baseUrl}/bookings`, {
+    const response = await venueFetch(`${this.baseUrl}/bookings`, {
       method: 'POST',
       headers: { authorization, 'content-type': 'application/json' },
       body: JSON.stringify({ holdId }),
@@ -118,7 +133,7 @@ export class HttpVenueBookingClient implements VenueBookingClient {
   }
 
   async cancelConfirmedBooking(bookingId: string, authorization: string) {
-    const response = await fetch(
+    const response = await venueFetch(
       `${this.baseUrl}/players/me/bookings/${encodeURIComponent(bookingId)}/cancel`,
       { method: 'POST', headers: { authorization } },
     );
@@ -134,7 +149,7 @@ export class HttpVenueBookingClient implements VenueBookingClient {
     action: 'withdraw' | 'cancel';
     venueRevision: number;
   }, bookingId: string): Promise<MatchBookingResolutionPayload> {
-    const response = await fetch(
+    const response = await venueFetch(
       `${this.baseUrl}/internal/bookings/${encodeURIComponent(bookingId)}/match-resolution`,
       {
         method: 'POST',

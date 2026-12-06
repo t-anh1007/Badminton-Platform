@@ -1,0 +1,56 @@
+# SD-010 — UC10 Hủy lượt đặt sân và hoàn tiền
+# Nguồn: docs/thesis/use-cases/thesis-short/UC10-huy-booking-hoan-tien.md; code: apps/web/src/components/BookingCancellationPanel.tsx,
+# services/venue-booking-service/src/domain/cancellation.ts, services/finance-service/src/lib/eventConsumer.ts (refundCancelledBooking).
+# Sự kiện qua RabbitMQ (outbox) vẽ thành thông điệp gửi thẳng tới service nhận, ghi rõ "qua RabbitMQ".
+title UC10 - Hủy lượt đặt sân và hoàn tiền
+actor P Người chơi
+boundary UI BookingCancellationPanel
+control GW API Gateway
+control VB Venue Booking Service
+entity VDB Venue DB
+control FIN Finance Service
+entity FDB Finance DB
+actor CS Chủ sân
+
+banner Basic Flow — Xem mức hoàn, xác nhận hủy và hoàn tiền vào ví
+P -> UI : 1: Mở danh sách lượt đặt sân, bấm "Xem mức hoàn"
+UI -> GW : 1.1: GET /players/me/bookings/:id
+GW -> VB : 1.1.1: Forward (chuyển tiếp)
+VB -> VDB : 1.1.1.1: getMyBookingDetail() (đọc lượt đặt sân & chính sách hủy đã ghi)
+VB -> VB : 1.1.1.2: getRefundPercentageFromSnapshot() (≥ 24h: 100%, 6–24h: 50%, < 6h: 0%)
+VB --> GW : 200 { booking, expectedRefundPercent }
+deactivate GW VB VDB
+UI --> P : Hiển thị mức hoàn dự kiến
+deactivate UI
+
+P -> UI : 2: Bấm "Xác nhận hủy"
+UI -> GW : 2.1: POST /players/me/bookings/:id/cancel
+GW -> VB : 2.1.1: Forward (chuyển tiếp)
+VB -> VDB : 2.1.1.1: cancelBookingByPlayer() (khóa lịch sân, kiểm trạng thái & giờ chơi)
+deactivate VDB
+alt [Ca chơi đã bắt đầu]
+  VB --> GW : 409 { code: BOOKING_ALREADY_STARTED }
+  UI --> P : Báo "Ca đã bắt đầu nên không thể hủy hoặc điều chỉnh."
+else [Sân đang ngừng hoạt động và tự hủy lịch này]
+  VB --> GW : 409 { code: SHUTDOWN_CANCELLATION_IN_PROGRESS }
+  UI --> P : Báo "Lịch đặt này đang được sân xử lý hủy và hoàn tiền."
+else [Hủy được]
+  VB -> VDB : 2.1.1.2: Cập nhật "Đã hủy", mở lại khung giờ; ghi outbox BookingCancelled & thông báo
+  VB --> GW : 200 { status: cancelled, refundPercent }
+  UI --> P : Báo hủy thành công kèm mức hoàn
+  deactivate P UI GW
+  VB -> FIN : 2.2: BookingCancelled { gross, refundPercent } (qua RabbitMQ)
+  FIN -> FDB : 2.2.1: refundCancelledBooking() (khóa theo lượt đặt sân, kiểm sự kiện đã xử lý)
+  alt [Mức hoàn > 0%]
+    FIN -> FDB : 2.2.2: Cộng tiền hoàn vào ví người chơi; giảm doanh thu chờ chủ sân & phí nền tảng
+  else [Mức hoàn 0%]
+    FIN -> FDB : 2.2.2: Đánh dấu doanh thu đã hủy (toàn bộ tiền sân thuộc chủ sân)
+  end
+  deactivate FIN FDB
+  VB -> CS : 2.3: UserNotificationRequested "Khách đã hủy lịch đặt sân" (qua RabbitMQ)
+end
+deactivate P UI GW VB VDB CS
+
+banner A1 — Người chơi đổi ý (tại bước 2)
+P -> UI : 3: Bấm "Giữ lượt đặt sân"
+UI --> P : Đóng hộp xác nhận, giữ nguyên lượt đặt sân

@@ -36,6 +36,8 @@ describe('VEN-01 — Đăng ký nhà cung cấp sân', () => {
 
     const resubmitted = await registerProvider(userId, { orgName: 'Ten da sua' });
     expect(resubmitted.id).toBe(first.id);
+    // Nộp lại cũng báo cho Admin.
+    expect(await prisma.outbox.count({ where: { aggregateId: { startsWith: `provider.resubmitted:${first.id}:` } } })).toBe(1);
     expect(resubmitted.status).toBe('pending');
     expect(resubmitted.orgName).toBe('Ten da sua');
 

@@ -23,13 +23,24 @@ const resolutionSchema = z.discriminatedUnion('decision', [
 export type CreateDisputeInput = z.input<typeof createSchema>;
 export type ResolveDisputeInput = z.input<typeof resolutionSchema>;
 
+/** Lượt đặt sân người chơi đã tự trả: qua VietQR (payment intent hoàn tất) hoặc bằng số dư ví
+ * (bút toán payment refType=booking trên ví personal). Kèo đóng góp nhiều người không nằm ở đây. */
+async function paidBookingIds(db: Pick<typeof prisma, 'paymentIntent' | 'ledgerEntry'>, userId: string, bookingId?: string) {
+  const [intents, walletPayments] = await Promise.all([
+    db.paymentIntent.findMany({ where: { userId, refType: 'booking', status: 'completed', ...(bookingId ? { refId: bookingId } : {}) }, select: { refId: true } }),
+    db.ledgerEntry.findMany({
+      where: { type: 'payment', refType: 'booking', amount: { lt: 0n }, wallet: { userId, walletType: 'personal' }, ...(bookingId ? { refId: bookingId } : {}) },
+      select: { refId: true },
+    }),
+  ]);
+  return [...new Set([...intents, ...walletPayments].map((row) => row.refId))];
+}
+
 export async function listEligibleDisputeBookings(userId: string, now = new Date()) {
-  const paidBookingIds = (await prisma.paymentIntent.findMany({
-    where: { userId, refType: 'booking', status: 'completed' }, select: { refId: true },
-  })).map((row) => row.refId);
+  const paidIds = await paidBookingIds(prisma, userId);
   return prisma.bookingRevenue.findMany({
     where: {
-      bookingId: { in: paidBookingIds }, endAt: { lte: now }, releaseAt: { gte: now }, releasedAt: null, cancelledAt: null,
+      bookingId: { in: paidIds }, endAt: { lte: now }, releaseAt: { gte: now }, releasedAt: null, cancelledAt: null,
       NOT: { bookingId: { in: (await prisma.dispute.findMany({ select: { bookingId: true } })).map((row) => row.bookingId) } },
     },
     orderBy: { endAt: 'desc' },
@@ -73,10 +84,8 @@ export async function createDispute(userId: string, rawInput: CreateDisputeInput
     await tx.$queryRaw`SELECT 1::int AS locked FROM (SELECT pg_advisory_xact_lock(hashtext(${input.bookingId}))) AS booking_lock`;
     const revenue = await tx.bookingRevenue.findUnique({ where: { bookingId: input.bookingId } });
     if (!revenue) throw new AppError('BOOKING_NOT_FOUND', 'Không tìm thấy giao dịch đặt sân.', 404);
-    const payment = await tx.paymentIntent.findFirst({
-      where: { userId, refType: 'booking', refId: input.bookingId, status: 'completed' },
-    });
-    if (!payment) throw new AppError('FORBIDDEN', 'Không có quyền tranh chấp lượt đặt sân này.', 403);
+    const paid = await paidBookingIds(tx, userId, input.bookingId);
+    if (paid.length === 0) throw new AppError('FORBIDDEN', 'Không có quyền tranh chấp lượt đặt sân này.', 403);
     if (revenue.cancelledAt) throw new AppError('BOOKING_CANCELLED', 'Lượt đặt sân đã hủy nên không thể mở tranh chấp.', 409);
     if (now < revenue.endAt) throw new AppError('BOOKING_NOT_ENDED', 'Ca chơi chưa kết thúc; hãy dùng luồng hủy lượt đặt sân.', 409);
     if (now > revenue.releaseAt || revenue.releasedAt) throw new AppError('DISPUTE_EXPIRED', 'Đã hết hạn khiếu nại 24 giờ.', 409);

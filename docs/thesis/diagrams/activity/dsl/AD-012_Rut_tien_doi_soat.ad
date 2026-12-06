@@ -1,0 +1,59 @@
+# AD-012 — UC12 Rút tiền và xử lý đối soát
+# Nguồn: docs/thesis/use-cases/thesis-short/UC12-rut-tien.md
+lanes Người dùng | Admin | Hệ thống
+start Người dùng
+act Người dùng: Mở ví, chọn rút tiền về ngân hàng
+act Hệ thống: Hiển thị số dư và hạn mức rút miễn phí còn lại trong ngày
+loop NHAP
+  act Người dùng: Nhập số tiền, mã ngân hàng, số tài khoản và tên chủ tài khoản
+  act Người dùng: Bấm "Gửi yêu cầu rút tiền"
+  act Hệ thống: Kiểm tra số tiền, số dư và yêu cầu đang xử lý
+  if Hệ thống: Thông tin hợp lệ | Thông tin không hợp lệ
+  else
+    act Hệ thống: Báo "Nhập đủ thông tin và số tiền từ 10.000đ.", "Số tiền rút vượt quá số dư." hoặc "Đã có yêu cầu rút đang xử lý."
+    back NHAP
+  endif
+endloop
+if Hệ thống: Trong hạn mức miễn phí hoặc rút từ ví kinh doanh | Người chơi rút quá 1.000.000đ trong ngày
+else
+  act Hệ thống: Tính phí 1% trên phần vượt, trừ vào số tiền nhận về
+endif
+act Hệ thống: Tạo yêu cầu "Đang chờ xử lý" kèm mã rút tiền, tạm giữ số tiền
+act Hệ thống: Thông báo cho Admin
+if Người dùng: Giữ yêu cầu | Bấm "Hủy yêu cầu"
+else
+  act Hệ thống: Trả số tiền tạm giữ và phí (nếu có) về số dư
+  end Hệ thống: Yêu cầu đã hủy
+endif
+act Admin: Mở hàng chờ rút tiền, xem tài khoản nhận và mã rút tiền
+if Admin: Chấp nhận chi | Từ chối yêu cầu
+else
+  act Admin: Bấm "Từ chối", nhập lý do và xác nhận
+  act Hệ thống: Trả số tiền tạm giữ và phí (nếu có) về số dư, thông báo cho người dùng
+  end Hệ thống: Yêu cầu bị từ chối
+endif
+if Admin: Chuyển từ tài khoản nền tảng qua SePay | Chuyển từ tài khoản ngoài SePay
+  act Admin: Chuyển khoản với nội dung là mã rút tiền
+  act Hệ thống: Nhận thông báo tiền ra từ SePay
+  act Hệ thống: Khớp giao dịch theo mã rút tiền và số tiền
+  if Hệ thống: Khớp yêu cầu | Không khớp yêu cầu nào
+  else
+    act Hệ thống: Đưa giao dịch vào hàng chờ đối soát
+    if Admin: Gán cho yêu cầu rút | Giao dịch ngoài phạm vi
+      act Admin: Bấm "Gán yêu cầu rút", nhập lý do
+    else
+      act Admin: Đánh dấu giao dịch ngoài phạm vi, nhập lý do
+      end Hệ thống: Giao dịch ngoài phạm vi, đã lưu vết
+    endif
+  endif
+else
+  act Admin: Bấm "Đã chuyển", nhập mã tham chiếu và lý do, xác nhận hai bước
+endif
+act Hệ thống: Ghi nhận đã chi, chuyển yêu cầu sang "Đã chi"
+act Hệ thống: Thông báo cho người dùng
+stop Hệ thống: Rút tiền thành công
+# Luồng riêng: giao dịch tiền vào không khớp khoản nào (từ UC11)
+start Admin
+act Admin: Xác định người chuyển, bấm "Gán ví cá nhân", nhập lý do và xác nhận
+act Hệ thống: Cộng đúng số tiền đã nhận vào ví của người đó, lưu vết thao tác
+stop Hệ thống: Đã gán tiền vào ví

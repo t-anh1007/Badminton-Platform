@@ -2,6 +2,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { lockShutdownScope } from './operationalShutdown.js';
 import { lockCourtSchedule } from '../lib/courtScheduleLock.js';
+import { describeBookingSlots } from '../lib/vietnamTime.js';
 
 async function getOwnedCourtOrThrow(userId: string, courtId: string) {
   const court = await prisma.court.findUniqueOrThrow({
@@ -15,7 +16,7 @@ async function getOwnedCourtOrThrow(userId: string, courtId: string) {
 }
 
 /** VEN-04 — Thêm sân con (AC-VEN-04-1). */
-function validateCourtImages(images: unknown): Array<{ objectKey: string }> {
+export function validateCourtImages(images: unknown): Array<{ objectKey: string }> {
   if (!Array.isArray(images) || images.length < 1 || images.length > 5) {
     throw new AppError('COURT_IMAGES_REQUIRED', 'Mỗi sân con cần từ 1 đến 5 ảnh.', 400);
   }
@@ -79,7 +80,7 @@ export async function deactivateCourt(userId: string, courtId: string): Promise<
   if (futureConfirmed.length > 0) {
     throw new AppError(
       'BLOCKED_BY_FUTURE_BOOKINGS',
-      `Còn ${futureConfirmed.length} lượt đặt sân đã xác nhận trong tương lai. Hủy qua BOK-10 trước khi vô hiệu hóa.`,
+      `Còn ${futureConfirmed.length} lượt đặt sân đã xác nhận trong tương lai (${describeBookingSlots(futureConfirmed)}). Hủy hoặc đổi sân các lượt này trước khi vô hiệu hóa.`,
       409,
       { bookings: futureConfirmed },
     );
@@ -122,7 +123,7 @@ export async function deactivateVenueCourts(userId: string, venueId: string): Pr
   if (futureConfirmed.length > 0) {
     throw new AppError(
       'BLOCKED_BY_FUTURE_BOOKINGS',
-      `Còn ${futureConfirmed.length} lượt đặt sân đã xác nhận trong tương lai. Hủy qua BOK-10 trước khi ngừng cơ sở.`,
+      `Còn ${futureConfirmed.length} lượt đặt sân đã xác nhận trong tương lai (${describeBookingSlots(futureConfirmed)}). Hủy hoặc đổi sân các lượt này trước khi ngừng cơ sở.`,
       409,
       { bookings: futureConfirmed },
     );

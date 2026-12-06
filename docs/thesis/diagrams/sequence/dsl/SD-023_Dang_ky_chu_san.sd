@@ -1,0 +1,75 @@
+# SD-023 — UC23 Đăng ký làm chủ sân
+# Nguồn: docs/thesis/use-cases/thesis-short/UC23-dang-ky-lam-chu-san.md; code: apps/web/src/pages/{ProviderOnboardingPage,admin/AdminProvidersPage}.tsx,
+# services/venue-booking-service/src/routes/providers.ts, domain/provider.ts; finance-service walletProvisioning.ts (handleProviderApproved);
+# account-service domain/providerRole.ts (grantProviderRole). Thứ tự cột theo Basic Flow: Người chơi | Admin | Hệ thống.
+title UC23 - Đăng ký làm chủ sân
+actor P Người chơi
+boundary UI ProviderOnboardingPage
+actor A Admin
+boundary AUI AdminProvidersPage
+control GW API Gateway
+control VB Venue Booking Service
+entity VDB Venue DB
+control FIN Finance Service
+control ACC Account Service
+
+banner Basic Flow — Nộp hồ sơ, Admin duyệt, chuyển sang vai trò Chủ sân
+P -> UI : 1: Mở trang "Hợp tác chủ sân", nhập tên tổ chức & thông tin liên hệ, bấm "Gửi hồ sơ"
+UI -> GW : 1.1: POST /providers { orgName, contact }
+GW -> VB : 1.1.1: Forward (chuyển tiếp)
+VB -> VDB : 1.1.1.1: registerProvider() (kiểm dữ liệu, tìm hồ sơ của tài khoản)
+alt [Bỏ trống thông tin]
+  VB --> GW : 400 { code: VALIDATION_ERROR }
+  UI --> P : Báo "Vui lòng nhập tên tổ chức và thông tin liên hệ.", nhập lại
+else [Đã có hồ sơ đang chờ duyệt, đã duyệt hoặc tạm ngưng]
+  VB --> GW : 409 { code: PROVIDER_PROFILE_EXISTS }
+  UI --> P : Báo đã có hồ sơ, không tạo hồ sơ thứ hai
+else [Chưa có hồ sơ (hoặc hồ sơ đã bị từ chối)]
+  VB -> VDB : 1.1.1.2: Tạo hồ sơ chờ duyệt kèm mã chủ sân; outbox thông báo Admin
+  VB --> GW : 201 { provider: pending }
+  UI --> P : Báo "Hồ sơ đã được gửi để xét duyệt."
+end
+deactivate P UI GW VB VDB
+A -> AUI : 2: Mở mục "Duyệt chủ sân", xem hồ sơ
+AUI -> GW : 2.1: GET /providers?status=pending
+GW -> VB : 2.1.1: Forward (chuyển tiếp)
+VB -> VDB : 2.1.1.1: Đọc hồ sơ chờ duyệt
+VB --> GW : 200 { providers[] }
+deactivate GW VB VDB
+AUI --> A : Hiển thị hồ sơ
+A -> AUI : 3: Bấm "Duyệt"
+AUI -> GW : 3.1: POST /providers/:id/approve
+GW -> VB : 3.1.1: Forward (chuyển tiếp)
+VB -> VDB : 3.1.1.1: approveProvider(): hồ sơ sang "Đã duyệt"; outbox ProviderApproved & thông báo người nộp
+VB --> GW : 200 "Đã duyệt hồ sơ."
+AUI --> A : Cập nhật danh sách hồ sơ
+deactivate A AUI GW VDB
+VB -> FIN : 3.2: ProviderApproved (qua RabbitMQ): handleProviderApproved() tạo ví kinh doanh số dư 0
+VB -> ACC : 3.3: ProviderApproved (qua RabbitMQ): grantProviderRole() cấp thêm vai trò Chủ sân, giữ vai trò Người chơi
+deactivate VB FIN ACC
+P -> UI : 4: Mở lại trang, bấm "Làm mới phiên để chuyển vai trò"
+UI -> GW : 4.1: POST /auth/refresh { refreshToken }
+GW -> ACC : 4.1.1: Forward (chuyển tiếp)
+ACC --> GW : 200 { accessToken, roles }
+alt [Phiên đã có vai trò Chủ sân]
+  UI --> P : Chuyển sang khu vực quản lý sân
+else [Vai trò mới chưa có trong phiên]
+  UI --> P : Báo "Vai trò mới chưa sẵn sàng trong phiên này. Hãy đăng nhập lại rồi thử lại."
+end
+deactivate P UI GW ACC
+
+banner A1 — Admin từ chối hồ sơ (tại bước 3)
+A -> AUI : 5: Nhập lý do, bấm "Từ chối"
+AUI -> GW : 5.1: POST /providers/:id/reject { reason }
+GW -> VB : 5.1.1: Forward (chuyển tiếp)
+alt [Chưa nhập lý do]
+  VB --> GW : 400 { code: REASON_REQUIRED }
+  AUI --> A : Báo "Nhập lý do từ chối.", nhập lại
+else [Có lý do]
+  VB -> VDB : 5.1.1.1: rejectProvider(): hồ sơ sang "Bị từ chối", lưu lý do; outbox thông báo người nộp
+  VB --> GW : 200 "Đã từ chối hồ sơ."
+  AUI --> A : Cập nhật danh sách hồ sơ
+end
+deactivate A AUI GW VB VDB
+P -> UI : 6: Mở trang, thấy "Hồ sơ cần bổ sung" kèm lý do, bấm "Nộp lại hồ sơ"
+UI --> P : Mở lại biểu mẫu (quay lại bước 1)

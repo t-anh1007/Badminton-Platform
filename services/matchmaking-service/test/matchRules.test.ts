@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { calculateMatchFunding, formatAllowed, participantSlots } from '../src/domain/matchRules.js';
+import { calculateMatchFunding, formatAllowed, participantSlots } from '../src/domain/match/matchRules.js';
 
 describe('BR-CM-10..15 — match funding math (loser:winner)', () => {
   it.each([

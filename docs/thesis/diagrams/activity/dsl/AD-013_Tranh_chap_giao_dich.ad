@@ -1,0 +1,45 @@
+# AD-013 — UC13 Gửi và xử lý tranh chấp giao dịch
+# Nguồn: docs/thesis/use-cases/thesis-short/UC13-tranh-chap-giao-dich.md
+lanes Người chơi | Admin | Hệ thống
+start Người chơi
+act Người chơi: Mở mục "Hỗ trợ sau ca chơi"
+act Hệ thống: Liệt kê các ca chơi còn được gửi tranh chấp
+if Hệ thống: Có ca chơi đủ điều kiện | Không có ca chơi đủ điều kiện
+else
+  act Hệ thống: Hiện "Hiện không có lượt đặt sân cần hỗ trợ"
+  end Hệ thống: Không có ca chơi để khiếu nại
+endif
+act Người chơi: Bấm "Báo vấn đề" ở ca chơi cần khiếu nại
+act Người chơi: Chọn vấn đề, nhập mô tả ngắn và số điện thoại liên hệ
+act Người chơi: Thêm ảnh bằng chứng (không bắt buộc, tối đa 5 ảnh)
+act Người chơi: Bấm "Gửi yêu cầu"
+act Hệ thống: Kiểm tra lại điều kiện gửi tranh chấp
+if Hệ thống: Đủ điều kiện | Quá 24 giờ hoặc đã có tranh chấp
+else
+  act Hệ thống: Báo "Đã hết hạn khiếu nại 24 giờ." hoặc "Lượt đặt sân đã có tranh chấp."
+  end Hệ thống: Không gửi được tranh chấp
+endif
+act Hệ thống: Tạo tranh chấp "Đang xem xét", tạm giữ doanh thu của lượt đặt sân này
+act Hệ thống: Thông báo cho Admin
+act Admin: Mở "Hàng đợi tranh chấp", xem nội dung và ảnh bằng chứng
+loop QD
+  if Admin: Chọn "Hoàn toàn bộ" hoặc "Bác tranh chấp" | Chọn "Hoàn một phần"
+  else
+    act Admin: Nhập số tiền hoàn
+  endif
+  act Admin: Nhập lý do quyết định
+  act Admin: Bấm "Xem lại & xác nhận", rồi "Xác nhận quyết định"
+  if Hệ thống: Số tiền hoàn hợp lệ | Số tiền hoàn không hợp lệ
+  else
+    act Hệ thống: Báo "Nhập số tiền hoàn hợp lệ, không vượt giá trị lượt đặt sân."
+    back QD
+  endif
+endloop
+if Hệ thống: Bác tranh chấp | Có tiền hoàn
+else
+  act Hệ thống: Cộng tiền hoàn vào ví người chơi
+endif
+act Hệ thống: Chuyển phần doanh thu còn lại cho chủ sân
+act Hệ thống: Đóng tranh chấp, lưu vết quyết định
+act Hệ thống: Thông báo kết quả cho người chơi và chủ sân
+stop Hệ thống: Tranh chấp đã giải quyết

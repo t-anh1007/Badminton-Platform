@@ -57,3 +57,46 @@ ai-notes/*
 !ai-notes/eval/
 ai-notes/eval/samples-internet/score board/
 ai-notes/eval/samples-internet/roboflow-dedup/
+ai-notes/eval/samples-internet/rf-jerry/
+
+# ── Không đưa lên git: thư mục làm việc của AI agent (chỉ dùng cục bộ) ──
+.claude/
+.codex/
+.agents/
+.harness-core/
+.playwright-mcp/
+/src/
+_templates/
+AGENTS.md
+skills-lock.json
+$tmp/
+ba-kit/
+docs/_shared/
+docs/superpowers/
+docs/prompts/
+docs/plans/
+docs/CLAUDE_CODEX_CAPABILITIES.md
+docs/CODEX_ORCHESTRATION.md
+docs/SESSION_HANDOFF.md
+docs/DISCOVERY_PROMPT.md
+docs/MACHINE_TECH_STACK_ARCHITECTURE_INVENTORY.md
+docs/architecture/ORCHESTRATION_MODEL.md
+
+# ── Nhật ký tiến độ / bàn giao nội bộ và khảo sát đối thủ (chỉ giữ cục bộ) ──
+docs/product/phase-*-progress.md
+docs/product/phase-1-handoff.md
+docs/product/gboot-goal.md
+docs/product/gdesign-goal.md
+docs/product/coverage-matrix.md
+docs/product/research/
+docs/discovery/
+
+# ── Sản phẩm phụ khi chạy test ──
+test-results/
+playwright-report/
+coverage/
+docs/README.md
+docs/WORKFLOW.md
+docs/REPORT_SPEC.md
+docs/templates/
+docs/product/phase-*-goal.md

@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { prisma } from '../src/lib/prisma.js';
-import { handleNotificationRequested } from '../src/lib/eventConsumer.js';
+import { handleNotificationRequested } from '../src/events/eventConsumer.js';
 import { REQUIRED_EMAIL_RETRY_DELAY_MS, retryPendingRequiredEmails } from '../src/domain/notifications.js';
 
 const userIds: string[] = [];

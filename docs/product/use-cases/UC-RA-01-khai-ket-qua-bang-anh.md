@@ -1,13 +1,13 @@
 ---
 type: use-case-spec
 status: approved
-updated: 2026-10-22
+updated: 2026-11-04
 owner: Tuan Anh (PO)
 author: Claude Code
 source:
   - docs/product/specs/result-ocr-autoconfirm.md (BR-RA-*, AC-RA-*)
   - docs/product/diagrams/result-ocr/ (UC1–UC3, A1–A5, ST1)
-  - docs/product/decision-log.md D60, D61, D62
+  - docs/product/decision-log.md D60, D61, D62, D63
 ---
 
 # UC-RA-01 — Khai kết quả kèo bằng ảnh và tự chốt kết quả (AI agent)
@@ -27,7 +27,7 @@ Khai kết quả kèo bằng ảnh và tự chốt kết quả
 - Người chơi đã đăng nhập và thuộc danh sách người chơi (roster) của một kèo thi đấu đơn (2 người) hoặc đôi (4 người).
 - Kèo đã qua giờ kết thúc; hồ sơ kết quả đang ở trạng thái mở khai, áp luật mới (`ra_v1`).
 - Còn trong cửa sổ khai 12 giờ (đã giãn qua đêm nếu hạn rơi vào 23:00–07:00).
-- Người chơi chưa dùng hết hạn mức 7 ảnh của hồ sơ.
+- Người chơi chưa dùng hết hạn mức 7 ảnh của mình trong hồ sơ (BR-RA-02; ảnh kháng nghị tính riêng).
 
 ## 4. Hậu điều kiện
 
@@ -94,14 +94,13 @@ Kèo đơn, ảnh rõ, AI đọc được, đội kia đồng ý.
 
 - **Kết quả:** như bước 10.
 
-### AF4 — Kèo đôi: chờ người còn lại, người được trả phần
+### AF4 — Kèo đôi: một người chấp nhận là chốt, người được trả phần
 
 - **Điểm rẽ:** bước 9. **Điều kiện:** kèo đôi.
 
 | Thành viên đội kia | Hệ thống |
 |---|---|
-| 9d. Một người của đội bị xử thua bấm **Đồng ý**. | 10d. Mở thời gian chờ **1 giờ** cho người còn lại, báo "đồng đội đã chấp nhận, còn tới HH:MM để phản đối". |
-| 11d. Người còn lại bấm **Đồng ý**, hoặc không phản hồi. | 12d. Chốt ngay khi người còn lại đồng ý, hoặc chốt khi hết 1 giờ. |
+| 9d. Một người của đội bị xử thua bấm **Đồng ý**. | 10d. Chốt ngay, không chờ người còn lại của đội (D63). |
 
 - **Nhánh người được trả phần:** người đồng ý là người được chủ kèo trả tiền thay. Hệ thống không tính là đội thua chấp nhận, cửa sổ chạy theo mức, và chỉ chốt sớm khi chủ kèo (người trả) cũng đồng ý; hệ thống báo cho chủ kèo.
 - **Kết quả:** như bước 10.
@@ -112,7 +111,7 @@ Kèo đơn, ảnh rõ, AI đọc được, đội kia đồng ý.
 
 | Người chơi khai kết quả | Hệ thống |
 |---|---|
-| 7e. Gửi bản khai đội mình thua. | 8e. Xử như đội thua chấp nhận: kèo đơn chốt ngay; kèo đôi theo AF4. |
+| 7e. Gửi bản khai đội mình thua. | 8e. Xử như đội thua chấp nhận: chốt ngay cho cả kèo đơn và kèo đôi; nhánh người được trả phần theo AF4. |
 
 ### AF6 — Đồng đội gửi thêm bản cùng bên thắng
 
@@ -168,7 +167,7 @@ Kèo đơn, ảnh rõ, AI đọc được, đội kia đồng ý.
 
 ### EX4 — Phản đối tỉ số: tranh chấp tầng 1 (luật bằng chứng)
 
-- **Điểm phát sinh:** bước 9. **Điều kiện:** thành viên đội kia bấm **Phản đối** với lý do "tỉ số sai", hoặc gửi bản khác bên thắng; hoặc đồng đội của người khai gửi bản khác bên thắng; hoặc người còn lại phản đối trong 1 giờ chờ. Người có uy tín Thấp phải kèm ảnh, nếu không bị từ chối (`RESULT_OBJECTION_EVIDENCE_REQUIRED`).
+- **Điểm phát sinh:** bước 9. **Điều kiện:** thành viên đội kia bấm **Phản đối** với lý do "tỉ số sai", hoặc gửi bản khác bên thắng; hoặc đồng đội của người khai gửi bản khác bên thắng. Người có uy tín Thấp phải kèm ảnh, nếu không bị từ chối (`RESULT_OBJECTION_EVIDENCE_REQUIRED`).
 
 | Các thành viên roster | Hệ thống |
 |---|---|
@@ -192,7 +191,7 @@ Kèo đơn, ảnh rõ, AI đọc được, đội kia đồng ý.
 
 | Thành viên bên bị xử thua / Admin | Hệ thống |
 |---|---|
-| 1. Gửi kháng nghị có căn cứ, hoặc bấm **Chấp nhận**, hoặc không làm gì. | 2. Thiếu căn cứ → từ chối (`RESULT_APPEAL_GROUNDS_REQUIRED`), không lên Admin. Chấp nhận (kèo đôi cần đủ người) hoặc hết 6 giờ → chốt theo kết quả tạm. Kháng nghị hợp lệ → đưa vào hàng chờ Admin với lý do "Kháng nghị". |
+| 1. Gửi kháng nghị có căn cứ, hoặc bấm **Chấp nhận**, hoặc không làm gì. | 2. Thiếu căn cứ → từ chối (`RESULT_APPEAL_GROUNDS_REQUIRED`), không lên Admin. Một người của đội bị xử thua Chấp nhận (với "không có kết quả": một người mỗi đội) hoặc hết 6 giờ → chốt theo kết quả tạm. Kháng nghị hợp lệ → đưa vào hàng chờ Admin với lý do "Kháng nghị". |
 | 3. *(Admin)* xem bản khai, ảnh, số AI đọc, tín hiệu ảnh, phán quyết tạm và ghi chú AI; chọn kết quả, viết lý do, đánh giá kháng nghị có căn cứ hay không, xác nhận vi phạm nếu có. | 4. Xem trước tác động, xác nhận hai bước, chốt kết quả cuối, hiện lý do của Admin cho roster. Lưu hồ sơ làm án lệ ẩn danh cho các lần truy hồi sau. |
 
 ### EX7 — Báo sự cố (không có trận, vắng mặt, bỏ dở)

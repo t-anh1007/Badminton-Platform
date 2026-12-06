@@ -1,0 +1,73 @@
+# AD-016b — UC16b Giải quyết tranh chấp kết quả trận
+# Nguồn: docs/thesis/use-cases/thesis-short/UC16b-giai-quyet-tranh-chap-ket-qua.md
+lanes Người chơi | Hệ thống | Admin
+start Người chơi
+act Người chơi: Bấm "Phản đối" hoặc "Báo sự cố"
+if Người chơi: Phản đối vì "Tỉ số sai" | Phản đối vì "Không có trận" hoặc báo sự cố
+else
+  act Hệ thống: Dừng mọi thời hạn, chuyển quản trị viên xem xét
+  goto ADMIN
+endif
+act Hệ thống: Mở 2 giờ nộp ảnh bằng chứng, tạm khóa tiền và điểm của kèo
+act Người chơi: Hai đội nộp ảnh bằng chứng, bấm "Đội tôi đã nộp đủ"
+if Hệ thống: Nộp trong 2 giờ | Hết 2 giờ nộp bằng chứng
+else
+  act Hệ thống: Báo "Đã hết thời gian nộp bằng chứng." và xét với các ảnh đã nộp
+endif
+act Hệ thống: Giữ kín ảnh của mỗi đội tới khi hết giờ hoặc cả hai đội đã nộp đủ
+act Hệ thống: Đọc và xếp mức từng ảnh; ảnh lạ chỉ bị loại riêng ảnh đó
+act Hệ thống: Xét ảnh theo luật bằng chứng
+if Hệ thống: Chỉ một đội có ảnh hợp lệ | Cả hai đội hoặc không đội nào có ảnh hợp lệ
+  act Hệ thống: Lấy kết quả tạm theo đội có ảnh hợp lệ
+else
+  if Hệ thống: Cả hai đội có ảnh hợp lệ | Không đội nào có ảnh hợp lệ
+    act Hệ thống: Nhờ AI đối chiếu ảnh với luật thi đấu và các vụ đã xử trước đó
+    if Hệ thống: AI đủ chắc chắn | AI chưa đủ chắc chắn, chuyển quản trị viên
+    else
+      goto ADMIN
+    endif
+    act Hệ thống: Lấy "Phán quyết tạm" của AI làm kết quả tạm
+  else
+    act Hệ thống: Ghi kết quả tạm "Không có kết quả"
+  endif
+endif
+act Hệ thống: Công bố kết quả tạm kèm lý do, mở 6 giờ kháng nghị
+loop KN
+  if Người chơi: Một người đội bị xử thua bấm "Chấp nhận kết quả" hoặc hết 6 giờ | Đội bị xử thua bấm "Kháng nghị"
+  else
+    act Người chơi: Kèm tối đa 2 ảnh mới hoặc chọn điểm sai cụ thể
+    if Hệ thống: Còn trong 6 giờ | Quá 6 giờ
+    else
+      act Hệ thống: Báo "Đã hết thời gian kháng nghị."
+      goto CHOT
+    endif
+    if Hệ thống: Kháng nghị có căn cứ | Kháng nghị không có căn cứ
+    else
+      act Hệ thống: Báo "Kháng nghị cần kèm ảnh mới hoặc chỉ ra điểm sai cụ thể trong lý do."
+      back KN
+    endif
+    act Hệ thống: Chuyển quản trị viên xem xét kháng nghị
+    goto ADMIN
+  endif
+  goto CHOT
+endloop
+# Luồng riêng: bản khai mức Đỏ chuyển từ UC16a
+start Hệ thống
+act Hệ thống: Bản khai mức Đỏ từ UC16a: dừng mọi thời hạn, chuyển quản trị viên xem xét
+goto ADMIN
+anchor ADMIN
+loop AD
+  act Admin: Mở hồ sơ, xem bản khai, ảnh, tỉ số AI đọc và kết quả tạm
+  if Hệ thống: Admin quyết định trong 48 giờ | Quá 48 giờ chưa quyết định
+  else
+    act Hệ thống: Nhắc Admin, không tự chia tiền
+    back AD
+  endif
+endloop
+act Admin: Chọn kết quả cuối, nhập lý do
+act Admin: Xem trước ảnh hưởng tới tiền và điểm, xác nhận hai bước
+act Hệ thống: Chốt theo quyết định của quản trị viên
+anchor CHOT
+act Hệ thống: Chốt kết quả, chia khoản giữ chờ kết quả, cập nhật điểm
+act Hệ thống: Thông báo kết quả cuối cho cả kèo
+stop Hệ thống: Kết quả đã chốt

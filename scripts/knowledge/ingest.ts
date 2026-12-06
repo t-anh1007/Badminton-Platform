@@ -3,8 +3,8 @@
 // Chạy: npx dotenv -e .env -- npx tsx scripts/knowledge/ingest.ts
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
-import { upsertChunks, type KnowledgeInput } from '../../services/matchmaking-service/src/domain/knowledge.js';
-import { aiChainsFromEnv } from '../../services/matchmaking-service/src/lib/aiClients.js';
+import { upsertChunks, type KnowledgeInput } from '../../services/matchmaking-service/src/domain/ai/knowledge.js';
+import { aiChainsFromEnv } from '../../services/matchmaking-service/src/clients/ai.js';
 import { prisma } from '../../services/matchmaking-service/src/lib/prisma.js';
 
 const root = fileURLToPath(new URL('../../', import.meta.url));

@@ -1,0 +1,93 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<bpmn:definitions xmlns:bpmn="http://www.omg.org/spec/BPMN/20100524/MODEL" xmlns:bpmndi="http://www.omg.org/spec/BPMN/20100524/DI" xmlns:dc="http://www.omg.org/spec/DD/20100524/DC" xmlns:di="http://www.omg.org/spec/DD/20100524/DI" id="Defs_Proc_ChuSan" targetNamespace="http://courtin.local/bpmn">
+<bpmn:collaboration id="Collab_Proc_ChuSan"><bpmn:participant id="Pool_Proc_ChuSan" name="TO-BE — Trở thành chủ sân" processRef="Proc_ChuSan"/></bpmn:collaboration>
+<bpmn:process id="Proc_ChuSan" isExecutable="false">
+<bpmn:laneSet id="LaneSet_Proc_ChuSan">
+<bpmn:lane id="L_nc" name="Người chơi"><bpmn:flowNodeRef>S</bpmn:flowNodeRef><bpmn:flowNodeRef>T_form</bpmn:flowNodeRef><bpmn:flowNodeRef>T_see</bpmn:flowNodeRef><bpmn:flowNodeRef>G_re</bpmn:flowNodeRef><bpmn:flowNodeRef>E_stop</bpmn:flowNodeRef><bpmn:flowNodeRef>T_refresh</bpmn:flowNodeRef><bpmn:flowNodeRef>E_ok</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="L_ht" name="Hệ thống"><bpmn:flowNodeRef>T_val</bpmn:flowNodeRef><bpmn:flowNodeRef>G_val</bpmn:flowNodeRef><bpmn:flowNodeRef>T_create</bpmn:flowNodeRef><bpmn:flowNodeRef>T_appr</bpmn:flowNodeRef><bpmn:flowNodeRef>P1</bpmn:flowNodeRef><bpmn:flowNodeRef>T_wallet</bpmn:flowNodeRef><bpmn:flowNodeRef>T_role</bpmn:flowNodeRef><bpmn:flowNodeRef>P2</bpmn:flowNodeRef></bpmn:lane>
+<bpmn:lane id="L_ad" name="Admin"><bpmn:flowNodeRef>T_review</bpmn:flowNodeRef><bpmn:flowNodeRef>G_dec</bpmn:flowNodeRef><bpmn:flowNodeRef>T_reject</bpmn:flowNodeRef></bpmn:lane>
+</bpmn:laneSet>
+<bpmn:startEvent id="S" name="Muốn trở thành chủ sân"><bpmn:outgoing>f01</bpmn:outgoing></bpmn:startEvent>
+<bpmn:userTask id="T_form" name="Nhập tên tổ chức, thông tin liên hệ; gửi hồ sơ"><bpmn:incoming>f01</bpmn:incoming><bpmn:incoming>f04</bpmn:incoming><bpmn:incoming>f11</bpmn:incoming><bpmn:outgoing>f02</bpmn:outgoing></bpmn:userTask>
+<bpmn:serviceTask id="T_val" name="Kiểm dữ liệu; kiểm tài khoản chưa có hồ sơ đang hiệu lực"><bpmn:incoming>f02</bpmn:incoming><bpmn:outgoing>f03</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:exclusiveGateway id="G_val" name="Hợp lệ?"><bpmn:incoming>f03</bpmn:incoming><bpmn:outgoing>f04</bpmn:outgoing><bpmn:outgoing>f05</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:serviceTask id="T_create" name="Tạo hồ sơ Chờ duyệt (mã NCC-…), báo Admin"><bpmn:documentation>Nộp lại sau khi bị từ chối: cập nhật chính hồ sơ cũ về Chờ duyệt, xóa lý do cũ (BR-VEN-01).</bpmn:documentation><bpmn:incoming>f05</bpmn:incoming><bpmn:outgoing>f06</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:userTask id="T_review" name="Xem hồ sơ trong hàng chờ Duyệt chủ sân"><bpmn:incoming>f06</bpmn:incoming><bpmn:outgoing>f07</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="G_dec" name="Duyệt hồ sơ?"><bpmn:incoming>f07</bpmn:incoming><bpmn:outgoing>f08</bpmn:outgoing><bpmn:outgoing>f13</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:userTask id="T_reject" name="Nhập lý do, từ chối hồ sơ"><bpmn:incoming>f08</bpmn:incoming><bpmn:outgoing>f09</bpmn:outgoing></bpmn:userTask>
+<bpmn:userTask id="T_see" name="Nhận thông báo, xem lý do từ chối"><bpmn:incoming>f09</bpmn:incoming><bpmn:outgoing>f10</bpmn:outgoing></bpmn:userTask>
+<bpmn:exclusiveGateway id="G_re" name="Nộp lại?"><bpmn:incoming>f10</bpmn:incoming><bpmn:outgoing>f11</bpmn:outgoing><bpmn:outgoing>f12</bpmn:outgoing></bpmn:exclusiveGateway>
+<bpmn:endEvent id="E_stop" name="Không trở thành chủ sân"><bpmn:incoming>f12</bpmn:incoming></bpmn:endEvent>
+<bpmn:serviceTask id="T_appr" name="Hồ sơ Đã duyệt; phát ProviderApproved; báo người nộp"><bpmn:incoming>f13</bpmn:incoming><bpmn:outgoing>f14</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:parallelGateway id="P1" name=""><bpmn:incoming>f14</bpmn:incoming><bpmn:outgoing>f15</bpmn:outgoing><bpmn:outgoing>f16</bpmn:outgoing></bpmn:parallelGateway>
+<bpmn:serviceTask id="T_wallet" name="Tạo ví kinh doanh số dư 0 (finance-service)"><bpmn:incoming>f15</bpmn:incoming><bpmn:outgoing>f17</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:serviceTask id="T_role" name="Cộng vai Chủ sân, giữ vai Người chơi (account-service)"><bpmn:incoming>f16</bpmn:incoming><bpmn:outgoing>f18</bpmn:outgoing></bpmn:serviceTask>
+<bpmn:parallelGateway id="P2" name=""><bpmn:incoming>f17</bpmn:incoming><bpmn:incoming>f18</bpmn:incoming><bpmn:outgoing>f19</bpmn:outgoing></bpmn:parallelGateway>
+<bpmn:userTask id="T_refresh" name="Mở lại trang; làm mới phiên, chuyển ngữ cảnh Chủ sân"><bpmn:documentation>Vai trò mới chưa có trong phiên (sự kiện xử lý bất đồng bộ): hệ thống đề nghị làm mới phiên hoặc đăng nhập lại.</bpmn:documentation><bpmn:incoming>f19</bpmn:incoming><bpmn:outgoing>f20</bpmn:outgoing></bpmn:userTask>
+<bpmn:endEvent id="E_ok" name="Vào khu vực quản lý sân (UC24)"><bpmn:documentation>Sau này nếu Admin khóa tài khoản, hồ sơ chuyển Tạm ngưng; mở khóa thì trở lại Đã duyệt.</bpmn:documentation><bpmn:incoming>f20</bpmn:incoming></bpmn:endEvent>
+<bpmn:sequenceFlow id="f01" name="" sourceRef="S" targetRef="T_form"/>
+<bpmn:sequenceFlow id="f02" name="" sourceRef="T_form" targetRef="T_val"/>
+<bpmn:sequenceFlow id="f03" name="" sourceRef="T_val" targetRef="G_val"/>
+<bpmn:sequenceFlow id="f04" name="[không]" sourceRef="G_val" targetRef="T_form"/>
+<bpmn:sequenceFlow id="f05" name="[có]" sourceRef="G_val" targetRef="T_create"/>
+<bpmn:sequenceFlow id="f06" name="" sourceRef="T_create" targetRef="T_review"/>
+<bpmn:sequenceFlow id="f07" name="" sourceRef="T_review" targetRef="G_dec"/>
+<bpmn:sequenceFlow id="f08" name="[không]" sourceRef="G_dec" targetRef="T_reject"/>
+<bpmn:sequenceFlow id="f09" name="" sourceRef="T_reject" targetRef="T_see"/>
+<bpmn:sequenceFlow id="f10" name="" sourceRef="T_see" targetRef="G_re"/>
+<bpmn:sequenceFlow id="f11" name="[có]" sourceRef="G_re" targetRef="T_form"/>
+<bpmn:sequenceFlow id="f12" name="[không]" sourceRef="G_re" targetRef="E_stop"/>
+<bpmn:sequenceFlow id="f13" name="[có]" sourceRef="G_dec" targetRef="T_appr"/>
+<bpmn:sequenceFlow id="f14" name="" sourceRef="T_appr" targetRef="P1"/>
+<bpmn:sequenceFlow id="f15" name="" sourceRef="P1" targetRef="T_wallet"/>
+<bpmn:sequenceFlow id="f16" name="" sourceRef="P1" targetRef="T_role"/>
+<bpmn:sequenceFlow id="f17" name="" sourceRef="T_wallet" targetRef="P2"/>
+<bpmn:sequenceFlow id="f18" name="" sourceRef="T_role" targetRef="P2"/>
+<bpmn:sequenceFlow id="f19" name="" sourceRef="P2" targetRef="T_refresh"/>
+<bpmn:sequenceFlow id="f20" name="" sourceRef="T_refresh" targetRef="E_ok"/>
+</bpmn:process>
+<bpmndi:BPMNDiagram id="Diag_Proc_ChuSan"><bpmndi:BPMNPlane id="Plane_Proc_ChuSan" bpmnElement="Collab_Proc_ChuSan">
+<bpmndi:BPMNShape id="Pool_Proc_ChuSan_di" bpmnElement="Pool_Proc_ChuSan" isHorizontal="true"><dc:Bounds x="160" y="80" width="2750" height="450"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_nc_di" bpmnElement="L_nc" isHorizontal="true"><dc:Bounds x="190" y="80" width="2720" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_ht_di" bpmnElement="L_ht" isHorizontal="true"><dc:Bounds x="190" y="230" width="2720" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="L_ad_di" bpmnElement="L_ad" isHorizontal="true"><dc:Bounds x="190" y="380" width="2720" height="150"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="S_di" bpmnElement="S"><dc:Bounds x="262" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="220" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_form_di" bpmnElement="T_form"><dc:Bounds x="390" y="115" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_val_di" bpmnElement="T_val"><dc:Bounds x="560" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_val_di" bpmnElement="G_val" isMarkerVisible="true"><dc:Bounds x="765" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="730" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_create_di" bpmnElement="T_create"><dc:Bounds x="900" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_review_di" bpmnElement="T_review"><dc:Bounds x="1070" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_dec_di" bpmnElement="G_dec" isMarkerVisible="true"><dc:Bounds x="1275" y="430" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1240" y="484" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_reject_di" bpmnElement="T_reject"><dc:Bounds x="1410" y="415" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_see_di" bpmnElement="T_see"><dc:Bounds x="1580" y="115" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="G_re_di" bpmnElement="G_re" isMarkerVisible="true"><dc:Bounds x="1785" y="130" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1750" y="184" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_stop_di" bpmnElement="E_stop"><dc:Bounds x="1962" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="1920" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_appr_di" bpmnElement="T_appr"><dc:Bounds x="1580" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P1_di" bpmnElement="P1"><dc:Bounds x="1785" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="1750" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_wallet_di" bpmnElement="T_wallet"><dc:Bounds x="1920" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_role_di" bpmnElement="T_role"><dc:Bounds x="2090" y="265" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="P2_di" bpmnElement="P2"><dc:Bounds x="2295" y="280" width="50" height="50"/><bpmndi:BPMNLabel><dc:Bounds x="2260" y="334" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="T_refresh_di" bpmnElement="T_refresh"><dc:Bounds x="2430" y="115" width="120" height="80"/></bpmndi:BPMNShape>
+<bpmndi:BPMNShape id="E_ok_di" bpmnElement="E_ok"><dc:Bounds x="2642" y="137" width="36" height="36"/><bpmndi:BPMNLabel><dc:Bounds x="2600" y="177" width="120" height="40"/></bpmndi:BPMNLabel></bpmndi:BPMNShape>
+<bpmndi:BPMNEdge id="f01_di" bpmnElement="f01"><di:waypoint x="298" y="155"/><di:waypoint x="390" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f02_di" bpmnElement="f02"><di:waypoint x="450" y="195"/><di:waypoint x="450" y="305"/><di:waypoint x="560" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f03_di" bpmnElement="f03"><di:waypoint x="680" y="305"/><di:waypoint x="765" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f04_di" bpmnElement="f04"><di:waypoint x="790" y="280"/><di:waypoint x="790" y="155"/><di:waypoint x="510" y="155"/><bpmndi:BPMNLabel><dc:Bounds x="794" y="133" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f05_di" bpmnElement="f05"><di:waypoint x="815" y="305"/><di:waypoint x="900" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="904" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f06_di" bpmnElement="f06"><di:waypoint x="960" y="345"/><di:waypoint x="960" y="455"/><di:waypoint x="1070" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f07_di" bpmnElement="f07"><di:waypoint x="1190" y="455"/><di:waypoint x="1275" y="455"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f08_di" bpmnElement="f08"><di:waypoint x="1325" y="455"/><di:waypoint x="1410" y="455"/><bpmndi:BPMNLabel><dc:Bounds x="1414" y="433" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f09_di" bpmnElement="f09"><di:waypoint x="1470" y="415"/><di:waypoint x="1470" y="155"/><di:waypoint x="1580" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f10_di" bpmnElement="f10"><di:waypoint x="1700" y="155"/><di:waypoint x="1785" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f11_di" bpmnElement="f11"><di:waypoint x="1810" y="130"/><di:waypoint x="1810" y="90"/><di:waypoint x="450" y="90"/><di:waypoint x="450" y="115"/><bpmndi:BPMNLabel><dc:Bounds x="1814" y="68" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f12_di" bpmnElement="f12"><di:waypoint x="1835" y="155"/><di:waypoint x="1962" y="155"/><bpmndi:BPMNLabel><dc:Bounds x="1966" y="133" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f13_di" bpmnElement="f13"><di:waypoint x="1300" y="430"/><di:waypoint x="1300" y="305"/><di:waypoint x="1580" y="305"/><bpmndi:BPMNLabel><dc:Bounds x="1304" y="283" width="90" height="20"/></bpmndi:BPMNLabel></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f14_di" bpmnElement="f14"><di:waypoint x="1700" y="305"/><di:waypoint x="1785" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f15_di" bpmnElement="f15"><di:waypoint x="1835" y="305"/><di:waypoint x="1920" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f16_di" bpmnElement="f16"><di:waypoint x="1810" y="280"/><di:waypoint x="1810" y="240"/><di:waypoint x="2150" y="240"/><di:waypoint x="2150" y="265"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f17_di" bpmnElement="f17"><di:waypoint x="1980" y="345"/><di:waypoint x="1980" y="370"/><di:waypoint x="2320" y="370"/><di:waypoint x="2320" y="330"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f18_di" bpmnElement="f18"><di:waypoint x="2210" y="305"/><di:waypoint x="2295" y="305"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f19_di" bpmnElement="f19"><di:waypoint x="2320" y="280"/><di:waypoint x="2320" y="155"/><di:waypoint x="2430" y="155"/></bpmndi:BPMNEdge>
+<bpmndi:BPMNEdge id="f20_di" bpmnElement="f20"><di:waypoint x="2550" y="155"/><di:waypoint x="2642" y="155"/></bpmndi:BPMNEdge>
+</bpmndi:BPMNPlane></bpmndi:BPMNDiagram>
+</bpmn:definitions>

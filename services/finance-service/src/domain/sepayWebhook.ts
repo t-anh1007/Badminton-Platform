@@ -1,7 +1,7 @@
 import { prisma } from '../lib/prisma.js';
 import { writeOutbox } from '../lib/outbox.js';
 import { postLedgerEntry, getOrCreateWallet } from './wallet.js';
-import { fetchPaymentStatus } from '../lib/venueBookingClient.js';
+import { fetchPaymentStatus } from '../clients/venueBooking.js';
 import { ensurePlatformWallet } from './wallet.js';
 import { reserveMatchContributionFromSepay } from './matchFee.js';
 

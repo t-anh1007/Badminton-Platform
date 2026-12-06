@@ -1,5 +1,5 @@
 import type { ConsumeMessage } from 'amqplib';
-import { connectRabbitMQ, shouldRequeue } from '@khoaluantn/eventbus';
+import { connectRabbitMQ, rejectEvent } from '@khoaluantn/eventbus';
 import { env } from '../lib/env.js';
 import type { FinanceUiInvalidatedPayload } from './financeInvalidation.js';
 import type { FinanceRealtimeHub } from './financeRealtimeHub.js';
@@ -24,7 +24,7 @@ export async function bootstrapFinanceRealtimeConsumer(hub: FinanceRealtimeHub):
       hub.publish(message.properties.messageId ?? `${message.fields.deliveryTag}`, envelope.payload, envelope.occurredAt);
       channel.ack(message);
     } catch (error) {
-      channel.nack(message, false, shouldRequeue(error, message));
+      void rejectEvent(channel, message, error);
     }
   });
   return async () => {

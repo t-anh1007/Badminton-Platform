@@ -1,8 +1,8 @@
 import { afterAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma.js';
-import { searchKnowledge, upsertChunks } from '../src/domain/knowledge.js';
-import type { AiChains } from '../src/lib/aiClients.js';
+import { searchKnowledge, upsertChunks } from '../src/domain/ai/knowledge.js';
+import type { AiChains } from '../src/clients/ai.js';
 
 const run = randomUUID().slice(0, 8);
 const id = (ref: string) => `${ref}#test-${run}`;

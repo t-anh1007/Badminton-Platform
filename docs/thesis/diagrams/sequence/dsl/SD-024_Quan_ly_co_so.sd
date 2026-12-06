@@ -1,0 +1,114 @@
+# SD-024 — UC24 Quản lý cơ sở và sân con
+# Nguồn: docs/thesis/use-cases/thesis-short/UC24-quan-ly-co-so-va-san-con.md; code: apps/web/src/pages/manage/{ManageVenuesPage,ManageVenueDetailPage,OperationalShutdownDialog}.tsx,
+# services/venue-booking-service/src/routes/{venues,schedule,uploads,operationalShutdown}.ts, domain/{venue,court,schedule,operationalShutdown}.ts.
+# Sự kiện qua RabbitMQ vẽ thành thông điệp gửi thẳng tới service nhận.
+title UC24 - Quản lý cơ sở và sân con
+actor O Chủ sân
+boundary UI ManageVenuesPage
+control GW API Gateway
+control VB Venue Booking Service
+entity VDB Venue DB
+entity R2 Cloudflare R2
+control FIN Finance Service
+actor P Người chơi
+
+banner Basic Flow — Tạo cơ sở, sân con, giờ hoạt động và bảng giá
+O -> UI : 1: Bấm "Thêm cơ sở"; nhập tên, chọn vị trí trên bản đồ, tỉnh/thành, tiện ích
+O -> UI : 2: Bấm "+ Thêm sân", đặt tên, chọn 1–5 ảnh mỗi sân
+loop [Mỗi ảnh]
+  UI -> GW : 2.1: POST /providers/me/uploads { mimeType }
+  GW -> VB : 2.1.1: Forward (chuyển tiếp)
+  VB --> GW : 201 { uploadUrl, objectKey }
+  deactivate GW VB
+  UI -> R2 : 2.2: PUT ảnh
+  deactivate R2
+end
+O -> UI : 3: Thiết lập ngày mở cửa, giờ mở/đóng, giá mỗi giờ, ngày áp dụng giá; bấm "Tạo cơ sở"
+alt [Chưa có sân con]
+  UI --> O : Báo "Thêm ít nhất một sân con trước khi lưu cơ sở."
+else [Đủ thông tin]
+  UI -> GW : 3.1: POST /venues { name, lat, lng, address, provinceCode, amenities, images }
+  GW -> VB : 3.1.1: Forward (chuyển tiếp)
+  VB -> VDB : 3.1.1.1: Kiểm hồ sơ chủ sân đã duyệt & thông tin bắt buộc
+  alt [Chưa duyệt hoặc thiếu thông tin]
+    VB --> GW : 403 PROVIDER_NOT_APPROVED | 400 MISSING_FIELDS | MISSING_COORDINATES
+    UI --> O : Báo trường còn thiếu, nhập lại (bước 1)
+  else [Hợp lệ]
+    VB -> VDB : 3.1.1.2: Tạo cơ sở
+    VB --> GW : 201 { venue }
+    deactivate GW VB VDB
+    loop [Mỗi sân con]
+      UI -> GW : 3.2: POST /venues/:venueId/courts { name, images[] }
+      UI -> GW : 3.3: PUT /courts/:courtId/operating-hours { hours[] }
+      UI -> GW : 3.4: POST /courts/:courtId/pricing { rules[], effectiveFrom }
+      UI -> GW : 3.5: POST /courts/:courtId/booking-rule (quy tắc mặc định)
+      GW -> VB : Forward (chuyển tiếp) từng yêu cầu
+      VB -> VDB : Tạo sân con, lưu giờ hoạt động, bảng giá, quy tắc đặt sân
+      alt [Một bước cấu hình lỗi]
+        VB --> GW : 4xx { code }
+        UI --> O : Báo cơ sở đã tạo nhưng cấu hình sân con chưa hoàn tất; mở cơ sở để bổ sung
+      else [Thành công]
+        VB --> GW : 201 / 200
+      end
+    end
+    UI --> O : Báo đã tạo cơ sở và cấu hình hoàn chỉnh các sân con (cơ sở xuất hiện trong tìm kiếm)
+  end
+end
+deactivate O UI GW VB VDB
+
+banner A1 — Chỉnh giờ hoạt động hoặc bảng giá (sau bước 3)
+O -> UI : 4: Mở cơ sở, sửa giờ hoặc giá, bấm lưu
+UI -> GW : 4.1: PUT /courts/:courtId/operating-hours hoặc POST /courts/:courtId/pricing
+GW -> VB : 4.1.1: Forward (chuyển tiếp)
+VB -> VDB : 4.1.1.1: Khóa lịch sân, kiểm lịch đã xác nhận nằm ngoài giờ mở mới
+alt [Có lịch đã xác nhận nằm ngoài giờ mở]
+  VB --> GW : 409 { code: BLOCKED_BY_FUTURE_BOOKINGS, bookings[] }
+  UI --> O : Không lưu, liệt kê các lịch bị vướng
+else [Hợp lệ]
+  VB -> VDB : 4.1.1.2: Lưu thay đổi (lượt đặt sân đã có giữ nguyên giá lúc đặt)
+  VB --> GW : 200
+  UI --> O : Báo đã lưu
+end
+deactivate O UI GW VB VDB
+
+banner A2 — Ngừng hoạt động sân hoặc cơ sở, kích hoạt lại (sau bước 3)
+O -> UI : 5: Chọn "Ngừng nhận lịch đặt mới", "Đóng cửa từ ngày đã chọn" hoặc "Ngừng hoạt động ngay do sự cố" (kèm lý do)
+UI -> GW : 5.1: POST /operational-shutdowns/:scopeType/:id/preview { mode, closeDate?, reason? }
+GW -> VB : 5.1.1: Forward (chuyển tiếp)
+VB -> VDB : 5.1.1.1: Liệt kê lịch đặt & giữ chỗ bị ảnh hưởng
+VB -> FIN : 5.1.1.2: Xin số tiền đã thanh toán của các lịch bị ảnh hưởng
+FIN --> VB : 200 { amounts }
+VB --> GW : 200 { số lịch bị hủy, tiền dự kiến hoàn, previewToken }
+deactivate GW VB VDB FIN
+UI --> O : Hiển thị số lịch bị hủy và số tiền dự kiến hoàn cho khách
+O -> UI : 6: Bấm xác nhận
+UI -> GW : 6.1: POST /operational-shutdowns/:scopeType/:id/confirm { mode, …, previewToken }
+GW -> VB : 6.1.1: Forward (chuyển tiếp)
+VB -> VDB : 6.1.1.1: Khóa phạm vi, so ảnh hưởng hiện tại với previewToken
+alt [Lịch đặt đã thay đổi từ lúc xem trước]
+  VB --> GW : 409 { code: SHUTDOWN_PREVIEW_CHANGED }
+  UI --> O : Báo "Lịch đặt đã thay đổi. Vui lòng xem lại ảnh hưởng trước khi xác nhận."
+else [Khớp]
+  VB -> VDB : 6.1.1.2: Lưu kế hoạch ngừng hoạt động & danh sách lịch cần hủy, nhả giữ chỗ bị ảnh hưởng
+  VB --> GW : 200 { shutdown }
+  UI --> O : Hiển thị kế hoạch ngừng hoạt động
+  loop [Theo lô, tới khi hủy xong các lịch bị ảnh hưởng]
+    VB -> VB : 6.2: Bộ hẹn giờ: processOperationalShutdownItems()
+    VB -> VDB : 6.2.1: Hủy lịch đặt; outbox BookingCancelled (hoàn 100%) & thông báo bắt buộc
+    VB -> FIN : 6.3: BookingCancelled (qua RabbitMQ): hoàn 100% vào ví khách
+    VB -> P : 6.4: Thông báo lịch đặt bị hủy do sân ngừng hoạt động (qua RabbitMQ)
+  end
+end
+deactivate O UI GW VB VDB FIN P
+O -> UI : 7: Bấm kích hoạt lại khi các lịch bị ảnh hưởng đã hủy xong
+UI -> GW : 7.1: POST /operational-shutdowns/:scopeType/:id/reactivate
+GW -> VB : 7.1.1: Forward (chuyển tiếp)
+VB -> VDB : 7.1.1.1: Kiểm sân đã ngừng & các lịch đã hủy xong
+alt [Chưa ngừng hẳn hoặc còn đang hủy lịch]
+  VB --> GW : 409 { code: SHUTDOWN_NOT_INACTIVE | SHUTDOWN_CANCELLATION_IN_PROGRESS }
+  UI --> O : Báo chưa thể kích hoạt lại
+else [Đã hủy xong]
+  VB -> VDB : 7.1.1.2: Kết thúc kế hoạch, mở lại sân để nhận lịch đặt
+  VB --> GW : 200 { status: active, restoredCourtCount }
+  UI --> O : Báo sân đã hoạt động lại
+end

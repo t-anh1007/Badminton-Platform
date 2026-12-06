@@ -10,7 +10,7 @@ import { createCompetitionRouter } from './routes/competition.js';
 import { createRewardRouter } from './routes/rewards.js';
 import { createInternalRouter } from './routes/internal.js';
 import { createPrivateObjectStorageClientFromEnv, type PrivateObjectStorageClient } from '@khoaluantn/object-storage';
-import { aiChainsFromEnv, type AiChains } from './lib/aiClients.js';
+import { aiChainsFromEnv, type AiChains } from './clients/ai.js';
 
 const SERVICE_NAME = 'matchmaking-service';
 

@@ -3,12 +3,12 @@ import request from 'supertest';
 import { resetCircuitBreaker, type OcrReading } from '@khoaluantn/ai';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { objectV2, submitClaimV2 } from '../src/domain/resultClaimsV2.js';
-import { openEvidenceWindow, submitDisputeEvidence, tier1Decide } from '../src/domain/resultDisputeV2.js';
-import { sweepAllResultDeadlines } from '../src/domain/resultSweepV2.js';
-import { evidenceSealed } from '../src/domain/resultCaseViewV2.js';
-import type { AiChains } from '../src/lib/aiClients.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { objectV2, submitClaimV2 } from '../src/domain/result/resultClaimsV2.js';
+import { openEvidenceWindow, submitDisputeEvidence, tier1Decide } from '../src/domain/result/resultDisputeV2.js';
+import { sweepAllResultDeadlines } from '../src/domain/result/resultSweepV2.js';
+import { evidenceSealed } from '../src/domain/result/resultCaseViewV2.js';
+import type { AiChains } from '../src/clients/ai.js';
 import {
   HOUR, MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, token, v2Fixture, venueBookingClient,
 } from './resultV2TestUtils.js';

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { getAdminAccountIdentities, listAdminAccounts, lockAccount, unlockAccount } from '../domain/adminAccounts.js';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 

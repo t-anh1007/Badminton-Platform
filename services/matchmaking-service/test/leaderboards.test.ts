@@ -5,7 +5,7 @@ import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
 import type { AccountClient } from '../src/clients/account.js';
-import { sweepRatingAging } from '../src/domain/passport.js';
+import { sweepRatingAging } from '../src/domain/passport/passport.js';
 import { purgeResultCases } from './resultTestUtils.js';
 
 const names = new Map<string, string>();

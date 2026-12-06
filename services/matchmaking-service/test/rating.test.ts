@@ -9,7 +9,7 @@ import {
   redeclarationRating,
   updateRating,
   type RatingResult,
-} from '../src/domain/rating.js';
+} from '../src/domain/passport/rating.js';
 
 describe('F-01 — Glicko-2 rating with uncertainty', () => {
   it('AC-F01-1: cold-start TB has the approved center and high uncertainty', () => {

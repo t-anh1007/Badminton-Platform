@@ -79,7 +79,7 @@ import {
   decideRatingCorrection,
 } from '../domain/community.js';
 import { requireAdmin, requireAuth, requirePlayer, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
 
 const uuid = z.string().uuid();

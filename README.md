@@ -133,8 +133,8 @@ Bằng chứng: [docs/benchmarks/load.mjs](docs/benchmarks/load.mjs) ·
 
 | Chỉ số | Kết quả | Phạm vi |
 |---|---:|---|
-| Test thực thi pass | **298 test** | Venue Booking 117 · Finance 95 · Matchmaking 77 · Object Storage 9 |
-| Test inventory tĩnh | **486 test case / 108 file**, cộng **11 E2E** | toàn repo (chưa chứng minh pass rate) |
+| Test thực thi pass | **1.080 / 1.080 test** (0 fail) | Web 264 · Account 61 · Venue Booking 176 · Finance 139 · Matchmaking 341 · Community 29 · AI 45 · Object Storage 21 · Eventbus 4 |
+| Kiểm tra tĩnh | **`tsc -b` + oxlint: 0 lỗi** | toàn bộ web, service và package; cộng **11 E2E** Playwright |
 
 #### Automation / productivity
 
@@ -718,28 +718,41 @@ Chi tiết: [docs/architecture/data-model.md](docs/architecture/data-model.md).
 ## 8. Cấu trúc dự án
 
 ```text
-apps/
-  web/                     React 19 + Vite + Tailwind (Vercel)
+apps/web/src/
+  main.tsx · App.tsx        Điểm vào và khai báo route
+  app/                      Khung ứng dụng: layout (Navbar, Footer, Admin/Manage layout), routing (RoleGuard)
+  api/                      Client gọi API theo service (account, venueBooking, finance, match, community…)
+  features/                 Mỗi nghiệp vụ một thư mục: trang + component + test đặt cạnh
+    auth/ profile/ home/ venues/ booking/ matches/ results/ passport/
+    rewards/ finance/ community/ support/ notifications/ manage/ admin/
+  shared/                   Dùng chung: ui/ (design system), lib/ (format, giá sân), hooks/, map/ (Leaflet)
+  session/ · realtime/      Phiên đăng nhập, WebSocket làm mới dữ liệu
+  test/                     Setup vitest + test xuyên nhiều màn hình
 services/
-  api-gateway/             Cửa vào HTTP: JWT verify · rate-limit · routing
-  account-service/         Tài khoản, phân quyền, JWT
-  venue-booking-service/   Sân, lịch, tìm kiếm, booking + chống đặt trùng
-  finance-service/         Ví, ledger, SePay, rút tiền, tranh chấp
-  matchmaking-service/     Ghép kèo, Passport, WebSocket
-  community-service/       Bài viết, kiểm duyệt, hỗ trợ, chatbot
+  api-gateway/              Cửa vào HTTP: JWT verify · rate-limit · routing
+  account-service/          Tài khoản, phân quyền, JWT
+  venue-booking-service/    Sân, lịch, tìm kiếm, booking + chống đặt trùng
+  finance-service/          Ví, ledger, SePay, rút tiền, tranh chấp
+  matchmaking-service/      Ghép kèo, Passport, kết quả, WebSocket
+  community-service/        Bài viết, kiểm duyệt, hỗ trợ, chatbot
 packages/
-  shared/                  Types/DTO/event schema dùng chung
-  eventbus/                RabbitMQ + outbox relay
-  object-storage/          Cloudflare R2 (S3 API)
-  ai/                      Rating · compat · group · LLM (Gemini)
-infra/                     Script khởi tạo PostgreSQL (schema per service)
+  server-kit/               Hạ tầng HTTP chung: AppError, bộ bắt lỗi route, JWT, phân quyền
+  shared/                   Types/DTO/event schema dùng chung FE + BE
+  eventbus/                 RabbitMQ + outbox relay
+  object-storage/           Cloudflare R2 (S3 API)
+  ai/                       Rating · compat · group · LLM (Gemini)
+infra/                      Script khởi tạo PostgreSQL (schema per service)
+scripts/                    Seed, đánh giá AI, sinh sơ đồ, chạy E2E
+docs/                       Sản phẩm · kiến trúc · quyết định · khóa luận
+e2e/                        Playwright
 docker-compose.infrastructure.yml   PostgreSQL · Redis · RabbitMQ · MinIO (local)
-docs/                      Sản phẩm · kiến trúc · quyết định · kế hoạch
-e2e/                       Playwright
 ```
 
-Mỗi service: `src/{routes,controllers,domain,repo,events}` +
-`prisma/schema.prisma` (schema riêng).
+Mỗi service theo lớp: `routes/` (nhận HTTP, kiểm tra input bằng Zod) →
+`domain/` (nghiệp vụ; matchmaking chia tiếp `match/ result/ passport/ reward/ ai/`)
+→ Prisma. Ngoài ra `events/` (consumer RabbitMQ), `clients/` (gọi service khác),
+`lib/` (env, prisma, outbox), `middleware/`, `prisma/schema.prisma` (schema riêng)
+và `test/`.
 
 ---
 

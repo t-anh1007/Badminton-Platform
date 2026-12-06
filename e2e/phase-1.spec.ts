@@ -7,7 +7,7 @@ import { PrismaClient as FinancePrismaClient } from '../services/finance-service
 import { recordBookingRevenue } from '../services/finance-service/src/domain/revenue.js';
 import { releaseBookingRevenue } from '../services/finance-service/src/domain/revenueRelease.js';
 import { refundCancelledBooking } from '../services/finance-service/src/domain/refund.js';
-import { handlePaymentCompleted } from '../services/venue-booking-service/src/lib/eventConsumer.js';
+import { handlePaymentCompleted } from '../services/venue-booking-service/src/events/eventConsumer.js';
 
 const accountDb = new AccountPrismaClient();
 const venueDb = new VenuePrismaClient();

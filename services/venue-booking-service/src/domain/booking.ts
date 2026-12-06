@@ -39,6 +39,9 @@ export async function createBookingFromHold(userId: string, holdId: string) {
     await assertCourtAcceptsCommitment(tx, hold.courtId, hold.endAt, hold.createdAt);
 
     const priceSnapshot = await calculateBookingPrice(hold.courtId, hold.startAt, hold.endAt);
+    if (priceSnapshot <= 0n) {
+      throw new AppError('INVALID_PRICE', 'Khung giờ này chưa có giá sân, không thể đặt.', 409);
+    }
 
     // KHÔNG xóa hold ở đây (sửa lỗi P1 Codex): spec BOK-07 xóa hold ở BƯỚC XÁC
     // NHẬN (bước 5), không phải lúc tạo booking. Xóa sớm mở lại slot ngay lập tức
@@ -103,16 +106,15 @@ export async function getMatchContext(bookingId: string) {
   });
   if (!booking) throw new AppError('BOOKING_NOT_FOUND', 'Không tìm thấy lượt đặt sân.', 404);
 
-  if (booking.status === 'held' && !isStillPayable(booking) && booking.shutdownItems.length === 0) {
-    await prisma.booking.update({ where: { id: booking.id }, data: { status: 'cancelled' } });
-    booking.status = 'cancelled';
-  }
+  // Chỉ đọc: held quá hạn trả trạng thái suy ra 'cancelled', việc ghi DB để job
+  // reapExpiredHeldBookings làm (GET không được có tác dụng phụ).
+  const derivedCancelled = booking.status === 'held' && (!isStillPayable(booking) || booking.shutdownItems.length > 0);
 
   return venueMatchContextSchema.parse({
     bookingId: booking.id,
     bookingCode: booking.businessCode,
     ownerUserId: booking.userId,
-    status: booking.shutdownItems.length > 0 && booking.status === 'held' ? 'cancelled' : booking.status,
+    status: derivedCancelled ? 'cancelled' : booking.status,
     priceSnapshot: booking.priceSnapshot.toString(),
     startAt: booking.startAt.toISOString(),
     endAt: booking.endAt.toISOString(),
@@ -142,9 +144,7 @@ export async function getMatchContexts(bookingIds: string[]) {
     .filter((booking) => booking.status === 'held' && booking.shutdownItems.length === 0
       && (!booking.holdExpiresAt || booking.holdExpiresAt <= now))
     .map((booking) => booking.id);
-  if (expiredIds.length > 0) {
-    await prisma.booking.updateMany({ where: { id: { in: expiredIds }, status: 'held' }, data: { status: 'cancelled' } });
-  }
+  // Chỉ đọc như getMatchContext: không ghi DB, job reap lo việc hủy held quá hạn.
   const expired = new Set(expiredIds);
   const byId = new Map(bookings.map((booking) => [booking.id, venueMatchContextSchema.parse({
     bookingId: booking.id,

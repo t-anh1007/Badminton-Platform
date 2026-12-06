@@ -11,7 +11,7 @@ import { payBookingWithBalance, createBookingSepayIntent } from '../src/domain/p
 import { handleIncomingTransfer } from '../src/domain/sepayWebhook.js';
 import { recordBookingRevenue } from '../src/domain/revenue.js';
 import { getWalletsForUser } from '../src/domain/wallet.js';
-import { bootstrapEventConsumption as finConsume } from '../src/lib/eventConsumer.js';
+import { bootstrapEventConsumption as finConsume } from '../src/events/eventConsumer.js';
 import { bootstrapEventPublishing as finPublish } from '../src/lib/rabbitmq.js';
 import { fakeUserId, seedPersonalBalance, waitFor } from './helpers.js';
 
@@ -22,7 +22,7 @@ import { fakeUserId, seedPersonalBalance, waitFor } from './helpers.js';
 import { createApp as createVenueApp } from '../../venue-booking-service/src/app.js';
 import { prisma as vbPrisma } from '../../venue-booking-service/src/lib/prisma.js';
 import { env as vbEnv } from '../../venue-booking-service/src/lib/env.js';
-import { bootstrapEventConsumption as vbConsume } from '../../venue-booking-service/src/lib/eventConsumer.js';
+import { bootstrapEventConsumption as vbConsume } from '../../venue-booking-service/src/events/eventConsumer.js';
 import { bootstrapEventPublishing as vbPublish } from '../../venue-booking-service/src/lib/rabbitmq.js';
 import { createHold } from '../../venue-booking-service/src/domain/hold.js';
 import { createBookingFromHold } from '../../venue-booking-service/src/domain/booking.js';
@@ -213,7 +213,7 @@ describe('FIN-06 — Nhận khoản thanh toán đến muộn (nhánh PaymentCom
     // Kích PaymentCompleted trực tiếp cho booking đã hết hạn (mô phỏng tiền
     // về ngay sau khi hold vừa hết hạn) — venue-booking-service tự phát
     // PaymentTooLate, finance-service tiêu thụ và ghi có ví.
-    const { handlePaymentCompleted } = await import('../../venue-booking-service/src/lib/eventConsumer.js');
+    const { handlePaymentCompleted } = await import('../../venue-booking-service/src/events/eventConsumer.js');
     await handlePaymentCompleted(randomUUID(), { bookingId: booking.id });
 
     await waitFor(

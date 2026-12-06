@@ -2,7 +2,7 @@ import { startWithIdleRelease } from '@khoaluantn/eventbus';
 import { env } from './lib/env.js';
 import { prisma } from './lib/prisma.js';
 import { createApp } from './app.js';
-import { bootstrapEventConsumption } from './lib/eventConsumer.js';
+import { bootstrapEventConsumption } from './events/eventConsumer.js';
 import { bootstrapEventPublishing } from './lib/rabbitmq.js';
 import { startRevenueReleaseScheduler } from './lib/revenueScheduler.js';
 import { cancelExpiredClaims } from './domain/rewardPayout.js';

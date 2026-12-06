@@ -2,7 +2,7 @@ import { describe, it, expect, afterAll } from 'vitest';
 import { prisma } from '../src/lib/prisma.js';
 import { setOperatingHours, addClosure, removeClosure } from '../src/domain/schedule.js';
 import { createHold } from '../src/domain/hold.js';
-import { createApprovedProvider, createVenueWithCourt } from './helpers.js';
+import { createApprovedProvider, createVenueWithCourt, makeCourtSearchable } from './helpers.js';
 import { vietnamMinuteToInstant, vietnamWeekday } from '../src/lib/vietnamTime.js';
 
 afterAll(async () => {
@@ -129,7 +129,7 @@ describe('VEN-05c — Khóa lịch theo khung giờ, mở lại', () => {
 
   it('chặn giữ chỗ trong khung khóa; khung chồng nhau bị từ chối; mở lại thì khóa lại được', async () => {
     const provider = await createApprovedProvider();
-    const { court } = await createVenueWithCourt(provider.id);
+    const { court } = await makeCourtSearchable(provider.id);
     const closure = await addClosure(provider.userId, court.id, tomorrowAt(8), undefined, { startMinute: 480, endMinute: 600 });
 
     await expect(createHold('player-ven05c', { courtId: court.id, startAt: tomorrowAt(9), endAt: tomorrowAt(10) }))

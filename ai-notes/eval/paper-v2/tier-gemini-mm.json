@@ -1,0 +1,338 @@
+{
+ "images": {
+  "m01.jpg": {
+   "sets": [
+    [
+     21,
+     19
+    ],
+    [
+     13,
+     10
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "m02.jpg": {
+   "sets": [
+    [
+     24,
+     22
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "m03.png": {
+   "sets": [
+    [
+     19,
+     21
+    ],
+    [
+     10,
+     5
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "m04.png": {
+   "sets": [
+    [
+     19,
+     16
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "m05.png": {
+   "sets": [
+    [
+     21,
+     19
+    ],
+    [
+     11,
+     16
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "m06.png": {
+   "sets": [
+    [
+     21,
+     13
+    ],
+    [
+     7,
+     10
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "m07.png": {
+   "sets": [
+    [
+     21,
+     18
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "NEAR_DUPLICATE",
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": true
+  },
+  "m08.png": {
+   "sets": [
+    [
+     11,
+     17
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "m09.png": {
+   "sets": [
+    [
+     21,
+     18
+    ],
+    [
+     9,
+     14
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "m10.png": {
+   "sets": [
+    [
+     12,
+     14
+    ]
+   ],
+   "conf": 0.95,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "v01.png": {
+   "sets": [
+    [
+     17,
+     21
+    ],
+    [
+     6,
+     8
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "v02.png": {
+   "sets": [
+    [
+     7,
+     9
+    ],
+    [
+     15,
+     2
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING",
+    "LOW_CELL_CONFIDENCE"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "v03.png": {
+   "sets": [
+    [
+     12,
+     15
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "v04.png": {
+   "sets": [
+    [
+     7,
+     2
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "p01.png": {
+   "sets": [
+    [
+     21,
+     18
+    ],
+    [
+     12,
+     12
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "p02.png": {
+   "sets": [
+    [
+     11,
+     14
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  },
+  "p03.png": {
+   "sets": [
+    [
+     19,
+     21
+    ],
+    [
+     7,
+     3
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": null,
+   "level": "yellow",
+   "reasons": [
+    "USER_COLUMN_MAPPING"
+   ],
+   "exact": false,
+   "near": false
+  },
+  "p04.png": {
+   "sets": [
+    [
+     21,
+     12
+    ]
+   ],
+   "conf": 0.99,
+   "mapped": "left_is_A",
+   "level": "green",
+   "reasons": [],
+   "exact": false,
+   "near": false
+  }
+ },
+ "planted": {
+  "resave-same-bytes": {
+   "exact": 18,
+   "near": 0,
+   "missed": 0
+  },
+  "jpeg-q80": {
+   "exact": 0,
+   "near": 18,
+   "missed": 0
+  },
+  "resize-75%": {
+   "exact": 0,
+   "near": 18,
+   "missed": 0
+  },
+  "crop-3%": {
+   "exact": 0,
+   "near": 8,
+   "missed": 10
+  }
+ }
+}

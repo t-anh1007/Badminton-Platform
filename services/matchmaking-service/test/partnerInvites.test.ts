@@ -2,11 +2,11 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import type { MatchFeePaymentCompletedPayload } from '@khoaluantn/shared';
 import type { VenueBookingClient, VenueMatchContext } from '../src/clients/venueBooking.js';
-import { handleMatchFeePaymentCompleted } from '../src/lib/matchLifecycleEventConsumer.js';
+import { handleMatchFeePaymentCompleted } from '../src/events/matchLifecycleEventConsumer.js';
 import { prisma } from '../src/lib/prisma.js';
-import { requestJoin } from '../src/domain/matches.js';
-import { withdrawJoin } from '../src/domain/matchLifecycle.js';
-import { acceptPartnerInvite, cancelPartnerInvite, declinePartnerInvite, expireSelfPayPartnerInvites, invitePartner, listRecentCoPlayers } from '../src/domain/partnerInvites.js';
+import { requestJoin } from '../src/domain/match/matches.js';
+import { withdrawJoin } from '../src/domain/match/matchLifecycle.js';
+import { acceptPartnerInvite, cancelPartnerInvite, declinePartnerInvite, expireSelfPayPartnerInvites, invitePartner, listRecentCoPlayers } from '../src/domain/match/partnerInvites.js';
 
 // BR-CM-71..78 / AC-CM-36..40 (D58): mời partner vào Team A kèo đôi.
 

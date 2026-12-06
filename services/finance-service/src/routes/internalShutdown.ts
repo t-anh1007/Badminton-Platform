@@ -2,7 +2,7 @@ import { timingSafeEqual } from 'node:crypto';
 import { Router } from 'express';
 import { z } from 'zod';
 import { getShutdownRefundPreview } from '../domain/shutdownPreview.js';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 
 function requireInternalService(req: import('express').Request, res: import('express').Response, next: import('express').NextFunction) {
   const expected = process.env.INTERNAL_SERVICE_TOKEN;

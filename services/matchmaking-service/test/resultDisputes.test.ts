@@ -9,7 +9,7 @@ import { prisma } from '../src/lib/prisma.js';
 import { purgeResultCases } from './resultTestUtils.js';
 import type { VenueBookingClient, VenueMatchContext } from '../src/clients/venueBooking.js';
 import type { AccountClient } from '../src/clients/account.js';
-import { objectResult, sweepResultReviews } from '../src/domain/resultLifecycle.js';
+import { objectResult, sweepResultReviews } from '../src/domain/result/resultLifecycle.js';
 
 const CHECKSUM = Buffer.alloc(32, 5).toString('base64');
 const s3 = new S3Client({

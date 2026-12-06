@@ -1,4 +1,4 @@
-import type { SessionResult } from '../lib/accountApi.js'
+import type { SessionResult } from '../api/accountApi.js'
 
 export type UserRole = 'player' | 'provider' | 'admin'
 export interface SessionState extends SessionResult { userId: string; roles: UserRole[]; activeRole: UserRole }

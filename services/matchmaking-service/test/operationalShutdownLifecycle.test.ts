@@ -18,7 +18,7 @@ import {
 import { seedPersonalBalance } from '../../finance-service/test/helpers.js';
 import type { MatchCancelledPayload } from '@khoaluantn/shared';
 import { prisma as matchmakingPrisma } from '../src/lib/prisma.js';
-import { handleShutdownBookingCancellation } from '../src/lib/matchLifecycleEventConsumer.js';
+import { handleShutdownBookingCancellation } from '../src/events/matchLifecycleEventConsumer.js';
 
 const eventIds = {
   venueRefundCompleted: '',

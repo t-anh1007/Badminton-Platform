@@ -1,0 +1,101 @@
+# SD-009 — UC09 Đặt sân
+# Nguồn: docs/thesis/use-cases/thesis-short/UC09-dat-san.md; code: apps/web/src/pages/BookingPage.tsx,
+# services/venue-booking-service/src/routes/{discovery,bookings}.ts, services/matchmaking-service/src/routes/matches.ts
+# Phạm vi: dừng ở bước chuyển sang thanh toán (UC11), không vẽ thanh toán.
+wrap 2000
+title UC09 - Đặt sân
+actor P Người chơi
+boundary UI BookingPage
+control GW API Gateway
+control MM Matchmaking Service
+control VB Venue Booking Service
+entity DB Venue DB
+
+banner Basic Flow — Chọn khung giờ, giữ chỗ và tạo lượt đặt sân
+P -> UI : 1: Mở trang đặt sân, chọn sân con và ngày chơi
+UI -> GW : 1.1: GET /venues/:venueId
+GW -> VB : 1.1.1: Forward (chuyển tiếp)
+VB -> DB : 1.1.1.1: getVenueDetail() (sân con, quy tắc đặt sân)
+VB --> GW : 200 { courts, bookingRule }
+deactivate VB DB
+UI -> GW : 1.2: GET /courts/:courtId/availability?date
+GW -> VB : 1.2.1: Forward (chuyển tiếp)
+VB -> DB : 1.2.1.1: getAvailabilitySchedule() (lịch & giá)
+VB --> GW : 200 { closed, slots[] }
+deactivate GW VB DB
+UI --> P : Hiển thị lịch trong ngày kèm giá từng khung giờ
+deactivate UI
+
+P -> UI : 2: Chọn các khung giờ trống liền nhau
+UI -> UI : 2.1: choose() (kiểm tra thời lượng theo quy tắc đặt sân)
+alt [Chưa đủ thời lượng tối thiểu]
+  UI --> P : Báo số khung giờ cần chọn thêm, chưa cho xác nhận
+else [Vượt thời lượng tối đa]
+  UI --> P : Báo "Mỗi lượt đặt tối đa … phút.", giữ lựa chọn cũ
+else [Thời lượng hợp lệ]
+  UI -> GW : 2.2: POST /courts/:courtId/select-slot
+  GW -> VB : 2.2.1: Forward (chuyển tiếp)
+  alt [Chưa đăng nhập]
+    VB --> GW : 401 (chưa có phiên đăng nhập)
+    UI --> P : Mở hộp "Đăng nhập để đặt sân"
+    P -> UI : Đăng nhập, hệ thống gửi lại 2.2
+  else [Đã đăng nhập]
+    VB -> DB : 2.2.1.1: selectSlot() (kiểm khung giờ còn đặt được, tính giá)
+    alt [Khung giờ không còn đặt được]
+      VB --> GW : 409 { code: SLOT_IN_PAST | COURT_SHUTTING_DOWN | COURT_CLOSED | SLOT_CONFLICT }
+      UI --> P : Báo lý do tương ứng, chọn lại khung giờ
+    else [Khung giờ đặt được]
+      VB --> GW : 200 { startAt, endAt, totalPrice }
+      UI --> P : Hiển thị tổng tiền
+    end
+  end
+end
+deactivate UI GW VB DB
+
+P -> UI : 3: Bấm "XÁC NHẬN"
+UI -> GW : 3.1: GET /matches/me/schedule-conflicts?startAt&endAt
+GW -> MM : 3.1.1: Forward (chuyển tiếp)
+MM -> MM : 3.1.1.1: findPlayerScheduleConflicts() (kèo trùng giờ)
+MM -> VB : 3.1.1.2: GET /internal/players/schedule-conflicts
+VB -> DB : 3.1.1.2.1: findPlayerScheduleConflicts() (lượt đặt sân trùng giờ)
+VB --> MM : 200 { conflicts[] }
+MM --> GW : 200 { conflicts[] }
+deactivate MM VB DB
+alt [Có lịch trùng]
+  UI --> P : Hiện "Cảnh báo trùng lịch" kèm danh sách lịch trùng
+  P -> UI : Bấm "Vẫn tiếp tục" (bấm "Quay lại" thì về bước 2)
+end
+UI -> GW : 3.2: POST /holds { courtId, startAt, endAt }
+GW -> VB : 3.2.1: Forward (chuyển tiếp)
+VB -> DB : 3.2.1.1: createHold() (giữ chỗ 10 phút)
+alt [Không giữ được chỗ]
+  VB --> GW : 409 { code: SLOT_ON_HOLD | SLOT_ALREADY_BOOKED | CHECKOUT_IN_PROGRESS }
+  UI --> P : Báo lý do không giữ được chỗ, chọn lại khung giờ
+else [Giữ chỗ thành công]
+  VB --> GW : 201 { holdId, expiresAt }
+  deactivate VB DB
+  UI -> GW : 3.3: POST /bookings { holdId }
+  GW -> VB : 3.3.1: Forward (chuyển tiếp)
+  VB -> DB : 3.3.1.1: createBookingFromHold() (ghi giá & chính sách hủy)
+  VB --> GW : 201 { bookingId, status: held }
+  UI --> P : Hiện đồng hồ 10 phút, sang thanh toán (UC11)
+end
+deactivate P UI GW VB DB
+
+banner A1 — Đổi ngày chơi (tại bước 2)
+P -> UI : 4: Chọn ngày khác
+UI -> UI : 4.1: changeDate() (bỏ lựa chọn cũ)
+UI -> GW : 4.2: GET /courts/:courtId/availability?date (ngày mới)
+GW -> VB : 4.2.1: Forward (chuyển tiếp)
+VB -> DB : 4.2.1.1: getAvailabilitySchedule() (lịch ngày mới)
+VB --> GW : 200 { closed, slots[] }
+UI --> P : Hiển thị lịch ngày mới, chọn lại khung giờ (bước 2)
+deactivate P UI GW VB DB
+
+banner A2 — Đổi khung giờ khi đang giữ chỗ (sau bước 3)
+P -> UI : 5: Bấm "Đổi khung giờ"
+UI -> GW : 5.1: POST /players/me/bookings/:id/cancel
+GW -> VB : 5.1.1: Forward (chuyển tiếp)
+VB -> DB : 5.1.1.1: cancelBookingByPlayer() (hủy & nhả giữ chỗ)
+VB --> GW : 200 { status: cancelled }
+UI --> P : Báo "Đã nhả lượt giữ chỗ.", tải lại lịch (bước 2)

@@ -1,0 +1,60 @@
+# AD-014 — UC14 Tạo và quản lý kèo
+# Nguồn: docs/thesis/use-cases/thesis-short/UC14-tao-va-quan-ly-keo.md
+lanes Chủ kèo | Hệ thống | Đồng đội được mời
+start Chủ kèo
+act Chủ kèo: Bấm "Tạo kèo mới"
+act Hệ thống: Hiển thị các khung giờ đang giữ và lượt đặt sân đã thanh toán của người chơi
+loop NGUON
+  if Chủ kèo: Chọn khung giờ đang giữ | Chọn lượt đặt sân đã thanh toán
+  else
+    act Hệ thống: Tính tiền sân đã trả là phần góp của chủ kèo
+  endif
+  loop CAUHINH
+    act Chủ kèo: Chọn chế độ (giao lưu hoặc xếp hạng), đánh đơn hoặc đánh đôi, tỷ lệ bên thua : bên thắng, thể thức và trình độ phù hợp
+    act Hệ thống: Hiển thị dòng tiền dự kiến: phần góp của chủ kèo, phí mỗi chỗ và khoản giữ chờ kết quả
+    act Chủ kèo: Bấm "Công bố kèo"
+    act Hệ thống: Kiểm tra điều kiện kèo xếp hạng
+    if Hệ thống: Kèo giao lưu hoặc đủ điều kiện xếp hạng | Chưa đủ điều kiện kèo xếp hạng
+    else
+      act Hệ thống: Báo cần khai trình độ, cần chọn khu vực mùa giải hoặc trình độ Mới chơi chưa được chơi kèo xếp hạng
+      back CAUHINH
+    endif
+    act Hệ thống: Kiểm tra còn ít nhất 24 giờ tới giờ chơi và thể thức phù hợp thời lượng sân
+    if Hệ thống: Thời gian và thể thức hợp lệ | Còn dưới 24 giờ hoặc chọn BO5 cho sân từ 90 phút trở xuống
+    else
+      act Hệ thống: Báo "Chỉ tạo được kèo cho khung giờ còn ít nhất 24 giờ nữa." hoặc "Lượt đặt sân từ 90 phút trở xuống chỉ áp dụng thể thức BO3."
+      back NGUON
+    endif
+    act Hệ thống: Tính hạn chốt kèo theo thời gian còn lại tới giờ chơi
+    act Hệ thống: Tạo kèo, khóa cấu hình
+    if Hệ thống: Nguồn là khung giờ đang giữ | Nguồn là lượt đặt sân đã thanh toán
+    else
+      act Hệ thống: Mở kèo ngay để tìm người chơi
+      end Hệ thống: Kèo được mở
+    endif
+    end Hệ thống: Chuyển sang thanh toán phần góp của chủ kèo (UC11)
+  endloop
+endloop
+# Luồng riêng: kèo đôi đã tạo, mời đồng đội
+start Chủ kèo
+act Chủ kèo: Chọn người chơi, chọn "Đồng đội tự trả" hoặc "Tôi trả giúp", bấm "Gửi lời mời"
+act Hệ thống: Gửi lời mời tới người được mời
+if Đồng đội được mời: Bấm "Nhận lời" trước hạn chốt kèo | Bấm "Từ chối"
+else
+  end Đồng đội được mời: Lời mời bị từ chối
+endif
+end Hệ thống: Đồng đội vào đội của chủ kèo
+# Luồng riêng: chủ kèo hủy kèo đã tạo
+start Chủ kèo
+act Chủ kèo: Bấm "Hủy kèo", rồi xác nhận
+if Hệ thống: Trước hạn chốt kèo | Sau hạn chốt kèo
+else
+  act Hệ thống: Báo kèo đã qua hạn chốt nên không thể hủy, hướng dẫn báo sự cố trong kèo
+  end Hệ thống: Chuyển sang báo sự cố (UC16b)
+endif
+act Hệ thống: Hủy kèo, hoàn 100% tiền người tham gia đã đóng vào ví
+if Hệ thống: Kèo từ khung giờ đang giữ | Kèo từ lượt đặt sân đã thanh toán
+else
+  act Hệ thống: Giữ nguyên lượt đặt sân của chủ kèo
+endif
+stop Hệ thống: Kèo đã hủy

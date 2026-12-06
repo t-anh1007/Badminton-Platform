@@ -19,8 +19,10 @@
     "test": "dotenv -e ../../.env -v OUTBOX_RELAY_INTERVAL_MS=200 -- vitest run"
   },
   "dependencies": {
+    "@khoaluantn/ai": "^0.1.0",
     "@khoaluantn/eventbus": "^0.1.0",
     "@khoaluantn/object-storage": "^0.1.0",
+    "@khoaluantn/server-kit": "^0.1.0",
     "@khoaluantn/shared": "^0.1.0",
     "@prisma/client": "^5.22.0",
     "express": "^4.21.1",

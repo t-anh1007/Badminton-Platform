@@ -1,11 +1,11 @@
 import { afterAll, beforeEach, describe, expect, it } from 'vitest';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { confirmV2, submitClaimV2 } from '../src/domain/resultClaimsV2.js';
-import { openEvidenceWindow } from '../src/domain/resultDisputeV2.js';
-import { resultCaseViewV2 } from '../src/domain/resultCaseViewV2.js';
-import { listAdminQueueV2 } from '../src/domain/resultAdminViewV2.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { confirmV2, submitClaimV2 } from '../src/domain/result/resultClaimsV2.js';
+import { openEvidenceWindow } from '../src/domain/result/resultDisputeV2.js';
+import { resultCaseViewV2 } from '../src/domain/result/resultCaseViewV2.js';
+import { listAdminQueueV2 } from '../src/domain/result/resultAdminViewV2.js';
 import { HOUR, MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, v2Fixture, venueBookingClient } from './resultV2TestUtils.js';
 
 // Bổ sung test cho các AC còn "một phần" trong phase-3-progress.md (AC-RA-05, 07, 10).

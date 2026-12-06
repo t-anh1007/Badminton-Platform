@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { getOwnProfile, updateOwnProfile } from '../domain/profile.js';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
 import { MAX_IMAGE_BYTES, type ObjectStorageClient } from '@khoaluantn/object-storage';

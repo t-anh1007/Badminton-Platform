@@ -3,6 +3,7 @@ import { AppError } from '../lib/errors.js';
 import { lockCourtSchedule } from '../lib/courtScheduleLock.js';
 import { assertCourtAcceptsCommitment } from './operationalShutdown.js';
 import { isRangeClosed } from './slotAvailability.js';
+import { vietnamMinuteOfDay, vietnamWeekday } from '../lib/vietnamTime.js';
 
 const HOLD_DURATION_MS = 10 * 60_000; // BR-BOK-02
 
@@ -47,10 +48,19 @@ export async function createHold(userId: string, input: CreateHoldInput) {
   // bước sớm nhất của luồng đặt sân (giữ chỗ), không chỉ ẩn khỏi tìm kiếm.
   const court = await prisma.court.findUniqueOrThrow({
     where: { id: input.courtId },
-    include: { venue: { include: { provider: true } } },
+    include: { venue: { include: { provider: true } }, operatingHours: true },
   });
   if (court.venue.provider.status !== 'approved') {
     throw new AppError('VENUE_NOT_AVAILABLE', 'Cơ sở hiện không khả dụng để đặt sân.', 403);
+  }
+
+  // Khung ngoài giờ mở cửa không có biểu giá -> booking giá 0 -> kèo kẹt ở
+  // finance. Chặn ngay ở bước giữ chỗ (quyết định QA 03/10: cấm giá sân <= 0).
+  const startMinute = vietnamMinuteOfDay(input.startAt);
+  const endMinute = startMinute + Math.round((input.endAt.getTime() - input.startAt.getTime()) / 60_000);
+  const hours = court.operatingHours.find((h) => h.weekday === vietnamWeekday(input.startAt));
+  if (!hours || startMinute < hours.openMinute || endMinute > hours.closeMinute) {
+    throw new AppError('OUTSIDE_OPERATING_HOURS', 'Khung giờ nằm ngoài giờ mở cửa của sân.', 409);
   }
 
   try {
