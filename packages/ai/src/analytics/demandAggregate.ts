@@ -65,9 +65,15 @@ export function demandAggregate(input: { bookings: DemandBooking[]; operatingHou
   }
   const sorted = raw.map((cell) => cell.bookedHours).sort((a, b) => a - b);
   const p25 = percentile(sorted, 25); const p75 = percentile(sorted, 75);
+  // Phân phối "phẳng" (p25 = p75, vd. sân mở 24h, đa số giờ trống): giờ cao hơn mặt bằng là
+  // 'hot', giờ ở mặt bằng là 'cold' nếu có giờ cao hơn; mọi giờ bằng nhau thì 'warm'.
+  const flat = p75 === p25;
+  const hasPeak = (sorted.at(-1) ?? 0) > p75;
   const cells: DemandCell[] = raw.map((cell) => ({
     ...cell,
-    level: cell.bookedHours >= p75 && p75 > p25 ? 'hot' : cell.bookedHours < p25 || (p75 === p25 && cell.bookedHours < p75) ? 'cold' : 'warm',
+    level: flat
+      ? cell.bookedHours > p75 ? 'hot' : cell.bookedHours < p75 || hasPeak ? 'cold' : 'warm'
+      : cell.bookedHours >= p75 ? 'hot' : cell.bookedHours < p25 ? 'cold' : 'warm',
   }));
 
   const hot = cells.filter((cell) => cell.level === 'hot');

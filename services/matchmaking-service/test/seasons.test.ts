@@ -6,8 +6,8 @@ import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
 import {
   closeSeason, createSeason, findActiveSeason, seasonStatus, selectSeasonRegion, updateSeason,
-} from '../src/domain/seasons.js';
-import { requestJoin } from '../src/domain/matches.js';
+} from '../src/domain/passport/seasons.js';
+import { requestJoin } from '../src/domain/match/matches.js';
 
 // Mốc năm 2090 để không chồng với kỳ thật trong DB dùng chung; mọi hàm nhận `now`.
 const d = (iso: string) => new Date(`${iso}T00:00:00.000Z`);

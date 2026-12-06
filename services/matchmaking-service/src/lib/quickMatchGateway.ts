@@ -3,9 +3,9 @@ import { Server, type Socket } from 'socket.io'
 import type { SkillTier } from '@prisma/client'
 import { z } from 'zod'
 import type { VenueBookingClient } from '../clients/venueBooking.js'
-import { findPublicMatches, requestJoin } from '../domain/matches.js'
+import { findPublicMatches, requestJoin } from '../domain/match/matches.js'
 import { AppError } from './errors.js'
-import { verifyAccessToken } from './jwt.js'
+import { verifyAccessToken } from '@khoaluantn/server-kit'
 import { isAccountLocked, watchAccountLock } from '@khoaluantn/eventbus'
 
 interface QuickMatchClientEvents {

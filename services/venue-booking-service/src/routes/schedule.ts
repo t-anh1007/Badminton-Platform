@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { setOperatingHours, replaceOperatingHours, addClosure, removeClosure } from '../domain/schedule.js';
 import { savePricingRules } from '../domain/pricing.js';
 import { setBookingRule } from '../domain/bookingRule.js';

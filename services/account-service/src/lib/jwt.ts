@@ -1,12 +1,7 @@
 import jwt from 'jsonwebtoken';
 import { randomUUID } from 'node:crypto';
+import type { AccessTokenPayload } from '@khoaluantn/server-kit';
 import { env } from './env.js';
-
-export interface AccessTokenPayload {
-  sub: string;
-  roles: string[];
-  type: 'access';
-}
 
 export interface RefreshTokenPayload {
   sub: string;
@@ -25,12 +20,6 @@ export function signRefreshToken(userId: string): { token: string; jti: string }
   const payload: RefreshTokenPayload = { sub: userId, jti, type: 'refresh' };
   const token = jwt.sign(payload, env.jwtSecret, { expiresIn: env.refreshTokenTtlSec });
   return { token, jti };
-}
-
-export function verifyAccessToken(token: string): AccessTokenPayload {
-  const decoded = jwt.verify(token, env.jwtSecret) as AccessTokenPayload;
-  if (decoded.type !== 'access') throw new Error('Not an access token');
-  return decoded;
 }
 
 export function verifyRefreshToken(token: string): RefreshTokenPayload {

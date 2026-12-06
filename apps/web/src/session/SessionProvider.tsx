@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
-import { AccountApiError, logout as requestLogout, refreshSession, type SessionResult } from '../lib/accountApi.js'
+import { AccountApiError, logout as requestLogout, refreshSession, type SessionResult } from '../api/accountApi.js'
 import { clearSession, loadSession, saveSession, type SessionState, type UserRole } from './session.js'
 
 // Access token sống cố định 15 phút (không trượt theo thao tác) — làm mới trước hạn 1 phút,

@@ -1,11 +1,11 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { declareTier, getOwnPassport, getPublicPassport } from '../domain/passport.js';
+import { declareTier, getOwnPassport, getPublicPassport } from '../domain/passport/passport.js';
 import { requireAuth, requirePlayer, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
-import { getMatchHistory } from '../domain/leaderboards.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
+import { getMatchHistory } from '../domain/passport/leaderboards.js';
 import type { AccountClient } from '../clients/account.js';
-import { myReputation } from '../domain/reputation.js';
+import { myReputation } from '../domain/passport/reputation.js';
 
 export function createPassportRouter(accountClient: AccountClient) {
 const passportRouter = Router();

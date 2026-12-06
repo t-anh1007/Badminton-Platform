@@ -306,7 +306,7 @@ sequenceDiagram
 ```
 
 - **Monorepo** (workspaces): 1 dev, chia sẻ types/event schema qua `packages/shared`, AI qua `packages/ai`.
-- Mỗi service: `src/{routes,controllers,domain,repo,events}`, `prisma/schema.prisma` (schema riêng).
+- Mỗi service: `src/{routes,domain,events,clients,lib,middleware}`, `prisma/schema.prisma` (schema riêng); hạ tầng HTTP chung (AppError, bắt lỗi route, JWT, phân quyền) ở `packages/server-kit`.
 
 ## 10. Quyết định cần PO xác nhận
 

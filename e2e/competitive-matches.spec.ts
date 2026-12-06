@@ -16,11 +16,11 @@ import { prisma as venueDb } from '../services/venue-booking-service/src/lib/pri
 import { prisma as financeDb } from '../services/finance-service/src/lib/prisma.js';
 import { prisma as matchDb } from '../services/matchmaking-service/src/lib/prisma.js';
 import { seedPersonalBalance } from '../services/finance-service/test/helpers.js';
-import { cancelMatchesAtCutoff } from '../services/matchmaking-service/src/domain/matchLifecycle.js';
+import { cancelMatchesAtCutoff } from '../services/matchmaking-service/src/domain/match/matchLifecycle.js';
 import { completeEndedBookings } from '../services/venue-booking-service/src/domain/booking.js';
-import { sweepResultDeadlines, sweepResultReviews } from '../services/matchmaking-service/src/domain/resultLifecycle.js';
-import { sweepRewardPrograms } from '../services/matchmaking-service/src/domain/rewards.js';
-import { getOwnPassport } from '../services/matchmaking-service/src/domain/passport.js';
+import { sweepResultDeadlines, sweepResultReviews } from '../services/matchmaking-service/src/domain/result/resultLifecycle.js';
+import { sweepRewardPrograms } from '../services/matchmaking-service/src/domain/reward/rewards.js';
+import { getOwnPassport } from '../services/matchmaking-service/src/domain/passport/passport.js';
 import { cancelExpiredClaims } from '../services/finance-service/src/domain/rewardPayout.js';
 import { handleIncomingTransfer } from '../services/finance-service/src/domain/sepayWebhook.js';
 import { handleMatchResultFinalized } from '../services/finance-service/src/domain/matchResult.js';

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { registerUser } from '../domain/registration.js';
 import { verifyEmailCode, resendVerificationCode } from '../domain/verification.js';
 import { login, logout, refreshSession } from '../domain/session.js';

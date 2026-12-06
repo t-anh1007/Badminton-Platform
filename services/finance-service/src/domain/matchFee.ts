@@ -18,7 +18,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { writeOutbox } from '../lib/outbox.js';
 import { ensurePlatformWallet, getOrCreateWallet, postLedgerEntry } from './wallet.js';
-import { resolveMatchBooking } from '../lib/venueBookingClient.js';
+import { resolveMatchBooking } from '../clients/venueBooking.js';
 import { buildSepayPayInstruction } from './sepayPayInstruction.js';
 
 const positiveMoney = z.string().regex(/^[1-9]\d*$/);

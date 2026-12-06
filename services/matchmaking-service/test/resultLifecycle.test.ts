@@ -10,7 +10,7 @@ import {
   objectResult,
   reportIncident,
   sweepResultDeadlines,
-} from '../src/domain/resultLifecycle.js';
+} from '../src/domain/result/resultLifecycle.js';
 
 const CHECKSUM = Buffer.alloc(32, 9).toString('base64');
 const s3 = new S3Client({

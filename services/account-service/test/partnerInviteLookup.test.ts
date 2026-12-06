@@ -1,7 +1,7 @@
 import { randomUUID } from 'node:crypto';
 import { afterAll, describe, expect, it, vi } from 'vitest';
 import { prisma } from '../src/lib/prisma.js';
-import { handleNotificationRequested } from '../src/lib/eventConsumer.js';
+import { handleNotificationRequested } from '../src/events/eventConsumer.js';
 import { findPlayerIdByPhone } from '../src/domain/profile.js';
 
 // BR-CM-79, BR-CM-81: tra cứu người chơi theo SĐT và link về kèo trong email lời mời.

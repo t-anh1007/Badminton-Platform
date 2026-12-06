@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { allocatePrizes, approveFinal, getPublicProgram, scoreProgram, sweepRewardPrograms } from '../src/domain/rewards.js';
+import { allocatePrizes, approveFinal, getPublicProgram, scoreProgram, sweepRewardPrograms } from '../src/domain/reward/rewards.js';
 import { purgeResultCases } from './resultTestUtils.js';
 
 const app = createApp({ accountClient: { getPublicMatchProfile: async () => null, getPublicDisplayNames: async (ids) => ids.map((userId) => ({ userId, displayName: 'Tên', avatarUrl: null })) } });
@@ -96,7 +96,7 @@ describe('Task 20 program administration', () => {
     expect((await request(app).post(`/rewards/admin/programs/${running.id}/cancel`).set('Authorization', admin).send({})).body.error.code)
       .toBe('REWARD_CANCEL_REASON_REQUIRED');
     // Chương trình thật đang chạy theo giờ test 2099 chỉ mô phỏng: gọi domain với lý do.
-    const { cancelProgram } = await import('../src/domain/rewards.js');
+    const { cancelProgram } = await import('../src/domain/reward/rewards.js');
     await cancelProgram(running.id, 'Nhà tài trợ rút', new Date('2099-03-10T00:00:00Z'));
     expect(await prisma.outbox.count({ where: { aggregateId: `reward.cancelled:${running.id}:${participant}` } })).toBe(1);
   });

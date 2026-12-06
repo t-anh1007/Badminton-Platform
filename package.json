@@ -14,6 +14,7 @@
   "scripts": {
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present",
+    "lint": "npm run lint -w apps/web && oxlint services packages",
     "e2e": "dotenv -e .env -- playwright test",
     "dev": "concurrently -n gateway,account,venue,finance,match,community -c blue,green,yellow,magenta,cyan,white \"npm:dev -w services/api-gateway\" \"npm:dev -w services/account-service\" \"npm:dev -w services/venue-booking-service\" \"npm:dev -w services/finance-service\" \"npm:dev -w services/matchmaking-service\" \"npm:dev -w services/community-service\"",
     "infra:up": "docker compose -f docker-compose.infrastructure.yml up -d",
@@ -26,6 +27,7 @@
     "@prisma/client": "^5.22.0",
     "concurrently": "^9.1.0",
     "dotenv-cli": "^7.4.4",
+    "oxlint": "^1.75.0",
     "prisma": "^5.22.0",
     "typescript": "^5.6.3",
     "vitest": "^4.1.10"

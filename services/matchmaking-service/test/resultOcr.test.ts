@@ -4,7 +4,7 @@ import request from 'supertest';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
 import {
   MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, token, v2Fixture, venueBookingClient,
 } from './resultV2TestUtils.js';
@@ -161,7 +161,7 @@ describe('draft column labels and photo quota (plan web A3: B9, B12)', () => {
         checksumSha256: 'x', ownerUserId: fixture.b1, position: 0, purpose: 'claim',
       },
     });
-    const { photoQuota } = await import('../src/domain/resultOcr.js');
+    const { photoQuota } = await import('../src/domain/result/resultOcr.js');
     expect(await photoQuota(fixture.resultCase, fixture.b1, NOW)).toEqual({ photosUsed: 1, photosLimit: 9, draftsLeft: 15 });
     expect(await photoQuota(fixture.resultCase, fixture.organizer, NOW)).toEqual({ photosUsed: 0, photosLimit: 7, draftsLeft: 15 });
   });
@@ -177,8 +177,8 @@ describe('BO5 matches (mục 4)', () => {
     const result = await readUploads({ matchId: match.id, userId: organizer, items: [storage.put(organizer, await photo(800, endAt))] }, { storage, ai, accountClient });
     expect(result.draft.format).toBe('bo5');
     expect(result.draft.sets.map((set) => [set.teamA, set.teamB])).toEqual([[21, 18], [19, 21], [21, 15], [17, 21], [21, 19]]);
-    const { submitClaimV2 } = await import('../src/domain/resultClaimsV2.js');
-    const { openEvidenceWindow } = await import('../src/domain/resultDisputeV2.js');
+    const { submitClaimV2 } = await import('../src/domain/result/resultClaimsV2.js');
+    const { openEvidenceWindow } = await import('../src/domain/result/resultDisputeV2.js');
     const claim = await submitClaimV2({
       matchId: match.id, userId: organizer, draftId: result.draftId, columnMapping: null, editedCells: [],
       sets: result.draft.sets.map((set) => ({ teamA: set.teamA!, teamB: set.teamB! })),

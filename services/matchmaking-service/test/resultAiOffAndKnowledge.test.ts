@@ -3,11 +3,11 @@ import { randomUUID } from 'node:crypto';
 import { readFileSync } from 'node:fs';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import { aiChainsFromEnv } from '../src/lib/aiClients.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { submitClaimV2 } from '../src/domain/resultClaimsV2.js';
-import { closeEvidenceWindow, openEvidenceWindow, recordPrecedent } from '../src/domain/resultDisputeV2.js';
-import { searchKnowledge, upsertChunks } from '../src/domain/knowledge.js';
+import { aiChainsFromEnv } from '../src/clients/ai.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { submitClaimV2 } from '../src/domain/result/resultClaimsV2.js';
+import { closeEvidenceWindow, openEvidenceWindow, recordPrecedent } from '../src/domain/result/resultDisputeV2.js';
+import { searchKnowledge, upsertChunks } from '../src/domain/ai/knowledge.js';
 import { sampleChunk } from '../../../scripts/knowledge/ingest.js';
 import { MIN, MemoryStorage, accountClient, cleanupV2, photo, v2Fixture } from './resultV2TestUtils.js';
 

@@ -5,8 +5,8 @@
 import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { parseChain, readScoreImage, resetCircuitBreaker, type CallLog, type ChainLink, type OcrReading } from '../../packages/ai/src/index.js';
-import { prepareImage } from '../../services/matchmaking-service/src/domain/evidenceSignals.js';
-import { inferMatchOutcome } from '../../services/matchmaking-service/src/domain/matchRules.js';
+import { prepareImage } from '../../services/matchmaking-service/src/domain/result/evidenceSignals.js';
+import { inferMatchOutcome } from '../../services/matchmaking-service/src/domain/match/matchRules.js';
 
 interface Label { file: string; sets: Array<[number, number]>; left?: string; right?: string }
 

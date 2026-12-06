@@ -3,13 +3,13 @@ import { randomUUID } from 'node:crypto';
 import { Prisma } from '@prisma/client';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import { readUploads } from '../src/domain/resultOcr.js';
-import { confirmV2, submitClaimV2 } from '../src/domain/resultClaimsV2.js';
-import { acceptRuling, openEvidenceWindow } from '../src/domain/resultDisputeV2.js';
-import { sweepResultDeadlinesV2 } from '../src/domain/resultSweepV2.js';
-import { runPendingRulings } from '../src/domain/disputeRulingJob.js';
-import { upsertChunks } from '../src/domain/knowledge.js';
-import { decideAdminResult, previewAdminDecision } from '../src/domain/resultLifecycle.js';
+import { readUploads } from '../src/domain/result/resultOcr.js';
+import { confirmV2, submitClaimV2 } from '../src/domain/result/resultClaimsV2.js';
+import { acceptRuling, openEvidenceWindow } from '../src/domain/result/resultDisputeV2.js';
+import { sweepResultDeadlinesV2 } from '../src/domain/result/resultSweepV2.js';
+import { runPendingRulings } from '../src/domain/result/disputeRulingJob.js';
+import { upsertChunks } from '../src/domain/ai/knowledge.js';
+import { decideAdminResult, previewAdminDecision } from '../src/domain/result/resultLifecycle.js';
 import { HOUR, MIN, MemoryStorage, accountClient, cleanupV2, fakeAi, photo, reading, v2Fixture } from './resultV2TestUtils.js';
 
 // AC-RA-23 (AI không có đường ghi tiền) và AC-RA-24 (mọi đường chốt: chạy song song / quét lặp chỉ một sự kiện final).

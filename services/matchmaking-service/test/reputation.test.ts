@@ -3,8 +3,8 @@ import { randomUUID } from 'node:crypto';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { reputationOf } from '../src/domain/reputation.js';
-import { declareTier } from '../src/domain/passport.js';
+import { reputationOf } from '../src/domain/passport/reputation.js';
+import { declareTier } from '../src/domain/passport/passport.js';
 import { accountClient, fakeAi, token, venueBookingClient } from './resultV2TestUtils.js';
 
 const userId = randomUUID();

@@ -3,7 +3,7 @@ import { z } from 'zod';
 import { IMAGE_MIME_TYPES, type PrivateObjectStorageClient } from '@khoaluantn/object-storage';
 import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 import {
   adminPayoutListItem, adminPayoutView, authorizeProofUpload, markPayoutPaid, playerPayoutView, submitPayoutInformation,

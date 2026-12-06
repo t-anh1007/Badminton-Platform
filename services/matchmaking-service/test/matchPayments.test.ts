@@ -5,10 +5,10 @@ import { VenueBookingRequestError, type VenueBookingClient, type VenueMatchConte
 import {
   handleBookingConfirmedForMatch,
   handleMatchFeePaymentCompleted,
-} from '../src/lib/matchLifecycleEventConsumer.js';
+} from '../src/events/matchLifecycleEventConsumer.js';
 import { prisma } from '../src/lib/prisma.js';
-import { cancelMatchByOrganizer, cancelMatchesAtCutoff, withdrawJoin } from '../src/domain/matchLifecycle.js';
-import { requestJoin } from '../src/domain/matches.js';
+import { cancelMatchByOrganizer, cancelMatchesAtCutoff, withdrawJoin } from '../src/domain/match/matchLifecycle.js';
+import { requestJoin } from '../src/domain/match/matches.js';
 
 class FakeVenueClient implements VenueBookingClient {
   readonly contexts = new Map<string, VenueMatchContext>();
@@ -448,8 +448,8 @@ describe('MMP-07/08 — withdrawal and cancellation', () => {
 
 describe('Competitive matches v2 — paid-booking cutoff (Task 8)', () => {
   it('emits one MatchConfirmed with the reserve snapshot for a filled paid booking and confirms on MatchFundingCompleted', async () => {
-    const { requestMatchFundingAtCutoff } = await import('../src/domain/matchSettlement.js');
-    const { handleMatchFundingCompleted } = await import('../src/lib/matchLifecycleEventConsumer.js');
+    const { requestMatchFundingAtCutoff } = await import('../src/domain/match/matchSettlement.js');
+    const { handleMatchFundingCompleted } = await import('../src/events/matchLifecycleEventConsumer.js');
     const bookingId = randomUUID(); const organizerUserId = randomUUID();
     const startAt = new Date(Date.now() + 30 * 3_600_000);
     const match = await prisma.match.create({ data: {

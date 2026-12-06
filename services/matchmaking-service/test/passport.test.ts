@@ -4,8 +4,8 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { declareTier, getOwnPassport } from '../src/domain/passport.js';
-import { handleRatingCorrectionApproved, handleRatingPeriodReady } from '../src/lib/ratingEventConsumer.js';
+import { declareTier, getOwnPassport } from '../src/domain/passport/passport.js';
+import { handleRatingCorrectionApproved, handleRatingPeriodReady } from '../src/events/ratingEventConsumer.js';
 
 const app = createApp();
 const createdUsers = new Set<string>();

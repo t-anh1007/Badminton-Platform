@@ -1,7 +1,7 @@
 import { describe, it, expect, afterAll } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma.js';
-import { handleAccountLocked } from '../src/lib/eventConsumer.js';
+import { handleAccountLocked } from '../src/events/eventConsumer.js';
 import { isVenueSearchable } from '../src/domain/venue.js';
 import { createApprovedProvider, createVenueWithCourt, fakeUserId } from './helpers.js';
 

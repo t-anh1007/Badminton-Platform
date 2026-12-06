@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { getProviderSelf, listProviders, registerProvider, approveProvider, rejectProvider } from '../domain/provider.js';
 import { getManagedVenueDetail, listManagedVenues } from '../domain/venue.js';
 import { getManagedVenueDemand } from '../domain/demand.js';

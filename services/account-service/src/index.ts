@@ -4,7 +4,7 @@ import { prisma } from './lib/prisma.js';
 import { redis } from './lib/redis.js';
 import { createApp } from './app.js';
 import { bootstrapEventPublishing } from './lib/rabbitmq.js';
-import { bootstrapEventConsumption } from './lib/eventConsumer.js';
+import { bootstrapEventConsumption } from './events/eventConsumer.js';
 import { emailSender } from './lib/email.js';
 import { retryPendingRequiredEmails } from './domain/notifications.js';
 import { syncLockedAccounts } from './domain/adminAccounts.js';

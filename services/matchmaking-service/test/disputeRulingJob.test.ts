@@ -2,8 +2,8 @@ import { afterAll, beforeAll, beforeEach, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { resetCircuitBreaker } from '@khoaluantn/ai';
 import { prisma } from '../src/lib/prisma.js';
-import { runPendingRulings } from '../src/domain/disputeRulingJob.js';
-import { upsertChunks } from '../src/domain/knowledge.js';
+import { runPendingRulings } from '../src/domain/result/disputeRulingJob.js';
+import { upsertChunks } from '../src/domain/ai/knowledge.js';
 import { MIN, cleanupV2, fakeAi, v2Fixture } from './resultV2TestUtils.js';
 
 const chunkId = `BR-RA-34#ruling-test-${randomUUID().slice(0, 8)}`;

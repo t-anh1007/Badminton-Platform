@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { deadlineFor, effectiveDeadline, resultWindows } from '../src/domain/deadlines.js';
+import { deadlineFor, effectiveDeadline, resultWindows } from '../src/domain/match/deadlines.js';
 
 /** Giờ Việt Nam dạng ISO không múi giờ → Date. */
 const vn = (local: string) => new Date(`${local}+07:00`);

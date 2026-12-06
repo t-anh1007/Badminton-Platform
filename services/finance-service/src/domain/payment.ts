@@ -3,7 +3,7 @@ import { prisma } from '../lib/prisma.js';
 import { AppError } from '../lib/errors.js';
 import { writeOutbox } from '../lib/outbox.js';
 import { postLedgerEntry } from './wallet.js';
-import { fetchPaymentStatus } from '../lib/venueBookingClient.js';
+import { fetchPaymentStatus } from '../clients/venueBooking.js';
 import { buildSepayPayInstruction } from './sepayPayInstruction.js';
 
 function generateMatchCode(): string {

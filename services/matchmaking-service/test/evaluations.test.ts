@@ -4,7 +4,7 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { handleBookingCompletedForMatch, handleBookingConfirmedForMatch } from '../src/lib/matchLifecycleEventConsumer.js';
+import { handleBookingCompletedForMatch, handleBookingConfirmedForMatch } from '../src/events/matchLifecycleEventConsumer.js';
 
 const app = createApp();
 const matchIds: string[] = [];

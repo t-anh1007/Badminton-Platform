@@ -198,6 +198,7 @@ describe('matchmaking booking context contract', () => {
 
     const response = await request(app)
       .get(`/internal/bookings/${booking.id}/match-context`)
+      .set('x-internal-service-token', process.env.INTERNAL_SERVICE_TOKEN!)
       .expect(200);
 
     expect(response.body).toMatchObject({

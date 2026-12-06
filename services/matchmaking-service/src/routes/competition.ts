@@ -3,11 +3,11 @@ import { z } from 'zod';
 import { vietnamProvinceCodeSchema } from '@khoaluantn/shared';
 import {
   closeSeason, createSeason, getCurrentSeason, listSeasons, selectSeasonRegion, updateSeason,
-} from '../domain/seasons.js';
+} from '../domain/passport/seasons.js';
 import { optionalAuth, requireAdmin, requireAuth, requirePlayer, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 import type { AccountClient } from '../clients/account.js';
-import { getLeaderboard } from '../domain/leaderboards.js';
+import { getLeaderboard } from '../domain/passport/leaderboards.js';
 
 const seasonBody = z.object({
   name: z.string().trim().min(1).max(80),

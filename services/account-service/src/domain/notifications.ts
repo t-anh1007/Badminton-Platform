@@ -151,7 +151,7 @@ export async function deliverRequiredEmails(
   if (failure) throw failure;
 }
 
-/** Trang web đích của thông báo; cùng bảng với apps/web/src/notifications/notificationRoutes.ts. */
+/** Trang web đích của thông báo; cùng bảng với apps/web/src/features/notifications/notificationRoutes.ts. */
 export function notificationPath(row: Pick<Notification, 'actionKind' | 'entityId' | 'targetRole'>): string | null {
   if (row.actionKind === 'leaderboard.view') return '/leaderboard';
   if (!row.entityId) return null;

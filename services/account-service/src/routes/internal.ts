@@ -1,7 +1,7 @@
 import { Router, json } from 'express';
 import { z } from 'zod';
 import { findPlayerIdByEmail, findPlayerIdByPhone,getPublicDisplayNames, getPublicMatchProfile } from '../domain/profile.js';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
 
 export function createInternalRouter(resolveStorage: () => ObjectStorageClient) {

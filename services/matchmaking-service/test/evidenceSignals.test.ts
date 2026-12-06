@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import sharp from 'sharp';
 import {
   NEAR_DUPLICATE_MAX_HAMMING, dhash64, hamming, prepareImage, readCapturedAt,
-} from '../src/domain/evidenceSignals.js';
+} from '../src/domain/result/evidenceSignals.js';
 
 /** Ảnh nền xám có các khối tối, đủ chi tiết cho dHash. */
 async function scoreSheet(width = 800, height = 600, seed = 1, exif?: Record<string, string>) {

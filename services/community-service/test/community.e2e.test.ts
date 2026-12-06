@@ -6,7 +6,7 @@ import { createApp } from '../src/app.js';
 
 process.env.JWT_SECRET ??= 'community-test-jwt-secret';
 import { prisma } from '../src/lib/prisma.js';
-import { handleAccountLocked } from '../src/lib/accountLockedConsumer.js';
+import { handleAccountLocked } from '../src/events/accountLockedConsumer.js';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
 
 const verifiedPlayers = new Set<string>();

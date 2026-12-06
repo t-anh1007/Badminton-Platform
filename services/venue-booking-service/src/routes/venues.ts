@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import { vietnamProvinceCodeSchema } from '@khoaluantn/shared';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { createVenue, createVenueSetup, updateVenue } from '../domain/venue.js';
 import { activateCourt, activateVenueCourts, addCourt, deactivateCourt, deactivateVenueCourts, getCourtBookingHistory, updateCourt } from '../domain/court.js';
 import { getVenueDetail } from '../domain/venueDetail.js';

@@ -2,7 +2,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import { connectRabbitMQ, publishEvent } from '@khoaluantn/eventbus';
 import { prisma } from '../src/lib/prisma.js';
-import { bootstrapRatingEventConsumption } from '../src/lib/ratingEventConsumer.js';
+import { bootstrapRatingEventConsumption } from '../src/events/ratingEventConsumer.js';
 
 const runRabbitE2E = process.env.RUN_P2_RABBIT_E2E === '1';
 const describeRabbit = runRabbitE2E ? describe : describe.skip;

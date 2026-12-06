@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import type { OcrReading } from '@khoaluantn/ai';
-import { buildDraft, classifyClaim, classifyImage, mapColumns, publicReasons, type ImageReadingInput } from '../src/domain/confidence.js';
-import { InvalidScoreError } from '../src/domain/matchRules.js';
+import { buildDraft, classifyClaim, classifyImage, mapColumns, publicReasons, type ImageReadingInput } from '../src/domain/passport/confidence.js';
+import { InvalidScoreError } from '../src/domain/match/matchRules.js';
 
 const startAt = new Date('2026-10-21T10:00:00.000Z');
 const endAt = new Date('2026-10-21T12:00:00.000Z');

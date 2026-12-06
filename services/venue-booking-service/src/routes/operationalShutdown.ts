@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';
 import { confirmOperationalShutdown, getOperationalShutdownStatus, previewOperationalShutdown, reactivateOperationalShutdown } from '../domain/operationalShutdown.js';
 

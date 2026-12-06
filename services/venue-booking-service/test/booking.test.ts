@@ -3,7 +3,7 @@ import { randomUUID } from 'node:crypto';
 import { prisma } from '../src/lib/prisma.js';
 import { createHold } from '../src/domain/hold.js';
 import { activateMatchHold, createBookingFromHold, reapExpiredHeldBookings, listMyBookings, getMyBookingDetail } from '../src/domain/booking.js';
-import { handlePaymentCompleted } from '../src/lib/eventConsumer.js';
+import { handlePaymentCompleted } from '../src/events/eventConsumer.js';
 import { confirmOperationalShutdown, previewOperationalShutdown } from '../src/domain/operationalShutdown.js';
 import { createApprovedProvider, createVenueWithCourt, makeCourtSearchable, fakeUserId } from './helpers.js';
 

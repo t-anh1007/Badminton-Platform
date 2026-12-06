@@ -2,7 +2,7 @@ import { Router } from 'express';
 import { z } from 'zod';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
 import { requireAuth, requirePlayer, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 
 const uploadBody = z.object({ mimeType: z.enum(['image/jpeg', 'image/png', 'image/webp']) }).strict();
 

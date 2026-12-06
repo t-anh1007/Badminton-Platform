@@ -1,5 +1,0 @@
-sandbox_mode = "danger-full-access"
-
-[mcp_servers.codex]
-command = "codex"
-args = ["mcp-server"]

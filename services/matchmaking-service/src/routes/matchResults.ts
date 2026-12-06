@@ -3,25 +3,25 @@ import { z } from 'zod';
 import { IMAGE_MIME_TYPES, type PrivateObjectStorageClient } from '@khoaluantn/object-storage';
 import type { AccountClient } from '../clients/account.js';
 import type { VenueBookingClient } from '../clients/venueBooking.js';
-import { getPlayerResultCase, submitResultClaim } from '../domain/matchResults.js';
-import { authorizeResultEvidenceUpload, inspectResultEvidence, readResultEvidence, resultRosterUserIds } from '../domain/resultEvidence.js';
-import { readUploads } from '../domain/resultOcr.js';
-import { confirmV2, objectV2, reportIncidentV2, submitClaimV2 } from '../domain/resultClaimsV2.js';
+import { getPlayerResultCase, submitResultClaim } from '../domain/result/matchResults.js';
+import { authorizeResultEvidenceUpload, inspectResultEvidence, readResultEvidence, resultRosterUserIds } from '../domain/result/resultEvidence.js';
+import { readUploads } from '../domain/result/resultOcr.js';
+import { confirmV2, objectV2, reportIncidentV2, submitClaimV2 } from '../domain/result/resultClaimsV2.js';
 import {
   acceptRuling, closeEvidenceWindow, markEvidenceDone, openEvidenceWindow, recordPrecedent, submitAppeal, submitDisputeEvidence,
-} from '../domain/resultDisputeV2.js';
-import { resultCaseViewV2 } from '../domain/resultCaseViewV2.js';
-import { ADMIN_REASONS } from '../domain/resultAdminReason.js';
-import { adminCaseExtrasV2, assertAdminViolationKinds, listAdminQueueV2 } from '../domain/resultAdminViewV2.js';
-import { sweepAllResultDeadlines } from '../domain/resultSweepV2.js';
+} from '../domain/result/resultDisputeV2.js';
+import { resultCaseViewV2 } from '../domain/result/resultCaseViewV2.js';
+import { ADMIN_REASONS } from '../domain/result/resultAdminReason.js';
+import { adminCaseExtrasV2, assertAdminViolationKinds, listAdminQueueV2 } from '../domain/result/resultAdminViewV2.js';
+import { sweepAllResultDeadlines } from '../domain/result/resultSweepV2.js';
 import { prisma } from '../lib/prisma.js';
-import type { AiChains } from '../lib/aiClients.js';
+import type { AiChains } from '../clients/ai.js';
 import {
   confirmResult, decideAdminResult, getAdminResultCase, getProviderResultCase, listProviderResultCases,
   objectResult, previewAdminDecision, reportIncident, submitProviderRecommendation, supplementResultEvidence,
-} from '../domain/resultLifecycle.js';
+} from '../domain/result/resultLifecycle.js';
 import { requireAdmin, requireAuth, requirePlayer, requireProvider, type AuthenticatedRequest } from '../middleware/auth.js';
-import { withErrorHandling } from './handler.js';
+import { withErrorHandling } from '@khoaluantn/server-kit';
 import { AppError } from '../lib/errors.js';
 
 const matchIdSchema = z.string().uuid();

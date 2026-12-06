@@ -1,14 +1,4 @@
-export class AppError extends Error {
-  constructor(
-    public readonly code: string,
-    message: string,
-    public readonly httpStatus: number = 400,
-    public readonly meta?: Record<string, unknown>,
-  ) {
-    super(message);
-    this.name = 'AppError';
-  }
-}
+export { AppError } from '@khoaluantn/server-kit';
 
 /** BR-ACC-10: thông báo đăng nhập/đặt lại mật khẩu không được tiết lộ email
  * có tồn tại hay không — dùng CHUNG một message cho mọi nhánh liên quan. */

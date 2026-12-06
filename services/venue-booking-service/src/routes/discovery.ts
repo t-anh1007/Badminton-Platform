@@ -1,7 +1,7 @@
 import { Router } from 'express';
 import { z } from 'zod';
 import type { ObjectStorageClient } from '@khoaluantn/object-storage';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { searchVenues, filterAndSortVenues } from '../domain/search.js';
 import { getAvailabilitySchedule } from '../domain/availability.js';
 import { selectSlot } from '../domain/slotSelection.js';

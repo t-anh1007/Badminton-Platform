@@ -1,5 +1,5 @@
 import { Router } from 'express';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { getWalletsForUser, getWalletLedger } from '../domain/wallet.js';
 import { describeLedgerEntries } from '../domain/ledgerContext.js';
 import { requireAuth, type AuthenticatedRequest } from '../middleware/auth.js';

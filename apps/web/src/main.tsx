@@ -3,7 +3,7 @@ import { createRoot } from 'react-dom/client'
 import './index.css'
 import App from './App.tsx'
 import { SessionProvider } from './session/SessionProvider.tsx'
-import { warmUpBackend } from './lib/warmUp'
+import { warmUpBackend } from './api/warmUp'
 import { Analytics } from '@vercel/analytics/react'
 
 

@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 import { getProviderBookingDetail, listProviderBookings } from '../domain/providerBooking.js';
 

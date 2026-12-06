@@ -1,6 +1,6 @@
 import { Router } from 'express';
 import { z } from 'zod';
-import { h } from './handler.js';
+import { h } from '@khoaluantn/server-kit';
 import { createTopupIntent } from '../domain/topup.js';
 import { payBookingWithBalance, createBookingSepayIntent } from '../domain/payment.js';
 import { handleIncomingTransfer } from '../domain/sepayWebhook.js';

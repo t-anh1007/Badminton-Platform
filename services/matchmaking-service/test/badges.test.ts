@@ -4,8 +4,8 @@ import jwt from 'jsonwebtoken';
 import request from 'supertest';
 import { createApp } from '../src/app.js';
 import { prisma } from '../src/lib/prisma.js';
-import { handleRatingPeriodReady } from '../src/lib/ratingEventConsumer.js';
-import { closeSeason } from '../src/domain/seasons.js';
+import { handleRatingPeriodReady } from '../src/events/ratingEventConsumer.js';
+import { closeSeason } from '../src/domain/passport/seasons.js';
 import type { AccountClient } from '../src/clients/account.js';
 
 const accountClient: AccountClient = { getPublicMatchProfile: async () => null, getPublicDisplayNames: async (ids) => ids.map((userId) => ({ userId, displayName: null, avatarUrl: null })) };
