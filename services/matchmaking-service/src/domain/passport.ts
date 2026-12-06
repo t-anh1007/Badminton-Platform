@@ -231,7 +231,8 @@ function ownDisciplineView(
     declaredTier: passport.declaredTier,
     declaredAt: passport.declaredAt,
     tier: described.tier,
-    rating: Math.round(passport.ratingMu),
+    // Làm tròn xuống để số hiển thị không vượt mốc hạng (1599,6 không hiện thành 1.600 khi vẫn là TB).
+    rating: Math.floor(passport.ratingMu),
     matchesPlayed: passport.matchesPlayed,
     ratingStability: highUncertainty ? 'high_uncertainty' as const : 'established' as const,
     // Cùng điều kiện với BXH kỳ đang diễn ra: >= 5 kết quả trong kỳ và RD < 200 (BR-CM-57).
