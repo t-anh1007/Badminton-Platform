@@ -6,6 +6,9 @@ import { ensurePlatformWallet, postLedgerEntry } from './wallet.js';
 import { writeOutbox } from '../lib/outbox.js';
 import { writeFinanceUiInvalidation } from '../realtime/financeInvalidation.js';
 
+/** Lý do ghi khi chủ ví tự hủy (trạng thái vẫn `rejected`); nơi khác so theo hằng này hoặc cờ `cancelledByOwner`. */
+export const SELF_CANCEL_REASON = 'Chủ ví hủy yêu cầu.';
+
 export const MIN_WITHDRAWAL = 10000n;
 /** Ví người chơi: rút miễn phí tới mức này mỗi ngày (giờ Việt Nam); phần vượt chịu phí 1%. */
 export const PERSONAL_DAILY_FREE_WITHDRAWAL = 1_000_000n;
@@ -199,7 +202,7 @@ async function reversePendingWithdrawal(
       where: { id: request.id },
       data: {
         status: 'rejected',
-        rejectionReason: audit?.reason ?? (action === 'cancelled' ? 'Chủ ví hủy yêu cầu.' : null),
+        rejectionReason: audit?.reason ?? (action === 'cancelled' ? SELF_CANCEL_REASON : null),
         processedAt: new Date(),
       },
     });

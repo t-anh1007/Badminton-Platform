@@ -16,9 +16,10 @@ export async function api<T>(path: string, init?: RequestInit): Promise<T> {
     },
   });
   const body = (await response.json().catch(() => ({}))) as T & {
-    error?: { message?: string };
+    error?: { code?: string; message?: string };
   };
-  if (!response.ok) throw new Error(body.error?.message ?? 'Không thể xử lý yêu cầu tài chính.');
+  // Kèm `code` để UI rẽ nhánh theo mã lỗi, không theo câu chữ.
+  if (!response.ok) throw Object.assign(new Error(body.error?.message ?? 'Không thể xử lý yêu cầu tài chính.'), { code: body.error?.code });
   if (init?.method && init.method !== 'GET') publishDataInvalidation();
   return body;
 }
@@ -46,6 +47,8 @@ export interface WithdrawalRow {
   bankAccountNumber: string;
   bankAccountName: string;
   rejectionReason?: string | null;
+  /** Chủ ví tự hủy (trạng thái vẫn `rejected`). */
+  cancelledByOwner?: boolean;
   createdAt?: string;
   processedAt?: string | null;
 }

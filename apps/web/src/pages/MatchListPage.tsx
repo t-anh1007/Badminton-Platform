@@ -246,7 +246,7 @@ export function MatchListPage() {
 
   return (
     <div className="page-container py-8 sm:py-10">
-      {notice && <Toast message={notice} tone={notice.includes('thành công') || notice.includes('hoàn tất') ? 'success' : 'error'} />}
+      {notice && <Toast message={notice} tone="success" onClose={() => setNotice('')} />}
       <PageHeader eyebrow="Cùng ra sân" title="Kèo cầu lông đang mở" description="Chọn đúng bậc, thời gian và mức phí phù hợp." actions={<Button size="lg" onClick={openCreate}><Icon name="plus" className="h-4 w-4" />Tạo kèo</Button>} />
       {createdMatchId && !setupRequested && <div role="status" className="mt-5 rounded-xl border border-success bg-success-bg p-4 text-sm text-success">Kèo đã được tạo và đang tìm đối thủ.{!loading && !matches.some((match) => match.id === createdMatchId) && <> <Link className="font-bold underline" to={`/matches/${encodeURIComponent(createdMatchId)}`}>Xem kèo vừa tạo</Link></>}</div>}
       <div className="mt-6">

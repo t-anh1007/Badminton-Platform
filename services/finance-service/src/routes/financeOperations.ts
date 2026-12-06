@@ -10,7 +10,7 @@ import {
 import { h } from './handler.js';
 import { requireAuth, requireRole, type AuthenticatedRequest } from '../middleware/auth.js';
 import { listBusinessRevenue } from '../domain/revenueRelease.js';
-import { cancelWithdrawal, confirmManualWithdrawalPayout, createWithdrawal, rejectWithdrawal } from '../domain/withdrawal.js';
+import { cancelWithdrawal, confirmManualWithdrawalPayout, createWithdrawal, rejectWithdrawal, SELF_CANCEL_REASON } from '../domain/withdrawal.js';
 import {
   assignIncomingEvent, assignOutgoingEvent, finalizePartialWithdrawal,
   listUnmatchedEvents, markEventOutOfScope,
@@ -58,6 +58,8 @@ const serializeWithdrawal = (row: { amount: bigint; paidAmount: bigint | null; f
   amount: row.amount.toString(),
   paidAmount: row.paidAmount?.toString() ?? '0',
   fee: (row.fee ?? 0n).toString(),
+  // UI rẽ nhánh theo cờ này, không so câu chữ rejectionReason.
+  cancelledByOwner: row.status === 'rejected' && row.rejectionReason === SELF_CANCEL_REASON,
 });
 
 export function createFinanceOperationsRouter(resolveStorage: () => ObjectStorageClient = createObjectStorageClientFromEnv) {

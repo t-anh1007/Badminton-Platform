@@ -182,7 +182,7 @@ export function SupportPage() {
           <p className="courtin-kicker">Kênh riêng tư</p>
           <h1 className="mt-1 text-h1">Trung tâm hỗ trợ</h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-500">
-            Tạo ticket và theo dõi trao đổi riêng tư với đội ngũ vận hành.
+            Tạo yêu cầu hỗ trợ và theo dõi trao đổi riêng tư với đội ngũ vận hành.
           </p>
         </header>
         <div className="mx-auto mt-6 max-w-2xl">
@@ -200,7 +200,7 @@ export function SupportPage() {
 
   return (
     <div className="page-container py-8 sm:py-10">
-      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} />}
+      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} onClose={() => setNotice(null)} />}
       <header className="flex flex-col justify-between gap-4 sm:flex-row sm:items-end">
         <div>
           <Link to="/community" className="text-sm font-semibold text-green-700 hover:underline">
@@ -209,7 +209,7 @@ export function SupportPage() {
           <p className="mt-5 courtin-kicker">Kênh riêng tư</p>
           <h1 className="mt-1 text-h1">Trung tâm hỗ trợ</h1>
           <p className="mt-2 max-w-2xl text-sm text-ink-500">
-            Trao đổi bất đồng bộ với đội ngũ vận hành. Ticket và tin nhắn chỉ hiển thị cho bạn và Admin.
+            Trao đổi bất đồng bộ với đội ngũ vận hành. Yêu cầu và tin nhắn chỉ hiển thị cho bạn và quản trị viên.
           </p>
         </div>
         {canCreate && <Button onClick={(event) => { event.currentTarget.focus(); setCreateOpen(true); }}>Tạo yêu cầu mới</Button>}
@@ -235,7 +235,7 @@ export function SupportPage() {
                 action={
                   canCreate ? (
                     <Button size="sm" onClick={() => setCreateOpen(true)}>
-                      Tạo ticket
+                      Tạo yêu cầu
                     </Button>
                   ) : undefined
                 }
@@ -330,7 +330,7 @@ export function SupportPage() {
                 {canReply ? (
                   <>
                     <label className="sr-only" htmlFor="support-reply">
-                      Phản hồi ticket
+                      Phản hồi yêu cầu
                     </label>
                     <TextArea
                       id="support-reply"

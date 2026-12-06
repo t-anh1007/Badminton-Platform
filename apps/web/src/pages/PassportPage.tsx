@@ -112,6 +112,10 @@ function OwnPassportView() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [notice, setNotice] = useState('');
+  // Màu toast theo loại thông báo do code chọn, không đoán từ câu chữ.
+  const [noticeTone, setNoticeTone] = useState<'success' | 'error'>('error');
+  const showNotice = (text: string, tone: 'success' | 'error') => { setNoticeTone(tone); setNotice(text); };
+  const showError = (text: string) => showNotice(text, 'error');
   const [evaluationTarget, setEvaluationTarget] = useState<{ matchId: string; userId: string } | null>(null);
   const [evaluationTier, setEvaluationTier] = useState<SkillTier>('intermediate');
 
@@ -145,10 +149,10 @@ function OwnPassportView() {
     try {
       await submitMatchEvaluation(evaluationTarget.matchId, evaluationTarget.userId, evaluationTier);
       setEvaluationTarget(null);
-      setNotice('Đã gửi đánh giá sau trận.');
+      showNotice('Đã gửi đánh giá sau trận.', 'success');
       await load();
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : 'Không thể gửi đánh giá.');
+      showError(cause instanceof Error ? cause.message : 'Không thể gửi đánh giá.');
     }
   };
 
@@ -156,7 +160,7 @@ function OwnPassportView() {
 
   return (
     <div className="page-container py-8 sm:py-10">
-      {notice && <Toast message={notice} tone={notice.startsWith('Đã') ? 'success' : 'error'} />}
+      {notice && <Toast message={notice} tone={noticeTone} onClose={() => setNotice('')} />}
       <PageHeader
         eyebrow="Thi đấu"
         title="Hồ sơ thi đấu"
@@ -177,7 +181,7 @@ function OwnPassportView() {
                 <Avatar label={identity.name} src={identity.avatarUrl} alt={`Ảnh đại diện ${identity.name}`} className="h-14 w-14 text-xl" />
                 <h2 className="text-h2">{identity.name}</h2>
               </div>
-              <SeasonRegion season={season} onSelected={(provinceCode) => { setSeason((prev) => prev && { ...prev, myRegion: provinceCode }); setNotice('Đã chọn khu vực xếp hạng cho mùa này.'); }} onError={setNotice} />
+              <SeasonRegion season={season} onSelected={(provinceCode) => { setSeason((prev) => prev && { ...prev, myRegion: provinceCode }); showNotice('Đã chọn khu vực xếp hạng cho mùa này.', 'success'); }} onError={showError} />
             </div>
           </SurfaceCard>
 
@@ -191,8 +195,8 @@ function OwnPassportView() {
             ) : (
               <DeclarationCard
                 discipline={discipline}
-                onDeclared={(next) => { setPassport(next); setNotice(`Đã khai báo trình độ ${disciplineName[discipline]}.`); }}
-                onError={setNotice}
+                onDeclared={(next) => { setPassport(next); showNotice(`Đã khai báo trình độ ${disciplineName[discipline]}.`, 'success'); }}
+                onError={showError}
               />
             )}
             <ActivityCard key={discipline} discipline={discipline} passport={current} region={season?.myRegion ?? null} />

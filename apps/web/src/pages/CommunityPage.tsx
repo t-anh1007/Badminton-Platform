@@ -292,7 +292,7 @@ export function CommunityPage() {
 
   return (
     <div className="page-container py-8 sm:py-10">
-      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} />}
+      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} onClose={() => setNotice(null)} />}
       <header className="max-w-2xl">
         <p className="courtin-kicker">Sân chơi chung</p>
         <h1 className="mt-1 text-h1">Cộng đồng cầu lông</h1>
@@ -310,7 +310,7 @@ export function CommunityPage() {
             </div>
             {!session ? (
               <ul className="mt-4 grid gap-3 text-sm text-ink-700">
-                {['Tôn trọng người chơi khác, không công kích cá nhân.', 'Không quảng cáo, không chia sẻ thông tin cá nhân của người khác.', 'Vấn đề tiền, đặt sân: gửi ticket hỗ trợ thay vì đăng công khai.'].map((rule) => <li key={rule} className="flex gap-2.5"><Icon name="check" className="mt-0.5 h-4 w-4 text-success" />{rule}</li>)}
+                {['Tôn trọng người chơi khác, không công kích cá nhân.', 'Không quảng cáo, không chia sẻ thông tin cá nhân của người khác.', 'Vấn đề tiền, đặt sân: gửi yêu cầu hỗ trợ thay vì đăng công khai.'].map((rule) => <li key={rule} className="flex gap-2.5"><Icon name="check" className="mt-0.5 h-4 w-4 text-success" />{rule}</li>)}
               </ul>
             ) : activityLoading ? (
               <div className="mt-4 space-y-3">
@@ -452,12 +452,12 @@ export function CommunityPage() {
               <p className="text-xs font-semibold uppercase tracking-[0.14em] text-green-100">Kênh riêng tư</p>
               <h2 className="mt-1 text-h3 !text-surface">Cần hỗ trợ?</h2>
               <p className="mt-2 text-sm text-green-50">
-                Gửi ticket riêng cho đội ngũ vận hành. Ticket không xuất hiện trên bảng tin.
+                Gửi yêu cầu hỗ trợ riêng cho đội ngũ vận hành. Yêu cầu không xuất hiện trên bảng tin.
               </p>
             </div>
             <div className="p-4">
               <Button className="w-full" onClick={() => (session ? navigate('/support') : openAuth())}>
-                Tạo ticket hỗ trợ
+                Tạo yêu cầu hỗ trợ
               </Button>
               {session && (
                 <div className="mt-5 border-t border-line pt-4">
@@ -507,7 +507,7 @@ export function CommunityPage() {
           <p className="mt-1 text-sm text-ink-500">Trao đổi bất đồng bộ chỉ giữa bạn và đội ngũ vận hành.</p>
         </div>
         <Button className="mt-4 w-full" onClick={() => (session ? navigate('/support') : openAuth())}>
-          Tạo ticket hỗ trợ
+          Tạo yêu cầu hỗ trợ
         </Button>
         {session && (
           <div className="mt-5 border-t border-line pt-4">

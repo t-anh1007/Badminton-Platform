@@ -213,7 +213,7 @@ export function CommunityDetailPage() {
 
   return (
     <div className="page-container py-8 sm:py-10">
-      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} />}
+      {notice && <Toast key={notice.message} message={notice.message} tone={notice.tone} onClose={() => setNotice(null)} />}
       <Link
         to="/community"
         className="inline-flex items-center gap-2 text-sm font-semibold text-green-700 hover:underline"

@@ -12,7 +12,7 @@ const ORGANIZER_CONTRIBUTION_RETRY_MS = 500
 const ORGANIZER_CONTRIBUTION_RETRY_ATTEMPTS = 5
 
 function isOrganizerContributionInitializing(error: unknown) {
-  return error instanceof Error && error.message === 'Không tìm thấy phần góp organizer.'
+  return (error as { code?: unknown } | null)?.code === 'MATCH_CONTRIBUTION_NOT_FOUND'
 }
 
 async function retryOrganizerContribution<T>(request: () => Promise<T>): Promise<T> {

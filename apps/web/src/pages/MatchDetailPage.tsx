@@ -42,6 +42,9 @@ export function MatchDetailPage() {
   const [error, setError] = useState('');
   const [notFound, setNotFound] = useState(false);
   const [notice, setNotice] = useState('');
+  // Màu toast theo loại thông báo do code chọn, không đoán từ câu chữ.
+  const [noticeTone, setNoticeTone] = useState<'success' | 'error'>('error');
+  const showNotice = (text: string, tone: 'success' | 'error') => { setNoticeTone(tone); setNotice(text); };
   const [resultFinal, setResultFinal] = useState(false);
   const [finalScore, setFinalScore] = useState<FinalScore | null>(null);
   const [confirmAction, setConfirmAction] = useState<'withdraw' | 'cancel' | null>(null);
@@ -134,7 +137,7 @@ export function MatchDetailPage() {
         if (completed) {
           setDetail(next);
           setSepay(null);
-          setNotice('Đã xác nhận thanh toán SePay.');
+          showNotice('Đã xác nhận thanh toán SePay.', 'success');
           window.clearInterval(timer);
           return;
         }
@@ -143,7 +146,7 @@ export function MatchDetailPage() {
       }
       // Người dùng cần thời gian mở app ngân hàng và chuyển khoản: chờ trọn 10 phút giữ chỗ.
       if (attempts >= 400) {
-        setNotice('Chưa thấy giao dịch SePay. Hãy kiểm tra lại trạng thái kèo sau.');
+        showNotice('Chưa thấy giao dịch SePay. Hãy kiểm tra lại trạng thái kèo sau.', 'error');
         window.clearInterval(timer);
       }
     };
@@ -155,7 +158,7 @@ export function MatchDetailPage() {
   const mutate = async (operation: () => Promise<unknown>, success: string, afterSuccess?: () => void) => {
     try {
       await operation();
-      setNotice(success);
+      showNotice(success, 'success');
       setConfirmAction(null);
       if (afterSuccess) {
         afterSuccess();
@@ -163,7 +166,7 @@ export function MatchDetailPage() {
       }
       await load();
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : 'Không thể hoàn tất thao tác.');
+      showNotice(cause instanceof Error ? cause.message : 'Không thể hoàn tất thao tác.', 'error');
     }
   };
   const leaveParticipantCheckout = () => {
@@ -197,7 +200,7 @@ export function MatchDetailPage() {
       if (paymentMethod === 'balance') {
         await payMatchJoinBalance(detail.id, join.id);
         setPaymentOptionsOpen(false);
-        setNotice('Đã thanh toán phí tham gia bằng số dư.');
+        showNotice('Đã thanh toán phí tham gia bằng số dư.', 'success');
         await load();
       } else {
         const intent = await createMatchJoinSepayIntent(detail.id, join.id);
@@ -205,7 +208,7 @@ export function MatchDetailPage() {
         setSepay({ ...intent, purpose: 'participant' });
       }
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : 'Thanh toán chưa thành công.');
+      showNotice(cause instanceof Error ? cause.message : 'Thanh toán chưa thành công.', 'error');
     }
   };
   const payOrganizer = async () => {
@@ -213,14 +216,14 @@ export function MatchDetailPage() {
     try {
       if (paymentMethod === 'balance') {
         await payMatchOrganizerContributionBalance(detail.id);
-        setNotice('Đã thanh toán phần của chủ kèo bằng số dư.');
+        showNotice('Đã thanh toán phần của chủ kèo bằng số dư.', 'success');
         await load();
       } else {
         const intent = await createMatchOrganizerContributionSepayIntent(detail.id);
         setSepay({ ...intent, purpose: 'organizer' });
       }
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : 'Thanh toán phần của chủ kèo chưa thành công.');
+      showNotice(cause instanceof Error ? cause.message : 'Thanh toán phần của chủ kèo chưa thành công.', 'error');
     }
   };
 
@@ -255,7 +258,7 @@ export function MatchDetailPage() {
       return;
     }
     if (action === 'join' && needsDeclaration) {
-      setNotice(`Hãy khai trình độ ${rankedDisciplineName} trước khi tham gia kèo xếp hạng ${rankedDisciplineName}.`);
+      showNotice(`Hãy khai trình độ ${rankedDisciplineName} trước khi tham gia kèo xếp hạng ${rankedDisciplineName}.`, 'error');
       return;
     }
     try {
@@ -270,7 +273,7 @@ export function MatchDetailPage() {
       }
       executeScheduleAction(action, side);
     } catch (cause) {
-      setNotice(cause instanceof Error ? cause.message : 'Không thể kiểm tra lịch hiện tại.');
+      showNotice(cause instanceof Error ? cause.message : 'Không thể kiểm tra lịch hiện tại.', 'error');
     }
   };
 
@@ -279,7 +282,7 @@ export function MatchDetailPage() {
   const lockPending = (detail.status === 'open' || detail.status === 'filled') && new Date(detail.cutoffAt).getTime() > now;
   return (
     <div className="page-container pb-28 pt-8 sm:pt-10">
-      {notice && <Toast message={notice} tone={notice.startsWith('Đã') ? 'success' : 'error'} />}
+      {notice && <Toast message={notice} tone={noticeTone} onClose={() => setNotice('')} />}
       <button className="text-sm font-semibold text-brand-navy" onClick={() => navigate(fromHistory ? '/profile?tab=history' : '/matches')}>
         {fromHistory ? '← Lịch sử đấu' : '← Danh sách kèo'}
       </button>
@@ -493,7 +496,9 @@ export function MatchDetailPage() {
         onClose={() => setConfirmAction(null)}
       >
         <p className="text-sm text-ink-500">
-          {confirmAction === 'cancel'
+          {confirmAction === 'cancel' && detail?.sourceType === 'paid_booking'
+            ? 'Kèo sẽ dừng, lượt đặt sân bạn đã thanh toán vẫn được giữ nguyên. Phí người tham gia đã đóng sẽ được hoàn về ví của họ.'
+            : confirmAction === 'cancel'
             ? 'Kèo sẽ dừng và chỗ sân sẽ được hủy. Tiền đã thanh toán sẽ được hoàn về ví của từng người theo chính sách hoàn tiền của sân; số tiền hoàn có thể khác nhau tùy thời điểm hủy.'
             : 'Bạn sẽ rời khỏi kèo. Nếu vẫn còn trước thời hạn, phần phí bạn đã thanh toán sẽ được hoàn về ví; sau thời hạn, phí có thể không được hoàn.'}
         </p>

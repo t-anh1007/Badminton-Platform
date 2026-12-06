@@ -46,7 +46,7 @@ it('shows a balance error and allows retrying', async () => {
 
 it('retries the organizer deposit while finance initializes the contribution', async () => {
   vi.mocked(payMatchOrganizerContributionBalance)
-    .mockRejectedValueOnce(new Error('Không tìm thấy phần góp organizer.'))
+    .mockRejectedValueOnce(Object.assign(new Error('Không tìm thấy phần góp organizer.'), { code: 'MATCH_CONTRIBUTION_NOT_FOUND' }))
     .mockResolvedValue({} as never)
   vi.mocked(waitForMatchOpen).mockResolvedValue({ status: 'open' } as never)
   const onPaid = vi.fn()
