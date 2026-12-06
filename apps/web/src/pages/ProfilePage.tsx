@@ -56,9 +56,10 @@ export function ProfilePage() {
   const [showNewPassword, setShowNewPassword] = useState(false);
   const [avatarUploading, setAvatarUploading] = useState(false);
 
-  const loadPage = useCallback(async () => {
-    setPageLoading(true);
-    setPageError('');
+  // Làm mới nền (sự kiện realtime) không bật màn "Đang tải" để không unmount
+  // biểu mẫu/toast đang mở (VT-08, DS-11).
+  const loadPage = useCallback(async (background = false) => {
+    if (!background) { setPageLoading(true); setPageError(''); }
     try {
       const [nextProfile, nextWallets, nextUpcoming, nextPast, nextMatches, nextWithdrawals] = await Promise.all([getMyProfile(), getMyWallets(), getMyUpcomingBookings(), getMyBookingHistory(), getMyConfirmedMatches(), getMyPersonalWithdrawals()]);
         setProfile(nextProfile);
@@ -75,14 +76,14 @@ export function ProfilePage() {
         const ledgers = await Promise.all(nextWallets.map(async (wallet) => [wallet.id, (await getWalletLedger(wallet.id)).entries] as const));
         setLedgerByWallet(Object.fromEntries(ledgers));
     } catch (caught) {
-      setPageError(caught instanceof Error ? caught.message : 'Không thể tải hồ sơ.');
+      if (!background) setPageError(caught instanceof Error ? caught.message : 'Không thể tải hồ sơ.');
     } finally {
       setPageLoading(false);
     }
   }, []);
   useEffect(() => { void loadPage(); }, [loadPage]);
   useLiveDataRefresh(() => {
-    if (!editOpen && !passwordOpen && !topupOpen && !withdrawOpen) return loadPage();
+    if (!editOpen && !passwordOpen && !topupOpen && !withdrawOpen) return loadPage(true);
   });
 
   const save = async (event: React.FormEvent) => {

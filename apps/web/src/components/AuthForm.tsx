@@ -154,7 +154,7 @@ export function AuthForm({ onAuthenticated, onNavigateAway, initialMode = 'login
             <Button tone="ghost" className="w-fit" disabled={!email || resending} onClick={() => void resend()}>{resending ? 'Đang gửi lại…' : 'Gửi lại email xác minh'}</Button>
           </>
         )}
-        <Button type="submit" size="lg" className="mt-2 w-full" disabled={loading}>{loading ? 'Đang xử lý…' : mode === 'login' ? 'Đăng nhập' : mode === 'register' ? 'Tạo tài khoản' : 'Xác minh email'}</Button>
+        <Button type="submit" size="lg" className="mt-2 w-full" disabled={loading || (mode === 'verify' && !/^\d{6}$/.test(code))}>{loading ? 'Đang xử lý…' : mode === 'login' ? 'Đăng nhập' : mode === 'register' ? 'Tạo tài khoản' : 'Xác minh email'}</Button>
       </form>
       {mode !== 'verify' && (
         <div className="mt-5 grid gap-3">

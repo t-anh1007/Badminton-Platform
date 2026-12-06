@@ -1,7 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, waitFor } from '@testing-library/react'
 import { afterEach, beforeEach, expect, it, vi } from 'vitest'
 import { BookingPaymentPanel } from './BookingPaymentPanel.js'
-import { payBookingBalance } from '../lib/financeApi.js'
+import { createBookingSepayIntent, payBookingBalance } from '../lib/financeApi.js'
 import { waitForBookingTerminal } from '../lib/venueBookingApi.js'
 
 vi.mock('../lib/financeApi.js', () => ({ payBookingBalance: vi.fn(), createBookingSepayIntent: vi.fn() }))
@@ -34,4 +34,19 @@ it('disables payment and enters recovery when the backend expiry is reached afte
   await act(async () => { await vi.advanceTimersByTimeAsync(1100) })
   expect(screen.getByRole('button', { name: /thanh toán số dư/i })).toBeDisabled()
   expect(screen.getByRole('button', { name: /chọn lại khung giờ/i })).toBeInTheDocument()
+})
+
+it('DS-10(a): đang chờ chuyển khoản vẫn đổi được sang số dư để trả nốt', async () => {
+  const confirmed = { booking: { id: 'internal-id', courtId: 'c1', startAt: '', endAt: '', status: 'confirmed', priceSnapshot: '180000', terminalStatus: 'confirmed' as const }, expectedRefundPercent: 0, courtChangeNote: null }
+  vi.mocked(createBookingSepayIntent).mockResolvedValue({ intentId: 'i1', matchCode: 'M1', amount: '180000', payment: { bankCode: 'MB', accountNumber: '1', accountName: 'A', amount: '180000', matchCode: 'M1', qrImageUrl: 'https://qr.test/x.png' } })
+  vi.mocked(waitForBookingTerminal).mockImplementationOnce(() => new Promise(() => undefined)).mockResolvedValue(confirmed)
+  vi.mocked(payBookingBalance).mockResolvedValue({ message: 'ok' })
+  const onConfirmed = vi.fn()
+  render(<BookingPaymentPanel bookingId="internal-id" holdExpiresAt={new Date(Date.now() + 600_000).toISOString()} onConfirmed={onConfirmed} onRecover={vi.fn()} />)
+  fireEvent.click(screen.getByRole('radio', { name: /chuyển khoản vietqr/i }))
+  fireEvent.click(screen.getByRole('button', { name: /tạo mã sepay/i }))
+  fireEvent.click(await screen.findByRole('button', { name: /đổi phương thức/i }))
+  fireEvent.click(screen.getByRole('button', { name: /thanh toán số dư/i }))
+  await waitFor(() => expect(onConfirmed).toHaveBeenCalledTimes(1))
+  expect(payBookingBalance).toHaveBeenCalledWith('internal-id')
 })

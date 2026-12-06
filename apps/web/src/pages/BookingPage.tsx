@@ -124,7 +124,7 @@ export function BookingPage() {
     setBooking(null)
   }
 
-  const loadAvailability = async (nextCourtId: string, nextDate: string) => {
+  const loadAvailability = async (nextCourtId: string, nextDate: string, keepMessage = false) => {
     const requestId = ++availabilityRequestId.current
     setAvailabilityLoading(true)
     setError('')
@@ -149,7 +149,9 @@ export function BookingPage() {
           },
         }
       }))
-      setMessage(schedule.closed ? 'Sân đóng cửa vào ngày đã chọn.' : '')
+      // keepMessage: giữ câu báo vừa đặt (nhả giữ chỗ, hết hạn) thay vì xóa (DS-07).
+      if (schedule.closed) setMessage('Sân đóng cửa vào ngày đã chọn.')
+      else if (!keepMessage) setMessage('')
     } catch (caught) {
       if (requestId !== availabilityRequestId.current) return
       setError(caught instanceof Error ? caught.message : 'Không thể tải lịch sân.')
@@ -269,7 +271,7 @@ export function BookingPage() {
     if (!hold) return
     clearFlow()
     setMessage('Hết thời gian giữ chỗ, hãy chọn lại khung giờ.')
-    if (courtId) void loadAvailability(courtId, date)
+    if (courtId) void loadAvailability(courtId, date, true)
   }
 
   const returnToSlotSelection = () => run(async () => {
@@ -278,7 +280,7 @@ export function BookingPage() {
 
     clearFlow()
     setMessage('Đã nhả lượt giữ chỗ. Chọn lại khung giờ bạn muốn đặt.')
-    if (courtId) await loadAvailability(courtId, date)
+    if (courtId) await loadAvailability(courtId, date, true)
   })
 
   return (

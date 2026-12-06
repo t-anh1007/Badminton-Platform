@@ -15,6 +15,8 @@ export function BookingPaymentPanel({ bookingId, holdExpiresAt, onConfirmed, onR
   const [message, setMessage] = useState('')
   const [payment, setPayment] = useState<SepayPayInstruction | null>(null)
   const recovered = useRef(false)
+  // Mỗi lần bấm thanh toán là một lượt; kết quả của lượt cũ (đã đổi phương thức) bị bỏ qua.
+  const attempt = useRef(0)
   useEffect(() => {
     const check = async () => {
       if (Date.now() < new Date(holdExpiresAt).getTime()) return
@@ -33,6 +35,7 @@ export function BookingPaymentPanel({ bookingId, holdExpiresAt, onConfirmed, onR
     return () => window.clearInterval(timer)
   }, [bookingId, holdExpiresAt, onConfirmed])
   const pay = async () => {
+    const current = ++attempt.current
     setPhase('paying'); setMessage('')
     try {
       // Số dư trừ ngay (đồng bộ) nên xác nhận trong vài giây; SePay cần người
@@ -47,9 +50,13 @@ export function BookingPaymentPanel({ bookingId, holdExpiresAt, onConfirmed, onR
       }
       setPhase('confirming')
       const result = await waitForBookingTerminal(bookingId, waitOptions)
+      if (current !== attempt.current) return
       if (result.booking.terminalStatus === 'confirmed') { setPhase('confirmed'); onConfirmed(result); return }
       setPhase('expired'); setMessage('Lượt giữ chỗ đã hết hạn hoặc đã bị hủy. Hãy chọn lại khung giờ.')
-    } catch (error) { setPhase('failed'); setMessage(error instanceof Error ? error.message : 'Không thể xác nhận thanh toán.') }
+    } catch (error) {
+      if (current !== attempt.current) return
+      setPhase('failed'); setMessage(error instanceof Error ? error.message : 'Không thể xác nhận thanh toán.')
+    }
   }
   const recover = () => { if (!recovered.current) { recovered.current = true; onRecover() } }
   const disabled = phase === 'paying' || phase === 'confirming' || phase === 'expired'
@@ -57,7 +64,9 @@ export function BookingPaymentPanel({ bookingId, holdExpiresAt, onConfirmed, onR
     {!payment && <PaymentMethodPicker value={method} onChange={setMethod} disabled={disabled} />}
     {!payment && <Button size="lg" className="w-full" disabled={disabled} onClick={() => void pay()}>{phase === 'confirming' ? 'Đang xác nhận…' : method === 'balance' ? 'Thanh toán số dư' : 'Tạo mã SePay'}</Button>}
     {payment && <SepayPayBox payment={payment} />}
-    {payment && phase !== 'confirming' && phase !== 'expired' && <Button tone="ghost" size="sm" onClick={() => { setPayment(null); setPhase('selecting') }}>Đổi phương thức</Button>}
+    {/* DS-10(a): chuyển thiếu thì tiền đã vào ví, QR vẫn đòi đủ — vẫn cho đổi sang số dư trong lúc chờ. */}
+    {payment && phase === 'confirming' && <p className="text-sm text-ink-500">Nếu đã chuyển thiếu, số tiền đã nhận được cộng vào ví. Đổi sang thanh toán bằng số dư để trả nốt.</p>}
+    {payment && phase !== 'expired' && <Button tone="ghost" size="sm" onClick={() => { attempt.current++; setPayment(null); setMethod('balance'); setPhase('selecting') }}>Đổi phương thức</Button>}
     {message && <p role="status" className="rounded-xl bg-green-50 p-3 text-sm text-green-700">{message}</p>}
     {phase === 'expired' && <Button tone="secondary" className="w-full" onClick={recover}>Chọn lại khung giờ</Button>}
   </div>
