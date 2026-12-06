@@ -413,6 +413,26 @@ describe('MMP-07/08 — withdrawal and cancellation', () => {
     })).toBe(0);
   });
 
+  it('PL-A1: a filled match on a zero-price booking is cancelled at cutoff instead of failing every sweep', async () => {
+    const match = await fixture(2);
+    const cutoffAt = new Date(Date.now() - 1_000);
+    venueClient.contexts.get(match.bookingId)!.priceSnapshot = '0';
+    await prisma.match.update({
+      where: { id: match.id },
+      data: { status: 'filled', organizerContributionPaidAt: new Date(), cutoffAt },
+    });
+    await prisma.join.create({
+      data: { matchId: match.id, participantUserId: randomUUID(), status: 'confirmed', approvedAt: cutoffAt, feePaidAt: cutoffAt },
+    });
+    const consoleWarn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+
+    await cancelMatchesAtCutoff(new Date(), venueClient);
+    consoleWarn.mockRestore();
+
+    expect(await prisma.match.findUniqueOrThrow({ where: { id: match.id } })).toMatchObject({ status: 'cancelled' });
+    expect(await prisma.outbox.count({ where: { aggregateId: match.id, eventType: 'MatchConfirmed' } })).toBe(0);
+  });
+
   // D56/BR-CM-21 thay D33: sau hạn chốt kèo chủ kèo không hủy kèo; mọi vấn đề đi qua luồng sự cố.
   it('BR-CM-21: organizer cannot cancel a locked match and is directed to the incident flow', async () => {
     const match = await fixture(2);

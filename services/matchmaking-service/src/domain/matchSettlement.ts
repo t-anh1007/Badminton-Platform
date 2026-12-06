@@ -26,6 +26,12 @@ export async function requestFundingIfReadyInTransaction(
   const participantCount = await tx.join.count({ where: { matchId, status: 'confirmed' } });
   if (participantCount !== match.capacity - 1) return false;
   const bookingPrice = BigInt(context.priceSnapshot);
+  if (bookingPrice <= 0n) {
+    // PL-A1: sân giá 0đ (dữ liệu cũ, nay đã cấm) không chốt được kèo. Trả false để
+    // sweep hủy theo cutoff thay vì ném lỗi lặp lại mỗi chu kỳ.
+    console.warn('[matchmaking-service funding] skip zero-price booking', { matchId, bookingId: match.bookingId });
+    return false;
+  }
   const participantFees = match.feePerSlot * BigInt(participantCount);
   let organizerContribution = bookingPrice - participantFees;
   let resultReserve = 0n;

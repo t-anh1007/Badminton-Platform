@@ -49,6 +49,20 @@ describe('BOK-07 — Tạo booking đặt sân', () => {
     expect(await prisma.booking.count({ where: { holdId: hold.id } })).toBe(1);
   });
 
+  it('khung không có biểu giá (giá tính ra 0) -> INVALID_PRICE, không tạo booking giá 0', async () => {
+    const userId = fakeUserId();
+    const provider = await createApprovedProvider();
+    const { court } = await makeCourtSearchable(provider.id);
+    // Hold có sẵn từ trước khi chủ sân đổi biểu giá: đi thẳng vào CSDL.
+    await prisma.pricingRule.deleteMany({ where: { courtId: court.id } });
+    const hold = await prisma.hold.create({
+      data: { courtId: court.id, userId, startAt: tomorrowAt(13), endAt: tomorrowAt(14), expiresAt: new Date(Date.now() + 10 * 60_000) },
+    });
+
+    await expect(createBookingFromHold(userId, hold.id)).rejects.toMatchObject({ code: 'INVALID_PRICE' });
+    expect(await prisma.booking.count({ where: { holdId: hold.id } })).toBe(0);
+  });
+
   it('AC-BOK-07-1: hold còn hạn, PaymentCompleted về -> booking confirmed, hold bị xóa Ở BƯỚC XÁC NHẬN (không phải lúc tạo booking), BookingConfirmed phát đúng một lần', async () => {
     const { booking } = await setupHeldBooking();
     // G4-fix: hold VẪN CÒN sau khi tạo booking (giữ tới bước xác nhận, chống
