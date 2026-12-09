@@ -51,7 +51,7 @@ export async function getAvailabilitySchedule(courtId: string, date: Date): Prom
     const windows = await getEffectivePricingWindows(courtId, weekday, slotStart);
     const covering = windows.find((w) => w.startMinute <= m && w.endMinute >= m + step);
 
-    slots.push({ startMinute: m, endMinute: m + step, available, price: covering?.price ?? null });
+    slots.push({ startMinute: m, endMinute: m + step, available, price: covering ? (covering.price * BigInt(step)) / 60n : null }); // giá theo độ dài ô (đơn giá là theo giờ), khớp pricing.ts
   }
 
   return { closed: false, slots };
